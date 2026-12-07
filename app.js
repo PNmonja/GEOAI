@@ -102,10 +102,12 @@ function showResult(){
  const level=x=>{const coverage=x.possible/10;return coverage>=.8&&x.ratio>=.75?"Coincidencia alta":coverage>=.4&&x.ratio>=.45?"Coincidencia media":"Coincidencia baja";};
  const describe=key=>({luster:"brillo",streak:"raya",hardness:"dureza observada",fracture:"rotura/exfoliación",acid:"reacción al ácido"}[key]||key);
  const summary=Object.entries(answers).map(([k,v])=>'<li><b>'+describe(k)+':</b> '+(answerLabels[k]?.[v]||"No lo sé")+'</li>').join("");
- const photoSummary=selectedPhotos.length?'<p><b>Documentación visual:</b> '+selectedPhotos.length+' fotografía(s) adjunta(s) localmente. No han sido analizadas por un modelo de visión.</p>':'<p><b>Documentación visual:</b> no se han añadido fotografías.</p>';
+ const photoSummary='<p><b>Documentación visual:</b> '+photoNotice()+'</p>';
  questionArea.innerHTML='<div class="result-card"><span class="result-label">ORIENTACIÓN PRELIMINAR · '+known+'/5 PISTAS CONOCIDAS</span><h3>'+(known<2?"Faltan pistas para distinguir entre estas opciones":"Candidatos para contrastar")+'</h3><p>Coincidencias relativas con reglas orientativas; no son probabilidades ni una confirmación científica.</p>'+photoSummary+(ranked.length?'<div class="candidate-list">'+ranked.map(x=>'<article><b>'+x.name+'</b><strong>'+level(x)+'</strong><p><b>Coincide:</b> '+(x.matches.length?x.matches.map(describe).join(", "):"ninguna propiedad registrada")+'.</p><p><b>No coincide:</b> '+(x.mismatches.length?x.mismatches.map(describe).join(", "):"ninguna de las propiedades respondidas")+'.</p><p><b>Qué comprobar para distinguirlo:</b> '+x.next+'</p><small>'+x.why+'</small></article>').join("")+'</div>':"<p>No hay información suficiente para proponer candidatos.</p>")+'<details class="answer-summary" open><summary>Resumen de respuestas</summary><ul>'+summary+'</ul></details><p class="result-caution">Resultado orientativo; confirma con una fuente especializada. Si hay muchas respuestas desconocidas, faltan pistas para distinguir entre estas opciones. No realices pruebas químicas ni destructivas por tu cuenta.</p><div class="result-actions"><button type="button" class="btn ghost" id="edit-answers">EDITAR RESPUESTAS</button><button type="button" class="btn" id="try-again">VOLVER A EMPEZAR</button></div></div>';
  document.querySelector("#edit-answers")?.addEventListener("click",()=>{stepIndex=0;renderQuestion()});
  document.querySelector("#try-again")?.addEventListener("click",restart);
+ compareWithQuestionnaire(lastVisualResult,ranked);
+ renderVisualSuggestion(lastVisualResult);
 }
 function clearPhotoPreviews(){previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];}
 function restart(){
@@ -145,112 +147,78 @@ photoInput?.addEventListener("change",()=>{
  });
  photoStatus.textContent=files.length+" fotografía(s) preparadas. Permanecen en este dispositivo.";
 });
-// Clasificador visual experimental. No altera answers, perfiles ni puntuaciones.
-const MODEL_PATH="modelo/";
-const CLASS_OTHER="Otros / no clasificable";
-const SUGGESTION_THRESHOLD=0.6;
-const PHOTO_VOTE_THRESHOLD=0.5;
-let visualModel=null;
-let visualModelPromise=null;
-const visualBox=document.querySelector("#sugerenciaVisual");
-
+// Clasificador visual experimental. Independiente de answers y de la puntuación del cuestionario.
+const VISUAL={rutaModelo:"modelo/",claseOtros:"Otros / no clasificable",umbralTop1:0.80,margenMinimo:0.25,umbralFoto:0.60,umbralOtros:0.40};
+const EXPECTED_VISUAL_LABELS=["Cuarzo","Calcita","Yeso","Halita","Moscovita","Biotita",VISUAL.claseOtros];
+const QUESTIONNAIRE_NAMES={"Biotita":"Biotita (grupo)"};
+let visualModel=null,visualModelPromise=null,lastVisualResult=null;
+const visualBox=document.querySelector("#visual-result")||document.querySelector("#sugerenciaVisual");
+const comparisonBox=document.querySelector("#visual-comparison");
+function checkVisualLabels(model){
+ const labels=model.getClassLabels().map(label=>String(label).trim());
+ const extras=labels.filter(label=>!EXPECTED_VISUAL_LABELS.includes(label));
+ const missing=EXPECTED_VISUAL_LABELS.filter(label=>!labels.includes(label));
+ if(extras.length||missing.length){console.error("OQTHERA: las etiquetas del modelo no coinciden.",{extras,missing,labels});return false;}
+ return true;
+}
 async function loadVisualModel(){
- if(visualModel)return visualModel;
- if(visualModelPromise)return visualModelPromise;
- visualModelPromise=(async()=>{
-  try{
-   if(!window.tmImage)throw new Error("TensorFlow.js o Teachable Machine no se han cargado");
-   visualModel=await tmImage.load(MODEL_PATH+"model.json",MODEL_PATH+"metadata.json");
-   const labels=visualModel.getClassLabels();
-   if(!labels.includes(CLASS_OTHER))console.warn("OQTHERA: falta la clase de rechazo:",CLASS_OTHER);
-   if(photoStatus)photoStatus.textContent="Modelo visual experimental cargado. Las imágenes se analizan en este dispositivo.";
-   return visualModel;
-  }catch(error){
-   visualModel=null;
-   if(photoStatus)photoStatus.textContent="Modelo visual no disponible. El cuestionario funciona con normalidad.";
-   console.info("OQTHERA visual model:",error.message);
-   return null;
-  }finally{visualModelPromise=null;}
- })();
- return visualModelPromise;
+ if(visualModel)return visualModel;if(visualModelPromise)return visualModelPromise;
+ visualModelPromise=(async()=>{try{
+  if(!window.tmImage)throw new Error("TensorFlow.js o Teachable Machine no se han cargado");
+  const model=await tmImage.load(VISUAL.rutaModelo+"model.json",VISUAL.rutaModelo+"metadata.json");
+  if(!checkVisualLabels(model))throw new Error("Las etiquetas del modelo no coinciden con las clases esperadas");
+  visualModel=model;if(photoStatus)photoStatus.textContent="Modelo visual experimental cargado. Las fotografías se analizan localmente.";return visualModel;
+ }catch(error){visualModel=null;if(photoStatus)photoStatus.textContent="Análisis visual no disponible. El cuestionario funciona con normalidad.";console.info("OQTHERA visual model:",error.message);return null;
+ }finally{visualModelPromise=null;}})();return visualModelPromise;
 }
-function waitForImage(img){
- return new Promise((resolve,reject)=>{
-  if(img.complete&&img.naturalWidth){resolve();return;}
-  img.addEventListener("load",resolve,{once:true});
-  img.addEventListener("error",()=>reject(new Error("No se pudo leer una fotografía")), {once:true});
- });
-}
+function waitForImage(img){return new Promise((resolve,reject)=>{if(img.complete&&img.naturalWidth){resolve();return;}img.addEventListener("load",resolve,{once:true});img.addEventListener("error",()=>reject(new Error("No se pudo leer una fotografía")),{once:true});});}
 async function predictPhoto(img){
- await waitForImage(img);
- const predictions=await visualModel.predict(img);
- const byClass={};
- for(const item of predictions)byClass[item.className]=item.probability;
- const best=predictions.reduce((a,b)=>b.probability>a.probability?b:a);
- return {byClass,best:best.className,probability:best.probability};
+ await waitForImage(img);const predictions=await visualModel.predict(img);const porClase={};
+ for(const item of predictions)porClase[item.className]=item.probability;
+ const best=predictions.reduce((a,b)=>b.probability>a.probability?b:a);return {porClase,mejor:best.className,prob:best.probability};
 }
-async function analyzeVisualPhotos(images){
- if(!visualModel||!images.length)return null;
- const individual=[];
- for(const img of images)individual.push(await predictPhoto(img));
- const average={};
- for(const result of individual){
-  for(const [name,value] of Object.entries(result.byClass)){
-   average[name]=(average[name]||0)+value/individual.length;
-  }
- }
- const ranking=Object.entries(average).map(([name,probability])=>({name,probability})).sort((a,b)=>b.probability-a.probability);
- const votes=individual.filter(item=>item.probability>=PHOTO_VOTE_THRESHOLD&&item.best!==CLASS_OTHER).map(item=>item.best);
- return {ranking,individual,contradictory:new Set(votes).size>1};
+function averagePredictions(perPhoto){
+ const avg={};for(const result of perPhoto)for(const [clase,prob] of Object.entries(result.porClase))avg[clase]=(avg[clase]||0)+prob/perPhoto.length;
+ return Object.entries(avg).map(([clase,prob])=>({clase,prob})).sort((a,b)=>b.prob-a.prob);
+}
+function decideVisual(perPhoto){
+ if(!perPhoto.length)return {tipo:"incierto",alternativas:[]};
+ const ranking=averagePredictions(perPhoto);
+ const votos=perPhoto.filter(r=>r.prob>=VISUAL.umbralFoto&&r.mejor!==VISUAL.claseOtros).map(r=>r.mejor);
+ if(new Set(votos).size>1)return {tipo:"contradictorio"};
+ const [a,b]=ranking;const pOtros=ranking.find(r=>r.clase===VISUAL.claseOtros)?.prob??0;
+ if(!a||a.clase===VISUAL.claseOtros||pOtros>=VISUAL.umbralOtros)return {tipo:"otros"};
+ if(a.prob<VISUAL.umbralTop1||a.prob-(b?.prob??0)<VISUAL.margenMinimo)return {tipo:"incierto",alternativas:[a.clase,b?.clase].filter(Boolean)};
+ return {tipo:"sugerencia",clase:a.clase};
+}
+function photoNotice(){
+ if(!visualModel)return "El modelo visual no está disponible; las fotografías no se han analizado automáticamente.";
+ if(!lastVisualResult)return "Las fotografías aún no se han analizado. Pulsa «Combinar fotos y respuestas».";
+ return "Análisis experimental realizado en el navegador. La sugerencia aparece aparte y no modifica las puntuaciones del cuestionario.";
 }
 function renderVisualSuggestion(result){
- if(!visualBox)return;
- visualBox.replaceChildren();
- if(!result)return;
- const title=document.createElement("strong");
- title.textContent="Sugerencia visual (experimental)";
+ if(!visualBox)return;visualBox.replaceChildren();if(!result)return;
+ const title=document.createElement("strong");title.textContent="Sugerencia visual experimental";
  const message=document.createElement("p");
- const best=result.ranking[0];
- if(result.contradictory){
-  message.textContent="Las fotos dan señales contradictorias. Prueba con más luz o con otra cara de la muestra.";
- }else if(!best||best.name===CLASS_OTHER||best.probability<SUGGESTION_THRESHOLD){
-  message.textContent="No se puede clasificar con estas fotos. Prueba con otra cara, más luz o una imagen más cercana.";
- }else{
-  message.textContent=best.name+". Esta sugerencia no modifica los candidatos del cuestionario.";
- }
- visualBox.append(title,message);
+ const texts={contradictorio:"Las fotografías dan señales contradictorias. Prueba con más luz o desde otra cara.",otros:"No se puede clasificar con estas fotografías. Prueba otra cara o una imagen más cercana.",incierto:"No hay una sugerencia clara. Posibles opciones: "+(result.alternativas||[]).join(" o ")+".",sugerencia:result.clase+". Esta sugerencia no modifica los candidatos del cuestionario."};
+ message.textContent=texts[result.tipo]||"No se ha podido generar una sugerencia visual.";
+ const note=document.createElement("p");note.textContent="Modelo experimental entrenado con un conjunto limitado de fotografías; reconoce seis minerales. Úsalo como pista, no como identificación definitiva.";
+ visualBox.append(title,message,note);
+}
+function compareWithQuestionnaire(visual,candidatos){
+ if(!comparisonBox)return;comparisonBox.replaceChildren();if(!visual||visual.tipo!=="sugerencia")return;
+ const normalized=QUESTIONNAIRE_NAMES[visual.clase]||visual.clase;
+ comparisonBox.textContent=candidatos.some(candidate=>candidate.name===normalized)?"La sugerencia visual ("+visual.clase+") coincide con uno de los candidatos del cuestionario.":"La sugerencia visual ("+visual.clase+") no aparece entre los candidatos del cuestionario. Revisa las respuestas o repite las fotografías.";
 }
 async function runVisualAnalysis(){
  const images=Array.from(photoPreview?.querySelectorAll("img")||[]);
  if(!images.length){if(photoStatus)photoStatus.textContent="Añade al menos una fotografía para el análisis visual.";return;}
- const model=await loadVisualModel();
- if(!model)return;
+ const model=await loadVisualModel();if(!model){lastVisualResult=null;renderVisualSuggestion(null);return;}
  if(photoStatus)photoStatus.textContent="Analizando las fotografías localmente…";
- try{
-  const result=await analyzeVisualPhotos(images);
-  renderVisualSuggestion(result);
-  if(photoStatus)photoStatus.textContent="Análisis visual terminado. Es una sugerencia experimental, no una identificación definitiva.";
- }catch(error){
-  if(photoStatus)photoStatus.textContent="No se ha podido analizar alguna fotografía. El cuestionario sigue disponible.";
-  console.warn("OQTHERA image analysis:",error);
- }
+ try{const perPhoto=[];for(const img of images)perPhoto.push(await predictPhoto(img));lastVisualResult=decideVisual(perPhoto);renderVisualSuggestion(lastVisualResult);if(photoStatus)photoStatus.textContent="Análisis terminado. Es una sugerencia experimental, no una identificación definitiva.";
+ }catch(error){lastVisualResult=null;renderVisualSuggestion(null);if(photoStatus)photoStatus.textContent="No se ha podido analizar alguna fotografía. El cuestionario sigue disponible.";console.warn("OQTHERA image analysis:",error);}
 }
 loadVisualModel();
-
-analyzeButton?.addEventListener("click",async()=>{
- if(!selectedPhotos.length){photoStatus.textContent="Añade al menos una fotografía o continúa únicamente con el cuestionario.";return;}
- analyzeButton.disabled=true;
- try{
-  const answered=Object.values(answers).filter(value=>value&&value!=="unknown").length;
-  await runVisualAnalysis();
-  if(stepIndex===questions.length-1)showResult();
-  else{
-   const next=questions.findIndex((q,index)=>index>stepIndex&&!answers[q.key]);
-   if(next>=0){stepIndex=next;renderQuestion();}
-  }
-  if(photoStatus&&visualModel)photoStatus.textContent+=" Cuestionario: "+answered+" respuesta(s) conocidas.";
- }finally{analyzeButton.disabled=false;}
-});
 
 // Navegación móvil accesible.
 const menu=document.querySelector("#menu");
