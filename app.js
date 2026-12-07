@@ -220,6 +220,22 @@ async function runVisualAnalysis(){
 }
 loadVisualModel();
 
+
+analyzeButton?.addEventListener("click",async()=>{
+ if(!selectedPhotos.length){photoStatus.textContent="Añade al menos una fotografía o continúa únicamente con el cuestionario.";return;}
+ analyzeButton.disabled=true;
+ try{
+  const answered=Object.values(answers).filter(value=>value&&value!=="unknown").length;
+  await runVisualAnalysis();
+  if(stepIndex===questions.length-1)showResult();
+  else{
+   const next=questions.findIndex((q,index)=>index>stepIndex&&!answers[q.key]);
+   if(next>=0){stepIndex=next;renderQuestion();}
+  }
+  if(photoStatus&&visualModel)photoStatus.textContent+=" Cuestionario: "+answered+" respuesta(s) conocidas.";
+ }finally{analyzeButton.disabled=false;}
+});
+
 // Navegación móvil accesible.
 const menu=document.querySelector("#menu");
 const nav=document.querySelector("#main-nav");
