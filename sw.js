@@ -1,4 +1,6 @@
-const CACHE_NAME = "oqthera-shell-v7";
+const CACHE_APP = "oqthera-app-v8";
+const CACHE_MODEL = "oqthera-modelo-v1";
+const ACTIVE_CACHES = [CACHE_APP, CACHE_MODEL];
 const APP_SHELL = [
   "/GEOAI/",
   "/GEOAI/index.html",
@@ -22,7 +24,7 @@ const APP_SHELL = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
+    caches.open(CACHE_APP)
       .then(cache => cache.addAll(APP_SHELL))
       .then(() => self.skipWaiting())
   );
@@ -32,7 +34,7 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(key => key.startsWith("oqthera-shell-") && key !== CACHE_NAME)
+        keys.filter(key => (key.startsWith("oqthera-shell-") || key.startsWith("oqthera-app-") || key.startsWith("oqthera-modelo-")) && !ACTIVE_CACHES.includes(key))
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -43,11 +45,26 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
 
+  const url = new URL(request.url);
+  if (url.pathname.includes("/modelo/")) {
+    event.respondWith(
+      caches.open(CACHE_MODEL).then(async cache => {
+        const cached = await cache.match(request);
+        const refresh = fetch(request).then(response => {
+          if (response.ok) cache.put(request, response.clone());
+          return response;
+        }).catch(() => cached || Response.error());
+        return cached || refresh;
+      })
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(request).then(response => {
       if (response.ok) {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        caches.open(CACHE_APP).then(cache => cache.put(request, copy));
       }
       return response;
     }).catch(() =>
