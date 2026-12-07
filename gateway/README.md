@@ -29,6 +29,9 @@ Set environment variables in your local terminal or a private environment file (
 
 - `MINDAT_API_TOKEN`: token issued by Mindat, only after access and permitted use are confirmed.
 - `ALLOWED_ORIGINS`: comma-separated exact website origins. Default is `https://pnmonja.github.io`.
+- `MAX_CONCURRENT_REQUESTS`: maximum in-flight requests per worker (default `100`).
+- `REQUEST_QUEUE_TIMEOUT`: maximum time to wait for a request slot in seconds (default `0.25`).
+- `MAX_REQUESTS_PER_WINDOW`: per-process request limit per client and minute (default `30`).
 
 Run:
 
