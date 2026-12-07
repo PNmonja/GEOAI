@@ -55,6 +55,8 @@ const questions=[
 ];
 let stepIndex=0;
 let answers={};
+let selectedPhotos=[];
+let previewUrls=[];
 const questionArea=document.querySelector("#question-area");
 const stepCount=document.querySelector("#step-count");
 const progress=document.querySelector("#progress");
@@ -100,14 +102,56 @@ function showResult(){
  const level=x=>{const coverage=x.possible/10;return coverage>=.8&&x.ratio>=.75?"Coincidencia alta":coverage>=.4&&x.ratio>=.45?"Coincidencia media":"Coincidencia baja";};
  const describe=key=>({luster:"brillo",streak:"raya",hardness:"dureza observada",fracture:"rotura/exfoliación",acid:"reacción al ácido"}[key]||key);
  const summary=Object.entries(answers).map(([k,v])=>'<li><b>'+describe(k)+':</b> '+(answerLabels[k]?.[v]||"No lo sé")+'</li>').join("");
+ const photoSummary=selectedPhotos.length?'<p><b>Documentación visual:</b> '+selectedPhotos.length+' fotografía(s) adjunta(s) localmente. No han sido analizadas por un modelo de visión.</p>':'<p><b>Documentación visual:</b> no se han añadido fotografías.</p>';
  questionArea.innerHTML='<div class="result-card"><span class="result-label">ORIENTACIÓN PRELIMINAR · '+known+'/5 PISTAS CONOCIDAS</span><h3>'+(known<2?"Faltan pistas para distinguir entre estas opciones":"Candidatos para contrastar")+'</h3><p>Coincidencias relativas con reglas orientativas; no son probabilidades ni una confirmación científica.</p>'+(ranked.length?'<div class="candidate-list">'+ranked.map(x=>'<article><b>'+x.name+'</b><strong>'+level(x)+'</strong><p><b>Coincide:</b> '+(x.matches.length?x.matches.map(describe).join(", "):"ninguna propiedad registrada")+'.</p><p><b>No coincide:</b> '+(x.mismatches.length?x.mismatches.map(describe).join(", "):"ninguna de las propiedades respondidas")+'.</p><p><b>Qué comprobar para distinguirlo:</b> '+x.next+'</p><small>'+x.why+'</small></article>').join("")+'</div>':"<p>No hay información suficiente para proponer candidatos.</p>")+'<details class="answer-summary" open><summary>Resumen de respuestas</summary><ul>'+summary+'</ul></details><p class="result-caution">Resultado orientativo; confirma con una fuente especializada. Si hay muchas respuestas desconocidas, faltan pistas para distinguir entre estas opciones. No realices pruebas químicas ni destructivas por tu cuenta.</p><div class="result-actions"><button type="button" class="btn ghost" id="edit-answers">EDITAR RESPUESTAS</button><button type="button" class="btn" id="try-again">VOLVER A EMPEZAR</button></div></div>';
  document.querySelector("#edit-answers")?.addEventListener("click",()=>{stepIndex=0;renderQuestion()});
  document.querySelector("#try-again")?.addEventListener("click",restart);
 }
-function restart(){stepIndex=0;answers={};renderQuestion()}
+function clearPhotoPreviews(){previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];}
+function restart(){
+ stepIndex=0;answers={};selectedPhotos=[];clearPhotoPreviews();
+ const preview=document.querySelector("#photo-preview");
+ if(preview)preview.textContent="Aún no has seleccionado imágenes.";
+ const input=document.querySelector("#specimen-photos");if(input)input.value="";
+ renderQuestion();
+}
 back?.addEventListener("click",()=>{if(stepIndex>0){stepIndex--;renderQuestion()}});
 document.querySelector("#restart")?.addEventListener("click",restart);
 renderQuestion();
+
+// Fase 1: carga local y combinación documental con las respuestas.
+const photoInput=document.querySelector("#specimen-photos");
+const photoPreview=document.querySelector("#photo-preview");
+const photoStatus=document.querySelector("#photo-status");
+const analyzeButton=document.querySelector("#analyze-specimen");
+photoInput?.addEventListener("change",()=>{
+ clearPhotoPreviews();selectedPhotos=[];
+ const files=Array.from(photoInput.files||[]);
+ if(files.length>3){photoStatus.textContent="Selecciona como máximo tres fotografías.";photoInput.value="";return;}
+ for(const file of files){
+  if(!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type)||file.size>8*1024*1024){
+   photoStatus.textContent="Archivo rechazado: usa JPG, PNG, WebP o AVIF de hasta 8 MB cada uno.";
+   photoPreview.textContent="No se han aceptado los archivos seleccionados.";photoInput.value="";return;
+  }
+ }
+ selectedPhotos=files;photoPreview.replaceChildren();
+ if(!files.length){photoPreview.textContent="Aún no has seleccionado imágenes.";return;}
+ files.forEach((file,index)=>{
+  const url=URL.createObjectURL(file);previewUrls.push(url);
+  const figure=document.createElement("figure");
+  const img=document.createElement("img");img.src=url;img.alt="Vista previa de la fotografía "+(index+1)+" de la muestra";img.loading="lazy";img.width=160;img.height=120;
+  const caption=document.createElement("figcaption");caption.textContent="Vista "+(index+1)+" · "+(file.size/1024/1024).toFixed(1)+" MB";
+  figure.append(img,caption);photoPreview.append(figure);
+ });
+ photoStatus.textContent=files.length+" fotografía(s) preparadas. Permanecen en este dispositivo.";
+});
+analyzeButton?.addEventListener("click",()=>{
+ if(!selectedPhotos.length){photoStatus.textContent="Añade al menos una fotografía o continúa únicamente con el cuestionario.";return;}
+ const answered=Object.values(answers).filter(value=>value&&value!=="unknown").length;
+ photoStatus.textContent=selectedPhotos.length+" fotografía(s) combinadas documentalmente con "+answered+" respuesta(s) conocidas. La imagen aún no se clasifica automáticamente; los candidatos proceden solo de las propiedades del cuestionario.";
+ if(stepIndex===questions.length-1)showResult();
+ else {const next=questions.findIndex((q,index)=>index>stepIndex&&!answers[q.key]);if(next>=0){stepIndex=next;renderQuestion();}}
+});
 
 // Navegación móvil accesible.
 const menu=document.querySelector("#menu");
