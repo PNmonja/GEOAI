@@ -45,13 +45,13 @@ search?.addEventListener("input",renderSamples);
 filter?.addEventListener("change",renderSamples);
 loadCatalog();
 
-// Guía de propiedades: no usa fotografías ni afirma reconocer imágenes.
+// Cuestionario OQTHERA: cinco pasos, respuestas opcionales y puntuación explicable.
 const questions=[
- {title:"¿Qué tipo de brillo observas?",help:"Observa la superficie con luz normal. El brillo es una pista, no una identificación por sí solo.",key:"luster",options:[["Metálico","metal"],["Vítreo","vitreous"],["Nacarado o sedoso","pearly"],["Mate o terroso","dull"],["No puedo determinarlo","unknown"]]},
- {title:"¿Qué ocurre al intentar marcar la muestra?",help:"No dañes piezas valiosas ni hagas pruebas sobre muestras prestadas. La comparación solo es útil si el material que frota la muestra tiene dureza conocida. No uses otra roca cualquiera como patrón.",key:"scratch",options:[["La uña deja una marca","nail_marks"],["La uña no la marca; una muestra de referencia conocida sí","known_reference_marks"],["No se marca con la uña ni con esa referencia","neither_marks"],["No lo he comprobado / no lo sé","unknown"]]},
- {title:"¿Cuánta luz atraviesa la muestra?",help:"Obsérvala con luz detrás, si es posible. En agregados gruesos la transparencia puede diferir de la de un cristal fino.",key:"transparency",options:[["Se ve claramente a través","transparent"],["Deja pasar luz, pero no permite ver con claridad","translucent"],["No deja pasar luz","opaque"],["No puedo determinarlo","unknown"]]},
- {title:"¿Qué exfoliación o tipo de rotura observas?",help:"La exfoliación genera superficies planas repetidas; la fractura es una rotura sin esos planos. No golpees la muestra para comprobarlo.",key:"cleavage",options:[["Láminas finas","sheets"],["Planos romboédricos","rhombohedral"],["Planos cúbicos, cercanos a 90°","cubic"],["Una dirección de exfoliación marcada","one_direction"],["Fractura curva o concoidea","conchoidal"],["No lo sé","unknown"]]},
- {title:"¿Conoces el color de la raya? (Opcional)",help:"La raya es el color del polvo que deja el mineral sobre una placa adecuada. No hace falta realizar esta prueba: puedes omitirla.",key:"streak",options:[["Blanca o clara","light"],["Oscura o de otro color","dark"],["Omitir / no se ha comprobado","unknown"]]}
+ {key:"luster",title:"¿Qué tipo de brillo observas?",help:"Ejemplos orientativos: metálico (reflejo de metal), vítreo (como vidrio), nacarado o sedoso, mate. Observa sin raspar la muestra.",options:[["Metálico","metallic"],["Vítreo","vitreous"],["Nacarado o sedoso","pearly"],["Mate o terroso","dull"]]},
+ {key:"streak",title:"¿Qué color tiene la raya?",help:"La raya es el color del polvo sobre una placa de prueba adecuada. Es opcional: no frotes piezas valiosas ni superficies desconocidas.",options:[["Blanca o clara","light"],["Oscura","dark"],["Rojiza o parda rojiza","reddish"]]},
+ {key:"hardness",title:"¿Qué observación de dureza tienes?",help:"No uses navajas ni herramientas cortantes. Si no tienes una prueba segura y supervisada, selecciona «No lo sé». No dañes muestras.",options:[["La uña deja marca","nail"],["La uña no deja marca","not_nail"],["No lo he comprobado","unknown"]]},
+ {key:"fracture",title:"¿Cómo se rompe o separa la muestra?",help:"No golpees ni rompas la muestra para responder. Elige solo lo que ya observes en una superficie rota.",options:[["En láminas","sheets"],["En planos regulares","planes"],["Con fractura curva o concoidea","curved"],["Irregular, sin planos claros","irregular"]]},
+ {key:"acid",title:"¿Se ha comprobado su reacción con ácido diluido?",help:"Esta prueba no es necesaria para completar la guía. No manipules ácidos: solo debe realizarla personal cualificado con protección y protocolo adecuado.",options:[["Sí, reacción observada por personal cualificado","yes"],["No hubo reacción en una prueba cualificada","no"],["No se ha probado / No lo sé","unknown"]]}
 ];
 let stepIndex=0;
 let answers={};
@@ -59,53 +59,50 @@ const questionArea=document.querySelector("#question-area");
 const stepCount=document.querySelector("#step-count");
 const progress=document.querySelector("#progress");
 const back=document.querySelector("#back");
-
+const progressWrap=document.querySelector("#progress-wrap");
+const answerLabels={luster:{metallic:"Metálico",vitreous:"Vítreo",pearly:"Nacarado o sedoso",dull:"Mate o terroso"},streak:{light:"Blanca o clara",dark:"Oscura",reddish:"Rojiza"},hardness:{nail:"La uña deja marca",not_nail:"La uña no deja marca"},fracture:{sheets:"En láminas",planes:"En planos regulares",curved:"Fractura curva o concoidea",irregular:"Irregular"},acid:{yes:"Sí, prueba cualificada",no:"No, prueba cualificada"}};
 function renderQuestion(){
  if(!questionArea)return;
- const q=questions[stepIndex];
- stepCount.textContent=`PASO 0${stepIndex+1} / 05`;
- progress.style.width=((stepIndex+1)/5*100)+"%";
+ const q=questions[stepIndex], current=answers[q.key]??"unknown";
+ stepCount.textContent="Paso "+(stepIndex+1)+" de "+questions.length;
+ progress.style.width=((stepIndex+1)/questions.length*100)+"%";
+ progressWrap?.setAttribute("aria-valuenow",String(stepIndex+1));
  back.disabled=stepIndex===0;
- questionArea.innerHTML=`<h3>${q.title}</h3><p>${q.help}</p><div class="answers">${q.options.map(([label,value])=>`<button class="answer ${answers[q.key]===value?"selected":""}" data-value="${value}">${label}<span>→</span></button>`).join("")}</div>`;
+ questionArea.innerHTML='<h3 id="question-title">'+q.title+'</h3><p id="question-help">'+q.help+'</p><div class="answers" role="group" aria-labelledby="question-title" aria-describedby="question-help">'+q.options.map(([label,value])=>'<button type="button" class="answer '+(current===value?"selected":"")+'" data-value="'+value+'" aria-pressed="'+(current===value)+'">'+label+'</button>').join("")+'<button type="button" class="answer answer-unknown '+(current==="unknown"?"selected":"")+'" data-value="unknown" aria-pressed="'+(current==="unknown")+'">No lo sé</button></div>';
  questionArea.querySelectorAll(".answer").forEach(btn=>btn.addEventListener("click",()=>{
-   answers[q.key]=btn.dataset.value;
-   if(stepIndex<questions.length-1){stepIndex++;renderQuestion()}else showResult();
+  answers[q.key]=btn.dataset.value;
+  if(stepIndex<questions.length-1){stepIndex++;renderQuestion()}else showResult();
  }));
 }
-function scoreMineral(m){
- let score=0, known=0;
- const l=answers.luster,t=answers.transparency,s=answers.scratch,c=answers.cleavage;
- if(l!=="unknown"){known++;if(l==="pearly"&&(m.name==="Moscovita"||m.name==="Biotita"||m.name==="Yeso"))score+=1;}
- if(t!=="unknown"){known++; /* La transparencia depende también del grosor y del estado de la muestra; no se usa para descartar. */}
- if(s!=="unknown"){
-   known++;
-   // La prueba con la uña solo orienta hacia materiales relativamente blandos.
-   // Una roca cualquiera no es un patrón de dureza; no se asignan puntos por esa opción.
-   if(s==="nail_marks"&&(m.name==="Yeso"||m.name==="Halita"))score+=1;
+const profiles=[
+ {id:"MIN-001",name:"Cuarzo",luster:["vitreous"],streak:["light"],hardness:["not_nail"],fracture:["curved"],acid:["no"],why:"Brillo vítreo, raya clara y fractura concoidea; normalmente no se marca con la uña.",next:"Para distinguirlo de calcita, contrasta la dureza con una prueba profesional adecuada."},
+ {id:"MIN-002",name:"Calcita",luster:["vitreous","pearly"],streak:["light"],hardness:["not_nail"],fracture:["planes"],acid:["yes"],why:"Puede presentar brillo vítreo o nacarado, raya clara y exfoliación romboédrica.",next:"La reacción con ácido diluido, realizada por personal cualificado, ayuda a distinguirla del cuarzo."},
+ {id:"MIN-003",name:"Yeso",luster:["vitreous","pearly"],streak:["light"],hardness:["nail"],fracture:["planes","sheets"],acid:["no"],why:"Su baja dureza y exfoliación son compatibles con las observaciones.",next:"La marca de la uña es una pista orientativa; contrasta con exfoliación y referencias."},
+ {id:"MIN-004",name:"Halita",luster:["vitreous"],streak:["light"],hardness:["nail"],fracture:["planes"],acid:["no"],why:"Brillo vítreo, raya clara y exfoliación cúbica pueden ser compatibles.",next:"La forma cúbica de la exfoliación la ayuda a diferenciar de yeso."},
+ {id:"MIN-005",name:"Moscovita",luster:["pearly","vitreous"],streak:["light"],hardness:["nail"],fracture:["sheets"],acid:["no"],why:"La exfoliación basal en láminas y el brillo nacarado son pistas relevantes.",next:"Compara el color y aspecto de las láminas con biotita; no uses una sola propiedad."},
+ {id:"MIN-006",name:"Biotita (grupo)",luster:["pearly","vitreous"],streak:["light","dark"],hardness:["nail","not_nail"],fracture:["sheets"],acid:["no"],why:"La exfoliación en láminas y el brillo nacarado son compatibles con una mica.",next:"Contrasta color, composición y referencias para diferenciarla de moscovita."}
+];
+function scoreMineral(mineral){
+ let points=0,possible=0,matches=[],mismatches=[];
+ const weights={luster:2,streak:1,hardness:2,fracture:3,acid:2};
+ for(const key of Object.keys(weights)){
+  const value=answers[key];
+  if(!value||value==="unknown")continue;
+  possible+=weights[key];
+  if(mineral[key].includes(value)){points+=weights[key];matches.push(key)}
+  else mismatches.push(key);
  }
- if(c!=="unknown"){
-   known++;
-   if(c==="sheets"&&(m.name==="Moscovita"||m.name==="Biotita"))score+=3;
-   if(c==="rhombohedral"&&m.name==="Calcita")score+=3;
-   if(c==="cubic"&&m.name==="Halita")score+=3;
-   if(c==="one_direction"&&m.name==="Yeso")score+=2;
-   if(c==="conchoidal"&&m.name==="Cuarzo")score+=2;
- }
- return {score,known};
+ return {id:mineral.id,name:mineral.name,points,possible,matches,mismatches,ratio:possible?points/possible:0,why:mineral.why,next:mineral.next};
 }
 function showResult(){
- const anyKnown=Object.values(answers).some(v=>v!=="unknown");
- if(!anyKnown){questionArea.innerHTML=`<div class="result-card"><span class="result-label">SIN INFORMACIÓN SUFICIENTE</span><h3>No es posible orientar la identificación.</h3><p>Necesitamos al menos una propiedad observable. Puedes reiniciar la guía cuando tengas más información.</p><button class="btn" id="try-again">VOLVER A EMPEZAR</button></div>`;document.querySelector("#try-again").addEventListener("click",restart);return}
- const ranked=minerals.filter(m=>m.type==="Mineral").map(m=>({m,...scoreMineral(m)})).filter(x=>x.known>0).sort((a,b)=>b.score-a.score);
- const uncertain=Object.entries(answers).filter(([key,value])=>key!=="streak"&&value==="unknown").length;
- const bestScore=ranked.length?ranked[0].score:0;
- // No mostramos minerales elegidos por el orden del catálogo cuando ninguna propiedad los respalda.
- const top=bestScore>0?ranked.filter(x=>x.score===bestScore):[];
- const hasConflict=false;
- const heading=top.length?"Posibilidades compatibles para contrastar":"Información insuficiente para orientar la identificación";
- const candidatesHtml=top.length?`<div class="candidate-list">${top.map(x=>`<article><b>${x.m.name}</b><span>${x.m.formula}</span><p>${x.m.description}</p><small>Posibles confusiones: ${x.m.confusions}</small><span>Ficha propia OQTHERA · pendiente de revisión científica</span></article>`).join("")}</div>`:`<p>${hasConflict?"Una o más propiedades no encajan con las referencias del conjunto inicial de seis minerales.":"No hay una coincidencia respaldada por las propiedades seleccionadas."} No mostraremos minerales al azar. Observa otras características o consulta una persona especialista.</p>`;
- questionArea.innerHTML=`<div class="result-card"><span class="result-label">ORIENTACIÓN PRELIMINAR · NO ES UN DIAGNÓSTICO</span><h3>${heading}</h3><p>La guía compara algunas propiedades declaradas. La dureza se trata solo como una observación orientativa; no calcula probabilidades ni confirma la identidad de una muestra.</p>${candidatesHtml}<p class="result-caution">${uncertain? "Hay propiedades sin determinar; la orientación es especialmente limitada.":"Las propiedades usadas son insuficientes para confirmar un mineral."} Si ninguna opción encaja, no fuerces una identificación.</p><button class="btn" id="try-again">NUEVA OBSERVACIÓN ↺</button></div>`;
- document.querySelector("#try-again").addEventListener("click",restart);
+ const known=Object.entries(answers).filter(([,v])=>v!=="unknown").length;
+ const ranked=profiles.map(scoreMineral).filter(x=>x.possible>0).sort((a,b)=>b.points-a.points||b.ratio-a.ratio).slice(0,3);
+ const level=x=>x.ratio>=.75?"Coincidencia alta":x.ratio>=.45?"Coincidencia media":"Coincidencia baja";
+ const describe=key=>({luster:"brillo",streak:"raya",hardness:"dureza observada",fracture:"rotura/exfoliación",acid:"reacción al ácido"}[key]||key);
+ const summary=Object.entries(answers).map(([k,v])=>'<li><b>'+describe(k)+':</b> '+(answerLabels[k]?.[v]||"No lo sé")+'</li>').join("");
+ questionArea.innerHTML='<div class="result-card"><span class="result-label">ORIENTACIÓN PRELIMINAR · '+known+'/5 PISTAS CONOCIDAS</span><h3>'+(known<2?"Faltan pistas para distinguir entre estas opciones":"Candidatos para contrastar")+'</h3><p>Coincidencias relativas con reglas orientativas; no son probabilidades ni una confirmación científica.</p>'+(ranked.length?'<div class="candidate-list">'+ranked.map(x=>'<article><b>'+x.name+'</b><strong>'+level(x)+'</strong><p><b>Coincide:</b> '+(x.matches.length?x.matches.map(describe).join(", "):"ninguna propiedad registrada")+'.</p><p><b>No coincide:</b> '+(x.mismatches.length?x.mismatches.map(describe).join(", "):"ninguna de las propiedades respondidas")+'.</p><p><b>Qué comprobar para distinguirlo:</b> '+x.next+'</p><small>'+x.why+'</small></article>').join("")+'</div>':"<p>No hay información suficiente para proponer candidatos.</p>")+'<details class="answer-summary" open><summary>Resumen de respuestas</summary><ul>'+summary+'</ul></details><p class="result-caution">Resultado orientativo; confirma con una fuente especializada. Si hay muchas respuestas desconocidas, faltan pistas para distinguir entre estas opciones. No realices pruebas químicas ni destructivas por tu cuenta.</p><div class="result-actions"><button type="button" class="btn ghost" id="edit-answers">EDITAR RESPUESTAS</button><button type="button" class="btn" id="try-again">VOLVER A EMPEZAR</button></div></div>';
+ document.querySelector("#edit-answers")?.addEventListener("click",()=>{stepIndex=0;renderQuestion()});
+ document.querySelector("#try-again")?.addEventListener("click",restart);
 }
 function restart(){stepIndex=0;answers={};renderQuestion()}
 back?.addEventListener("click",()=>{if(stepIndex>0){stepIndex--;renderQuestion()}});
