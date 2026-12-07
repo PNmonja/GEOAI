@@ -71,14 +71,27 @@
       <label class="eyebrow">01 — LABORATORIO DE OBSERVACIÓN</label>
       <h2>Una muestra.<br><em>Varias pistas.</em></h2>
       <p>Esta primera versión trabaja con un conjunto limitado de minerales frecuentes. Responde solo a propiedades que hayas observado. Si no tienes información suficiente, puedes indicarlo.</p>
-      <div class="notice"><b>Importante</b><br>La herramienta actual es una guía de decisión basada en propiedades declaradas; todavía no analiza fotografías mediante un modelo de visión artificial. No confirma identidades.</div>
+      <div class="notice"><b>Importante</b><br>La fotografía se combina con tus respuestas como documentación visual. En esta fase todavía no hay un clasificador entrenado que interprete la imagen; no confirma identidades.</div>
       <div class="accepted"><b>Conjunto inicial admitido</b><span>Cuarzo · Calcita · Yeso · Halita · Moscovita · Biotita</span></div>
     </div>
-    <div class="lab-panel">
-      <div class="panel-head"><span>OQTHERA / FIELD ANALYSIS</span><span id="step-count">PASO 01 / 04</span></div>
-      <div id="progress-wrap" class="progress" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i id="progress"></i></div>
-      <div id="question-area" aria-live="polite"></div>
-      <div class="panel-foot"><button id="back" type="button" disabled>← ATRÁS</button><button id="restart">REINICIAR ↺</button></div>
+    <div class="analysis-tools">
+      <div class="lab-panel">
+        <div class="panel-head"><span>OQTHERA / FIELD ANALYSIS</span><span id="step-count">PASO 01 / 05</span></div>
+        <div id="progress-wrap" class="progress" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i id="progress"></i></div>
+        <div id="question-area" aria-live="polite"></div>
+        <div class="panel-foot"><button id="back" type="button" disabled>← ATRÁS</button><button id="restart" type="button">REINICIAR ↺</button></div>
+      </div>
+      <aside class="photo-panel" aria-labelledby="photo-title">
+        <label class="eyebrow">FASE 1 · APOYO VISUAL</label>
+        <h3 id="photo-title">Añade fotografías de la muestra</h3>
+        <p>Sube hasta tres vistas: muestra completa con escala, detalle de cristales o textura y otra cara. Usa luz uniforme y fondo neutro.</p>
+        <label class="upload-control" for="specimen-photos">Seleccionar fotografías</label>
+        <input id="specimen-photos" type="file" accept="image/jpeg,image/png,image/webp,image/avif" capture="environment" multiple>
+        <div id="photo-preview" class="photo-preview" aria-live="polite"><p>Aún no has seleccionado imágenes.</p></div>
+        <p class="photo-privacy">Las imágenes se previsualizan en este dispositivo. No se envían ni guardan en un servidor.</p>
+        <button id="analyze-specimen" class="btn" type="button">COMBINAR FOTOS Y RESPUESTAS</button>
+        <p id="photo-status" class="commons-status" role="status">La foto aporta documentación; en esta fase no se interpreta automáticamente.</p>
+      </aside>
     </div>
   </section>
 
