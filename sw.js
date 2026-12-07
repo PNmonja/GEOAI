@@ -47,16 +47,21 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
   if (url.pathname.includes("/modelo/")) {
-    event.respondWith(
-      caches.open(CACHE_MODEL).then(async cache => {
-        const cached = await cache.match(request);
-        const refresh = fetch(request).then(response => {
-          if (response.ok) cache.put(request, response.clone());
-          return response;
-        }).catch(() => cached || Response.error());
-        return cached || refresh;
-      })
-    );
+    event.respondWith((async () => {
+      // Network-first: no crea una caché vacía ante un 404 y actualiza
+      // el modelo almacenado cuando hay una respuesta correcta.
+      const cached = await caches.match(request);
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          const cache = await caches.open(CACHE_MODEL);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        return cached || Response.error();
+      }
+    })());
     return;
   }
 
