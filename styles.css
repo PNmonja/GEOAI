@@ -217,3 +217,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .photo-panel .btn{width:100%;margin-top:10px}
 @media(max-width:980px){.analysis-tools{grid-template-columns:1fr}}
 @media(max-width:560px){.photo-preview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Sugerencia visual experimental: separada de los resultados del cuestionario. */
+.visual-suggestion{margin-top:14px;padding:14px;border:1px solid #28627a;background:#0d1d2b;color:#d9eaf4;line-height:1.65}
+.visual-suggestion:empty{display:none}
+.visual-suggestion strong{display:block;color:#67ddf5;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.visual-suggestion p{margin:0;font-size:13px}
