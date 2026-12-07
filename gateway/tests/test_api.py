@@ -109,3 +109,14 @@ def test_successful_lookup_is_reused_from_short_cache(monkeypatch):
     first, second = asyncio.run(run())
     assert calls == 1
     assert first == second == {"results": []}
+
+
+
+def test_gateway_returns_retryable_overload_instead_of_queueing_forever():
+    with TestClient(app) as client:
+        app.state.request_slots = asyncio.Semaphore(0)
+        response = client.get("/health")
+
+    assert response.status_code == 503
+    assert response.headers["Retry-After"] == "1"
+    assert response.json()["detail"] == "Gateway is busy. Please retry shortly."
