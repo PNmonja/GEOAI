@@ -19,9 +19,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 <header class="top">
   <a class="brand" href="#inicio" aria-label="OQTHERA, inicio"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a>
   <nav id="main-nav" aria-label="Navegación principal"><a href="#identificar">Identificar</a><a href="#coleccion">Colección</a><a href="#field-explorer">Territorio</a><a href="#fuentes">Fuentes</a><a href="#sobre">Sobre el proyecto</a></nav>
@@ -30,7 +31,7 @@
 </header>
 
 <main id="main-content">
-  <section class="hero">
+  <section class="hero" id="inicio">
     <div class="hero-copy">
       <label class="eyebrow">ARCHIVO DIGITAL · CIENCIAS DE LA TIERRA</label>
       <h1>Cada día sé que estoy despierto,<br><em>pero nada importa... salvo el mañana.</em></h1>
@@ -125,21 +126,7 @@
     <p class="small-note">La sección queda preparada como estructura; sus fichas y claves se añadirán cuando cada dato tenga referencias y revisión.</p>
   </section>
 
-  <section id="emergencias" class="section emergency-section secondary-content">
-    <label class="eyebrow">08 — SEGURIDAD EN EL CAMPO</label>
-    <h2>Información de <em>emergencias.</em></h2>
-    <p class="section-lead">Guías breves para saber cómo actuar ante imprevistos durante una salida. No sustituyen a los servicios de emergencia ni a la formación oficial.</p>
-    <div class="emergency-call"><div><b>Emergencia inmediata en España</b><p>Aléjate del peligro si puedes hacerlo sin exponerte y llama al 112. Indica qué ocurre, dónde estás y si hay personas en peligro.</p></div><a class="btn" href="tel:112">LLAMAR AL 112</a></div>
-    <div class="emergency-grid">
-      <article><h3>Si te pierdes</h3><p>Detente en un lugar seguro, evita seguir caminos desconocidos, intenta localizar tu posición y contacta con el 112 si no puedes regresar o existe riesgo. Conserva batería y comparte referencias visibles.</p></article>
-      <article><h3>Ante una tormenta</h3><p>Abandona crestas, cumbres, zonas expuestas y cauces. Busca refugio seguro en un edificio o vehículo cerrado. No te refugies bajo árboles aislados ni junto a estructuras metálicas.</p></article>
-      <article><h3>Ante un incendio forestal</h3><p>Llama al 112, aléjate del humo y sigue las indicaciones oficiales. No atravieses humo ni intentes acercarte al frente del incendio para observarlo o fotografiarlo.</p></article>
-      <article><h3>Si alguien se lesiona</h3><p>Asegura primero la zona. Llama al 112 si la lesión es grave, hay pérdida de conocimiento o no sabes cómo actuar. Sigue las instrucciones del operador y no muevas a la persona si sospechas una lesión importante, salvo peligro inmediato.</p></article>
-      <article><h3>Ante una crecida o riada</h3><p>Aléjate de barrancos, ramblas y cauces. No cruces agua en movimiento ni a pie ni en vehículo. Busca terreno elevado y sigue los avisos oficiales.</p></article>
-      <article><h3>Si encuentras un fósil</h3><p>No lo extraigas ni alteres el afloramiento. Fotografía el contexto desde una distancia segura, anota la ubicación de forma responsable y consulta a la autoridad patrimonial competente.</p></article>
-    </div>
-    <p class="small-note">Contenido inicial para España. Antes de publicar la sección como guía definitiva, revisaremos cada protocolo con fuentes oficiales de protección civil, emergencias y autoridades autonómicas.</p>
-  </section>
+  <section class="section safety-teaser"><label class="eyebrow">SEGURIDAD Y ENTORNO</label><h2>Explorar también es <em>prevenir.</em></h2><p class="section-lead">Consulta las pautas de seguridad, emergencias y conservación antes de salir al campo.</p><a class="btn" href="seguridad.html">SEGURIDAD EN EL CAMPO ↗</a></section>
 
   <section id="responsabilidad" class="project-section"><span id="sobre"></span>
     <div class="section project-grid">
@@ -168,7 +155,7 @@
 </main>
 
 <footer><a href="seguridad.html">Seguridad en el campo</a><a class="brand" href="#inicio"><span class="brand-mark">✧</span><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a><p>Explora · Identifica · Descubre</p><small>OQTHERA · CIENCIA, RESPETO Y RESPONSABILIDAD</small> <a href="RIGHTS_AND_ATTRIBUTION.md">Autoría y licencias</a><a href="privacidad.html">Privacidad</a></footer>
-<a class="skip-link" href="#main-content">Saltar al contenido principal</a><script src="app.js"></script>
+<script src="app.js"></script>
 <script src="commons-gallery.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/GEOAI/sw.js").catch(error=>console.warn("OQTHERA offline mode:",error)));}</script>
 </body></html>
