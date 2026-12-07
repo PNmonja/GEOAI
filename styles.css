@@ -185,3 +185,19 @@ body:not(.discipline-page){background:#07111b url('https://images.unsplash.com/p
 body:not(.discipline-page):before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(4,10,18,.94),rgba(4,10,18,.78) 48%,rgba(4,10,18,.88)),linear-gradient(180deg,rgba(4,10,18,.55),rgba(4,10,18,.9))}
 body:not(.discipline-page) .hero{position:relative;isolation:isolate;background:linear-gradient(90deg,rgba(5,12,20,.55),rgba(5,12,20,.12));border-bottom:1px solid #67d9f522}
 body:not(.discipline-page) .hero-art{background:linear-gradient(145deg,rgba(5,18,29,.62),rgba(5,12,22,.8)),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85') center/cover;border-color:#65d9f577}
+
+/* Accesibilidad OQTHERA: foco visible, contraste y movimiento reducido. */
+:focus-visible{outline:3px solid #8bd5ff;outline-offset:3px}
+.skip-link{position:absolute;left:1rem;top:-5rem;z-index:9999;background:#fff;color:#111;padding:.8rem 1rem;border-radius:.4rem}
+.skip-link:focus{top:1rem}
+button,a,input,select,summary{touch-action:manipulation}
+button:disabled{opacity:.55;cursor:not-allowed}
+.progress[role=progressbar]{overflow:hidden}
+.answer[aria-pressed=true]{border-color:#8bd5ff;box-shadow:0 0 0 2px #8bd5ff inset}
+.secondary-content{border-top:1px solid rgba(255,255,255,.12)}
+.result-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+.answer-summary{margin:1rem 0;padding:1rem;border:1px solid rgba(255,255,255,.2);border-radius:.5rem}
+.answer-summary summary{cursor:pointer;font-weight:700}
+.candidate-list article{margin:.75rem 0;padding:1rem;border:1px solid rgba(255,255,255,.18);border-radius:.5rem}
+.candidate-list article strong{display:block;color:#9bd7ff;margin:.3rem 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
