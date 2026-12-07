@@ -1,5 +1,5 @@
 const CACHE_APP = "oqthera-app-v8";
-const CACHE_MODEL = "oqthera-modelo-v1";
+const CACHE_MODEL = "oqthera-modelo-v2";
 const ACTIVE_CACHES = [CACHE_APP, CACHE_MODEL];
 const APP_SHELL = [
   "/GEOAI/",
