@@ -1,3 +1,5 @@
+import asyncio
+import json
 import logging
 import os
 import re
@@ -18,7 +20,7 @@ MINDAT_API_BASE = "https://api.mindat.org"
 MINDAT_TOKEN = os.getenv("MINDAT_API_TOKEN", "").strip()
 ENVIRONMENT = os.getenv("RAILWAY_ENVIRONMENT", os.getenv("ENVIRONMENT", "production")).lower()
 IS_PRODUCTION = ENVIRONMENT == "production"
-APP_VERSION = "0.2.0"
+APP_VERSION = "0.3.0"
 
 _raw_origins = os.getenv("ALLOWED_ORIGINS", "https://pnmonja.github.io")
 ALLOWED_ORIGINS = [item.strip().rstrip("/") for item in _raw_origins.split(",") if item.strip()]
@@ -31,6 +33,9 @@ WINDOW_SECONDS = 60
 MAX_REQUESTS_PER_WINDOW = int(os.getenv("MAX_REQUESTS_PER_WINDOW", "30"))
 MAX_TRACKED_CLIENTS = 10_000
 MAX_UPSTREAM_BYTES = 1_000_000
+UPSTREAM_CONCURRENCY = 10
+CACHE_TTL_SECONDS = 30
+MAX_CACHE_ENTRIES = 256
 MINDAT_TIMEOUT = httpx.Timeout(12.0, connect=4.0)
 _requests: dict[str, deque[float]] = defaultdict(deque)
 
@@ -44,6 +49,9 @@ async def lifespan(app: FastAPI):
         limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
         headers={"Accept": "application/json", "User-Agent": "OQTHERA-Gateway/0.2"},
     )
+    app.state.upstream_slots = asyncio.Semaphore(UPSTREAM_CONCURRENCY)
+    app.state.response_cache = {}
+    app.state.cache_lock = asyncio.Lock()
     yield
     await app.state.http.aclose()
 
@@ -124,39 +132,63 @@ def require_token() -> str:
 
 async def mindat_get(request: Request, path: str, params: dict[str, Any]) -> Any:
     token = require_token()
+    # Cache only successful, read-only JSON lookups briefly to reduce upstream
+    # traffic and latency. Keys include the endpoint and normalized parameters.
+    cache_key = (path, tuple(sorted((key, str(value)) for key, value in params.items())))
+    now = time.monotonic()
+    async with request.app.state.cache_lock:
+        cached = request.app.state.response_cache.get(cache_key)
+        if cached and cached[0] > now:
+            return cached[1]
+        if cached:
+            request.app.state.response_cache.pop(cache_key, None)
+
     headers = {"Authorization": f"Token {token}"}
     try:
-        async with request.app.state.http.stream("GET", path, params=params, headers=headers) as response:
-            if response.status_code in (301, 302, 303, 307, 308):
-                raise HTTPException(status_code=502, detail="Mindat returned an unexpected redirect.")
-            if response.status_code in (401, 403):
-                logger.error("Mindat credentials or permissions rejected (HTTP %s).", response.status_code)
-                raise HTTPException(status_code=502, detail="Mindat rejected the configured credentials or permissions.")
-            if response.status_code == 429:
-                raise HTTPException(status_code=503, detail="Mindat rate limit reached.")
-            if response.status_code >= 500:
-                logger.warning("Mindat upstream error status=%s endpoint=%s", response.status_code, path)
-                raise HTTPException(status_code=502, detail="Mindat is temporarily unavailable.")
-            if response.status_code >= 400:
-                raise HTTPException(status_code=400, detail="Mindat rejected this query.")
-            content_type = response.headers.get("content-type", "").lower()
-            if "application/json" not in content_type:
-                raise HTTPException(status_code=502, detail="Mindat returned an unexpected content type.")
-            body = bytearray()
-            async for chunk in response.aiter_bytes():
-                body.extend(chunk)
-                if len(body) > MAX_UPSTREAM_BYTES:
-                    raise HTTPException(status_code=502, detail="Mindat response exceeded the safety limit.")
+        async with request.app.state.upstream_slots:
+            async with request.app.state.http.stream("GET", path, params=params, headers=headers) as response:
+                if response.status_code in (301, 302, 303, 307, 308):
+                    raise HTTPException(status_code=502, detail="Mindat returned an unexpected redirect.")
+                if response.status_code in (401, 403):
+                    logger.error("Mindat credentials or permissions rejected (HTTP %s).", response.status_code)
+                    raise HTTPException(status_code=502, detail="Mindat rejected the configured credentials or permissions.")
+                if response.status_code == 429:
+                    raise HTTPException(status_code=503, detail="Mindat rate limit reached.")
+                if response.status_code >= 500:
+                    logger.warning("Mindat upstream error status=%s endpoint=%s", response.status_code, path)
+                    raise HTTPException(status_code=502, detail="Mindat is temporarily unavailable.")
+                if response.status_code >= 400:
+                    raise HTTPException(status_code=400, detail="Mindat rejected this query.")
+                content_type = response.headers.get("content-type", "").lower()
+                if "application/json" not in content_type:
+                    raise HTTPException(status_code=502, detail="Mindat returned an unexpected content type.")
+                body = bytearray()
+                async for chunk in response.aiter_bytes():
+                    body.extend(chunk)
+                    if len(body) > MAX_UPSTREAM_BYTES:
+                        raise HTTPException(status_code=502, detail="Mindat response exceeded the safety limit.")
         try:
-            import json
-            return json.loads(body)
+            result = json.loads(body)
         except (ValueError, UnicodeDecodeError):
             raise HTTPException(status_code=502, detail="Mindat returned invalid JSON.")
+
+        async with request.app.state.cache_lock:
+            # Bound memory use even if clients request many distinct queries.
+            if len(request.app.state.response_cache) >= MAX_CACHE_ENTRIES:
+                oldest_key = min(
+                    request.app.state.response_cache,
+                    key=lambda key: request.app.state.response_cache[key][0],
+                )
+                request.app.state.response_cache.pop(oldest_key, None)
+            request.app.state.response_cache[cache_key] = (
+                time.monotonic() + CACHE_TTL_SECONDS,
+                result,
+            )
+        return result
     except httpx.TimeoutException:
         raise HTTPException(status_code=504, detail="Mindat did not respond in time.")
     except httpx.HTTPError:
         raise HTTPException(status_code=502, detail="Could not reach Mindat.")
-
 
 @app.get("/")
 async def root():
