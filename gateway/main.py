@@ -93,7 +93,7 @@ async def security_headers_and_request_id(request: Request, call_next):
                 timeout=REQUEST_QUEUE_TIMEOUT,
             )
             acquired = True
-        except asyncio.TimeoutError:
+        except TimeoutError:
             response = JSONResponse(
                 status_code=503,
                 content={"detail": "Gateway is busy. Please retry shortly.", "request_id": request_id},
@@ -154,8 +154,9 @@ def require_token() -> str:
 async def _fetch_mindat_json(request: Request, path: str, params: dict[str, Any], token: str) -> Any:
     headers = {"Authorization": f"Token {token}"}
     try:
-        async with request.app.state.upstream_slots:
-            async with request.app.state.http.stream("GET", path, params=params, headers=headers) as response:
+        async with request.app.state.upstream_slots, request.app.state.http.stream(
+            "GET", path, params=params, headers=headers
+        ) as response:
                 if response.status_code in (301, 302, 303, 307, 308):
                     raise HTTPException(status_code=502, detail="Mindat returned an unexpected redirect.")
                 if response.status_code in (401, 403):
