@@ -20,7 +20,7 @@ MINDAT_API_BASE = "https://api.mindat.org"
 MINDAT_TOKEN = os.getenv("MINDAT_API_TOKEN", "").strip()
 ENVIRONMENT = os.getenv("RAILWAY_ENVIRONMENT", os.getenv("ENVIRONMENT", "production")).lower()
 IS_PRODUCTION = ENVIRONMENT == "production"
-APP_VERSION = "0.4.0"
+APP_VERSION = "0.5.0"
 
 _raw_origins = os.getenv("ALLOWED_ORIGINS", "https://pnmonja.github.io")
 ALLOWED_ORIGINS = [item.strip().rstrip("/") for item in _raw_origins.split(",") if item.strip()]
@@ -34,6 +34,8 @@ MAX_REQUESTS_PER_WINDOW = int(os.getenv("MAX_REQUESTS_PER_WINDOW", "30"))
 MAX_TRACKED_CLIENTS = 10_000
 MAX_UPSTREAM_BYTES = 1_000_000
 UPSTREAM_CONCURRENCY = 10
+MAX_CONCURRENT_REQUESTS = int(os.getenv("MAX_CONCURRENT_REQUESTS", "100"))
+REQUEST_QUEUE_TIMEOUT = float(os.getenv("REQUEST_QUEUE_TIMEOUT", "0.25"))
 CACHE_TTL_SECONDS = 30
 MAX_CACHE_ENTRIES = 256
 MINDAT_TIMEOUT = httpx.Timeout(12.0, connect=4.0)
@@ -50,6 +52,7 @@ async def lifespan(app: FastAPI):
         headers={"Accept": "application/json", "User-Agent": "OQTHERA-Gateway/0.4"},
     )
     app.state.upstream_slots = asyncio.Semaphore(UPSTREAM_CONCURRENCY)
+    app.state.request_slots = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)
     app.state.response_cache = {}
     app.state.inflight_requests = {}
     app.state.cache_lock = asyncio.Lock()
@@ -82,11 +85,28 @@ app.add_middleware(
 async def security_headers_and_request_id(request: Request, call_next):
     request_id = uuid4().hex
     started = time.monotonic()
+    acquired = False
     try:
-        response = await call_next(request)
+        try:
+            await asyncio.wait_for(
+                request.app.state.request_slots.acquire(),
+                timeout=REQUEST_QUEUE_TIMEOUT,
+            )
+            acquired = True
+        except asyncio.TimeoutError:
+            response = JSONResponse(
+                status_code=503,
+                content={"detail": "Gateway is busy. Please retry shortly.", "request_id": request_id},
+                headers={"Retry-After": "1"},
+            )
+        else:
+            response = await call_next(request)
     except Exception:
         logger.exception("Unhandled gateway error request_id=%s", request_id)
         response = JSONResponse(status_code=500, content={"detail": "Internal server error.", "request_id": request_id})
+    finally:
+        if acquired:
+            request.app.state.request_slots.release()
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
