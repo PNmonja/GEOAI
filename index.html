@@ -90,7 +90,7 @@
         <div id="photo-preview" class="photo-preview" aria-live="polite"><p>Aún no has seleccionado imágenes.</p></div>
         <p class="photo-privacy">Las imágenes se previsualizan en este dispositivo. No se envían ni guardan en un servidor.</p>
         <button id="analyze-specimen" class="btn" type="button">COMBINAR FOTOS Y RESPUESTAS</button>
-        <p id="photo-status" class="commons-status" role="status">La foto aporta documentación; en esta fase no se interpreta automáticamente.</p>
+        <p id="photo-status" class="commons-status" role="status">Comprobando disponibilidad del modelo visual…</p><div id="sugerenciaVisual" class="visual-suggestion" aria-live="polite"></div>
       </aside>
     </div>
   </section>
@@ -168,6 +168,8 @@
 </main>
 
 <footer><a href="seguridad.html">Seguridad en el campo</a><a class="brand" href="#inicio"><span class="brand-mark">✧</span><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a><p>Explora · Identifica · Descubre</p><small>OQTHERA · CIENCIA, RESPETO Y RESPONSABILIDAD</small> <a href="RIGHTS_AND_ATTRIBUTION.md">Autoría y licencias</a><a href="privacidad.html">Privacidad</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.3/dist/teachablemachine-image.min.js" defer></script>
 <script src="app.js"></script>
 <script src="commons-gallery.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/GEOAI/sw.js").catch(error=>console.warn("OQTHERA offline mode:",error)));}</script>
