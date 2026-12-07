@@ -1,69 +1,36 @@
-# OQTHERA — protocolo de datos para la primera IA visual
+# Fase 2 — clasificador visual propio: estado y plan
 
-**Estado real:** diseño inicial. Aún no hay fotografías reunidas ni modelo entrenado.
+## Estado real
+No existe aún un modelo entrenado ni un conjunto de fotografías propias revisadas. La fase 1 recoge fotos localmente y las combina con respuestas declaradas; las imágenes no influyen todavía en la puntuación.
 
-## 1. Objetivo de la primera versión
-Clasificar fotografías de un conjunto cerrado de seis minerales frecuentes y permitir que el sistema se abstenga: «no hay información suficiente» o «fuera del conjunto admitido».
+## Arquitectura inicial
+- Entrenar fuera del sitio estático, con TensorFlow/Keras o PyTorch.
+- Transfer learning con MobileNetV2 o EfficientNet ligera como experimento.
+- Exportar a TensorFlow.js solo después de evaluación independiente y pruebas en dispositivos.
+- Inferencia local en navegador; ninguna foto se transmite por defecto.
+- Seis clases iniciales: cuarzo, calcita, yeso, halita, moscovita y biotita (grupo), más «otras / no clasificable».
 
-Fuera de alcance por ahora: identificación detallada de fósiles, prospección minera y clasificación general de todas las rocas.
+## Datos y licencias
+Cada foto debe pertenecer a un ejemplar físico identificado y revisado. Registrar sample_id, class_id, fotógrafo, licencia, atribución, URL fuente, vista, iluminación, fondo, estado de muestra y revisor. No entrenar con imágenes sin derechos claros ni etiquetas no verificadas.
 
-## 2. Categorías iniciales admitidas
+Todas las vistas del mismo ejemplar deben permanecer en una sola partición. Separar entrenamiento, validación y prueba por ejemplares, no por archivos. Incluir ejemplares de procedencia distinta y muestras fuera de las seis clases.
 
-| ID | Clase | Fórmula | Alcance |
-|---|---|---|---|
-| MIN-001 | Cuarzo | SiO₂ | No separar variedades en esta fase |
-| MIN-002 | Calcita | CaCO₃ | Distinguir de otros carbonatos |
-| MIN-003 | Yeso | CaSO₄·2H₂O | Solo etiquetas verificadas |
-| MIN-004 | Halita | NaCl | Sin pruebas de sabor |
-| MIN-005 | Moscovita | KAl₂(AlSi₃O₁₀)(OH)₂ | No usar «mica» como etiqueta genérica |
-| MIN-006 | Biotita (grupo) | K(Fe²⁺/Mg)₂(Al/Fe³⁺/Mg/Ti)([Si/Al/Fe]₂Si₂O₁₀)(OH/F)₂ | Grupo de micas; no tratar como una especie única |
+## Evaluación y rechazo
+Medir precisión, recall y F1 por clase, matriz de confusión, tasa de rechazo y rendimiento fuera de distribución. No mostrar porcentaje de probabilidad. El clasificador debe abstenerse ante imágenes borrosas, muestras no reconocibles o clases no admitidas.
 
-Feldespatos, otras especies y rocas se aplazan hasta validar estas seis clases.
+## Integración multimodal
+La salida visual será una pista adicional. Fusionar puntuaciones solo tras validar una regla en un conjunto reservado. Si imagen y cuestionario discrepan, mostrar la discrepancia y pedir otra vista o revisión humana; no forzar un nombre.
 
-## 3. Ficha obligatoria de cada ejemplar
-Cada pieza física tendrá un ID propio, por ejemplo `OQ-MIN-001-0001`. Todas sus fotos conservarán el mismo `sample_id`.
+## Privacidad
+La fase 1 usa URL.createObjectURL y no hace solicitudes de subida. Si se añade servidor, publicar finalidad, base legal, retención, borrado, controles de acceso y ubicación del almacenamiento antes de activarlo. Nunca incluir claves API en JavaScript público.
 
-Campos: `sample_id`, `class_id`, `scientific_name`, `determination_source`, `determined_by`, `review_status`, `locality` (solo si es conocida y publicable), `image_id`, `image_path`, `photographer`, `license`, `attribution`, `source_url`, `view`, `lighting`, `background`, `condition`, `split`, `notes`.
+## Hitos
+1. Reunir fotos propias y revisar permisos.
+2. Verificar etiquetas con fuente y revisor.
+3. Auditar duplicados, equilibrio y particiones por ejemplar.
+4. Entrenar y evaluar un baseline.
+5. Validar rechazo de «otras» y calibración.
+6. Exportar a TensorFlow.js y probar rendimiento.
+7. Integrar como pista junto al cuestionario, con revisión humana.
 
-No se usarán fotos sin licencia/permiso claro, ni se inventarán autorías, procedencias o identificaciones.
-
-## 4. Fotografías
-Por ejemplar: varias caras, detalles de textura, escala cuando sea posible, distintas iluminaciones y fondos. Revisar nitidez, correspondencia con la etiqueta y derechos de uso.
-
-**Regla contra fuga de datos:** todas las fotografías de una misma pieza física deben quedar en la misma partición. Nunca repartir distintas vistas de un mismo ejemplar entre entrenamiento y evaluación.
-
-## 5. Separación propuesta
-Por ejemplares físicos, no por fotos:
-- 70 % entrenamiento.
-- 15 % validación.
-- 15 % evaluación final reservada.
-
-La evaluación final no se utiliza para ajustar el modelo. Estos porcentajes son una propuesta, no resultados existentes.
-
-## 6. Ejemplos fuera de categoría
-Crear un conjunto aparte con minerales no admitidos, rocas, fósiles, objetos fabricados, imágenes borrosas/oscuras y fotos que no muestren muestras. El modelo debe poder rechazarlos; no se etiquetarán artificialmente como una de las seis clases.
-
-## 7. Evaluación
-Registrar precisión por clase, recall por clase, matriz de confusión, casos de abstención y rechazo de ejemplos fuera de categoría. No anunciar una cifra global sin describir el conjunto de prueba y su distribución. Una puntuación interna no se llamará «probabilidad de acierto» sin calibración comprobada.
-
-## 8. Formato del resultado
-```text
-Identificación orientativa: posible [categoría]
-Otras posibilidades: [alternativas]
-Rasgos observados: [rasgos]
-Qué falta comprobar: [dato o vista]
-Estado: pendiente de confirmación
-Referencias: [fuentes verificables]
-```
-
-Si no hay evidencia suficiente: indicar el motivo y qué dato concreto falta, sin forzar una clase.
-
-## 9. Hitos antes de entrenar
-1. Aprobar las seis clases.
-2. Reunir ejemplares identificados y con permisos revisados.
-3. Completar metadatos y agrupar fotos por ejemplar.
-4. Separar entrenamiento, validación y evaluación.
-5. Auditar duplicados, fugas y equilibrio.
-6. Entrenar y evaluar un primer modelo.
-
-**No se entrena hasta tener etiquetas fiables, derechos de uso claros y particiones sin fuga.**
+**No anunciar exactitud ni activar clasificación automática hasta completar la evaluación.**
