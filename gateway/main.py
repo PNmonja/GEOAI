@@ -20,7 +20,7 @@ MINDAT_API_BASE = "https://api.mindat.org"
 MINDAT_TOKEN = os.getenv("MINDAT_API_TOKEN", "").strip()
 ENVIRONMENT = os.getenv("RAILWAY_ENVIRONMENT", os.getenv("ENVIRONMENT", "production")).lower()
 IS_PRODUCTION = ENVIRONMENT == "production"
-APP_VERSION = "0.3.0"
+APP_VERSION = "0.4.0"
 
 _raw_origins = os.getenv("ALLOWED_ORIGINS", "https://pnmonja.github.io")
 ALLOWED_ORIGINS = [item.strip().rstrip("/") for item in _raw_origins.split(",") if item.strip()]
@@ -47,10 +47,11 @@ async def lifespan(app: FastAPI):
         timeout=MINDAT_TIMEOUT,
         follow_redirects=False,
         limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
-        headers={"Accept": "application/json", "User-Agent": "OQTHERA-Gateway/0.2"},
+        headers={"Accept": "application/json", "User-Agent": "OQTHERA-Gateway/0.4"},
     )
     app.state.upstream_slots = asyncio.Semaphore(UPSTREAM_CONCURRENCY)
     app.state.response_cache = {}
+    app.state.inflight_requests = {}
     app.state.cache_lock = asyncio.Lock()
     yield
     await app.state.http.aclose()
@@ -130,19 +131,7 @@ def require_token() -> str:
     return MINDAT_TOKEN
 
 
-async def mindat_get(request: Request, path: str, params: dict[str, Any]) -> Any:
-    token = require_token()
-    # Cache only successful, read-only JSON lookups briefly to reduce upstream
-    # traffic and latency. Keys include the endpoint and normalized parameters.
-    cache_key = (path, tuple(sorted((key, str(value)) for key, value in params.items())))
-    now = time.monotonic()
-    async with request.app.state.cache_lock:
-        cached = request.app.state.response_cache.get(cache_key)
-        if cached and cached[0] > now:
-            return cached[1]
-        if cached:
-            request.app.state.response_cache.pop(cache_key, None)
-
+async def _fetch_mindat_json(request: Request, path: str, params: dict[str, Any], token: str) -> Any:
     headers = {"Authorization": f"Token {token}"}
     try:
         async with request.app.state.upstream_slots:
@@ -168,27 +157,57 @@ async def mindat_get(request: Request, path: str, params: dict[str, Any]) -> Any
                     if len(body) > MAX_UPSTREAM_BYTES:
                         raise HTTPException(status_code=502, detail="Mindat response exceeded the safety limit.")
         try:
-            result = json.loads(body)
+            return json.loads(body)
         except (ValueError, UnicodeDecodeError):
             raise HTTPException(status_code=502, detail="Mindat returned invalid JSON.")
-
-        async with request.app.state.cache_lock:
-            # Bound memory use even if clients request many distinct queries.
-            if len(request.app.state.response_cache) >= MAX_CACHE_ENTRIES:
-                oldest_key = min(
-                    request.app.state.response_cache,
-                    key=lambda key: request.app.state.response_cache[key][0],
-                )
-                request.app.state.response_cache.pop(oldest_key, None)
-            request.app.state.response_cache[cache_key] = (
-                time.monotonic() + CACHE_TTL_SECONDS,
-                result,
-            )
-        return result
     except httpx.TimeoutException:
         raise HTTPException(status_code=504, detail="Mindat did not respond in time.")
     except httpx.HTTPError:
         raise HTTPException(status_code=502, detail="Could not reach Mindat.")
+
+
+async def mindat_get(request: Request, path: str, params: dict[str, Any]) -> Any:
+    token = require_token()
+    cache_key = (path, tuple(sorted((key, str(value)) for key, value in params.items())))
+    now = time.monotonic()
+
+    # A short cache absorbs repeat visits; in-flight coalescing makes identical
+    # simultaneous requests share one upstream call instead of creating a burst.
+    async with request.app.state.cache_lock:
+        cached = request.app.state.response_cache.get(cache_key)
+        if cached and cached[0] > now:
+            return cached[1]
+        if cached:
+            request.app.state.response_cache.pop(cache_key, None)
+
+        task = request.app.state.inflight_requests.get(cache_key)
+        if task is None:
+            task = asyncio.create_task(_fetch_mindat_json(request, path, params, token))
+            request.app.state.inflight_requests[cache_key] = task
+            is_owner = True
+        else:
+            is_owner = False
+
+    try:
+        result = await asyncio.shield(task)
+        if is_owner:
+            async with request.app.state.cache_lock:
+                if len(request.app.state.response_cache) >= MAX_CACHE_ENTRIES:
+                    oldest_key = min(
+                        request.app.state.response_cache,
+                        key=lambda key: request.app.state.response_cache[key][0],
+                    )
+                    request.app.state.response_cache.pop(oldest_key, None)
+                request.app.state.response_cache[cache_key] = (
+                    time.monotonic() + CACHE_TTL_SECONDS,
+                    result,
+                )
+        return result
+    finally:
+        if is_owner:
+            async with request.app.state.cache_lock:
+                if request.app.state.inflight_requests.get(cache_key) is task:
+                    request.app.state.inflight_requests.pop(cache_key, None)
 
 @app.get("/")
 async def root():
