@@ -223,3 +223,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .visual-suggestion:empty{display:none}
 .visual-suggestion strong{display:block;color:#67ddf5;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
 .visual-suggestion p{margin:0;font-size:13px}
+
+
+/* OQTHERA — panels de sugerencia visual y comparación */
+.panel-visual{border:1px solid #47728d;border-left-width:4px;border-radius:6px;padding:.75rem 1rem;margin-top:1rem;font-size:1rem;line-height:1.6;max-width:60ch;background:#0d1d2b;color:#e3f0f8}
+.panel-visual:empty{display:none}
+.panel-visual strong{display:block;color:#8bdcf2;margin-bottom:.35rem}
+.panel-visual p{margin:.25rem 0}
+#visual-comparison{border-left-color:#8b9aa6;font-size:.95rem}
+@media(prefers-reduced-motion:no-preference){.panel-visual{transition:border-color .2s}}
