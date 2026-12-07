@@ -12,7 +12,7 @@
  function renderCard(page){
   const info=page.imageinfo?.[0]||{}, meta=info.extmetadata||{}, license=clean(meta.LicenseShortName?.value), source=info.descriptionurl||"", artist=clean(meta.Artist?.value||meta.Credit?.value||meta.Attribution?.value);
   const usable=Boolean(info.thumburl&&license&&source&&artist), card=node("article","commons-card");
-  if(info.thumburl){const img=node("img","commons-thumb");img.src=info.thumburl;img.alt=clean(meta.ImageDescription?.value||page.title);img.loading="lazy";card.append(img);}
+  if(info.thumburl){const img=node("img","commons-thumb");img.src=info.thumburl;img.alt=clean(meta.ImageDescription?.value||page.title);img.loading="lazy";img.decoding="async";img.width=720;img.height=480;card.append(img);}
   const body=node("div","commons-card-body");body.append(node("b","",clean(page.title.replace(/^File:/,""))));
   body.append(node("p","", "Autoría: "+(artist||"No indicada en metadatos")));body.append(node("p","", "Licencia: "+(license||"No identificada automáticamente")));
   const link=node("a","","ABRIR FICHA ORIGINAL ↗");link.href=source||"#";link.target="_blank";link.rel="noopener noreferrer";body.append(link);
