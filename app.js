@@ -151,7 +151,14 @@ photoInput?.addEventListener("change",()=>{
 });
 // Clasificador visual experimental. Independiente de answers y de la puntuación del cuestionario.
 const VISUAL={rutaModelo:"modelo/",claseOtros:"Otros / no clasificable",umbralTop1:0.80,margenMinimo:0.25,umbralFoto:0.60,umbralOtros:0.40};
+// Etiquetas exportadas en metadata.json (incluyen espacios finales).
+const MODEL_LABELS=["Yeso ","Calcita ","Halita ","Biotita ","Moscovita ","Cuarzo ","No identificables "];
 const EXPECTED_VISUAL_LABELS=["Cuarzo","Calcita","Yeso","Halita","Moscovita","Biotita",VISUAL.claseOtros];
+function normalizeVisualLabel(label){
+ const key=String(label??"").trim().toLocaleLowerCase("es");
+ const map={"cuarzo":"Cuarzo","calcita":"Calcita","yeso":"Yeso","halita":"Halita","moscovita":"Moscovita","biotita":"Biotita","no identificables":VISUAL.claseOtros};
+ return map[key]||null;
+}
 const QUESTIONNAIRE_NAMES={"Biotita":"Biotita (grupo)"};
 let visualModel=null,visualModelPromise=null,lastVisualResult=null;
 const visualBox=document.querySelector("#visual-result")||document.querySelector("#sugerenciaVisual");
@@ -159,11 +166,13 @@ const comparisonBox=document.querySelector("#visual-comparison");
 function checkVisualLabels(model){
  if(!model||typeof model.getClassLabels!=="function")return false;
  const labels=model.getClassLabels();
- const extras=labels.filter(label=>!EXPECTED_VISUAL_LABELS.includes(label));
- const missing=EXPECTED_VISUAL_LABELS.filter(label=>!labels.includes(label));
- const duplicates=labels.filter((label,index)=>labels.indexOf(label)!==index);
+ const normalized=labels.map(normalizeVisualLabel);
+ const extras=labels.filter((label,index)=>!normalized[index]);
+ const canonical=normalized.filter(Boolean);
+ const missing=EXPECTED_VISUAL_LABELS.filter(label=>!canonical.includes(label));
+ const duplicates=canonical.filter((label,index)=>canonical.indexOf(label)!==index);
  if(labels.length!==EXPECTED_VISUAL_LABELS.length||extras.length||missing.length||duplicates.length){
-  console.error("OQTHERA: las etiquetas del modelo no coinciden exactamente.",{labels,extras,missing,duplicates});
+  console.error("OQTHERA: las etiquetas del modelo no coinciden con las siete clases admitidas.",{labels,extras,missing,duplicates});
   return false;
  }
  return true;
@@ -181,8 +190,13 @@ async function loadVisualModel(){
 function waitForImage(img){return new Promise((resolve,reject)=>{if(img.complete&&img.naturalWidth){resolve();return;}img.addEventListener("load",resolve,{once:true});img.addEventListener("error",()=>reject(new Error("No se pudo leer una fotografía")),{once:true});});}
 async function predictPhoto(img){
  await waitForImage(img);const predictions=await visualModel.predict(img);const porClase={};
- for(const item of predictions)porClase[item.className]=item.probability;
- const best=predictions.reduce((a,b)=>b.probability>a.probability?b:a);return {porClase,mejor:best.className,prob:best.probability};
+ for(const item of predictions){
+  const clase=normalizeVisualLabel(item.className);
+  if(!clase)throw new Error("Etiqueta visual no reconocida: "+item.className);
+  porClase[clase]=(porClase[clase]||0)+item.probability;
+ }
+ const ranking=Object.entries(porClase).sort((a,b)=>b[1]-a[1]);
+ return {porClase,mejor:ranking[0][0],prob:ranking[0][1]};
 }
 function averagePredictions(perPhoto){
  const avg={};for(const result of perPhoto)for(const [clase,prob] of Object.entries(result.porClase))avg[clase]=(avg[clase]||0)+prob/perPhoto.length;
