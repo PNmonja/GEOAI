@@ -111,10 +111,12 @@ function showResult(){
 }
 function clearPhotoPreviews(){previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];}
 function restart(){
- stepIndex=0;answers={};selectedPhotos=[];clearPhotoPreviews();
+ stepIndex=0;answers={};selectedPhotos=[];lastVisualResult=null;clearPhotoPreviews();
  const preview=document.querySelector("#photo-preview");
  if(preview)preview.textContent="Aún no has seleccionado imágenes.";
  const input=document.querySelector("#specimen-photos");if(input)input.value="";
+ visualBox?.replaceChildren();comparisonBox?.replaceChildren();
+ if(photoStatus)photoStatus.textContent=visualModel?"Modelo visual experimental cargado. Añade fotografías cuando quieras.":"Análisis visual no disponible. El cuestionario funciona con normalidad.";
  renderQuestion();
 }
 back?.addEventListener("click",()=>{if(stepIndex>0){stepIndex--;renderQuestion()}});
@@ -155,10 +157,15 @@ let visualModel=null,visualModelPromise=null,lastVisualResult=null;
 const visualBox=document.querySelector("#visual-result")||document.querySelector("#sugerenciaVisual");
 const comparisonBox=document.querySelector("#visual-comparison");
 function checkVisualLabels(model){
- const labels=model.getClassLabels().map(label=>String(label).trim());
+ if(!model||typeof model.getClassLabels!=="function")return false;
+ const labels=model.getClassLabels();
  const extras=labels.filter(label=>!EXPECTED_VISUAL_LABELS.includes(label));
  const missing=EXPECTED_VISUAL_LABELS.filter(label=>!labels.includes(label));
- if(extras.length||missing.length){console.error("OQTHERA: las etiquetas del modelo no coinciden.",{extras,missing,labels});return false;}
+ const duplicates=labels.filter((label,index)=>labels.indexOf(label)!==index);
+ if(labels.length!==EXPECTED_VISUAL_LABELS.length||extras.length||missing.length||duplicates.length){
+  console.error("OQTHERA: las etiquetas del modelo no coinciden exactamente.",{labels,extras,missing,duplicates});
+  return false;
+ }
  return true;
 }
 async function loadVisualModel(){
@@ -202,7 +209,7 @@ function renderVisualSuggestion(result){
  const message=document.createElement("p");
  const texts={contradictorio:"Las fotografías dan señales contradictorias. Prueba con más luz o desde otra cara.",otros:"No se puede clasificar con estas fotografías. Prueba otra cara o una imagen más cercana.",incierto:"No hay una sugerencia clara. Posibles opciones: "+(result.alternativas||[]).join(" o ")+".",sugerencia:result.clase+". Esta sugerencia no modifica los candidatos del cuestionario."};
  message.textContent=texts[result.tipo]||"No se ha podido generar una sugerencia visual.";
- const note=document.createElement("p");note.textContent="Modelo experimental entrenado con un conjunto limitado de fotografías; reconoce seis minerales. Úsalo como pista, no como identificación definitiva.";
+ const note=document.createElement("p");note.textContent="Modelo experimental diseñado para proponer entre seis minerales; su rendimiento debe validarse con muestras independientes. Úsalo como pista, no como identificación definitiva.";
  visualBox.append(title,message,note);
 }
 function compareWithQuestionnaire(visual,candidatos){
