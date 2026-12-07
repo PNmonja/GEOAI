@@ -153,11 +153,11 @@ photoInput?.addEventListener("change",()=>{
 const VISUAL={rutaModelo:"modelo/",claseOtros:"Otros / no clasificable",umbralTop1:0.80,margenMinimo:0.25,umbralFoto:0.60,umbralOtros:0.40};
 // Etiquetas exportadas en metadata.json (incluyen espacios finales).
 const MODEL_LABELS=["Yeso ","Calcita ","Halita ","Biotita ","Moscovita ","Cuarzo ","No identificables "];
-const EXPECTED_VISUAL_LABELS=["Cuarzo","Calcita","Yeso","Halita","Moscovita","Biotita",VISUAL.claseOtros];
+// Comparación literal: los espacios finales coinciden con metadata.json.
+const EXPECTED_VISUAL_LABELS=["Yeso ","Calcita ","Halita ","Biotita ","Moscovita ","Cuarzo ","No identificables "];
+const VISUAL_LABEL_MAP={"Yeso ":"Yeso","Calcita ":"Calcita","Halita ":"Halita","Biotita ":"Biotita","Moscovita ":"Moscovita","Cuarzo ":"Cuarzo","No identificables ":VISUAL.claseOtros};
 function normalizeVisualLabel(label){
- const key=String(label??"").trim().toLocaleLowerCase("es");
- const map={"cuarzo":"Cuarzo","calcita":"Calcita","yeso":"Yeso","halita":"Halita","moscovita":"Moscovita","biotita":"Biotita","no identificables":VISUAL.claseOtros};
- return map[key]||null;
+ return Object.prototype.hasOwnProperty.call(VISUAL_LABEL_MAP,label)?VISUAL_LABEL_MAP[label]:null;
 }
 const QUESTIONNAIRE_NAMES={"Biotita":"Biotita (grupo)"};
 let visualModel=null,visualModelPromise=null,lastVisualResult=null;
@@ -169,10 +169,10 @@ function checkVisualLabels(model){
  const normalized=labels.map(normalizeVisualLabel);
  const extras=labels.filter((label,index)=>!normalized[index]);
  const canonical=normalized.filter(Boolean);
- const missing=EXPECTED_VISUAL_LABELS.filter(label=>!canonical.includes(label));
- const duplicates=canonical.filter((label,index)=>canonical.indexOf(label)!==index);
+ const missing=EXPECTED_VISUAL_LABELS.filter(label=>!labels.includes(label));
+ const duplicates=labels.filter((label,index)=>labels.indexOf(label)!==index);
  if(labels.length!==EXPECTED_VISUAL_LABELS.length||extras.length||missing.length||duplicates.length){
-  console.error("OQTHERA: las etiquetas del modelo no coinciden con las siete clases admitidas.",{labels,extras,missing,duplicates});
+  console.error("OQTHERA: las etiquetas del modelo no coinciden exactamente con metadata.json.",{labels,extras,missing,duplicates});
   return false;
  }
  return true;
