@@ -1,8 +1,8 @@
 // OQTHERA — exploración científica
-// Estado de IA: aún no hay modelo visual entrenado ni imágenes etiquetadas.
+// Modelo visual local opcional: requiere los archivos entrenados en /modelo/.
 // Protocolo y clases iniciales: AI_DATASET_PROTOCOL.md y data/mineral-classes.json.
 // La identificación de esta versión es orientativa y basada en reglas.
-// No existe todavía un modelo de visión artificial conectado.
+// El cuestionario y su puntuación permanecen independientes del análisis visual.
 
 let minerals = [];
 let catalogReady = false;
@@ -145,12 +145,111 @@ photoInput?.addEventListener("change",()=>{
  });
  photoStatus.textContent=files.length+" fotografía(s) preparadas. Permanecen en este dispositivo.";
 });
-analyzeButton?.addEventListener("click",()=>{
+// Clasificador visual experimental. No altera answers, perfiles ni puntuaciones.
+const MODEL_PATH="modelo/";
+const CLASS_OTHER="Otros / no clasificable";
+const SUGGESTION_THRESHOLD=0.6;
+const PHOTO_VOTE_THRESHOLD=0.5;
+let visualModel=null;
+let visualModelPromise=null;
+const visualBox=document.querySelector("#sugerenciaVisual");
+
+async function loadVisualModel(){
+ if(visualModel)return visualModel;
+ if(visualModelPromise)return visualModelPromise;
+ visualModelPromise=(async()=>{
+  try{
+   if(!window.tmImage)throw new Error("TensorFlow.js o Teachable Machine no se han cargado");
+   visualModel=await tmImage.load(MODEL_PATH+"model.json",MODEL_PATH+"metadata.json");
+   const labels=visualModel.getClassLabels();
+   if(!labels.includes(CLASS_OTHER))console.warn("OQTHERA: falta la clase de rechazo:",CLASS_OTHER);
+   if(photoStatus)photoStatus.textContent="Modelo visual experimental cargado. Las imágenes se analizan en este dispositivo.";
+   return visualModel;
+  }catch(error){
+   visualModel=null;
+   if(photoStatus)photoStatus.textContent="Modelo visual no disponible. El cuestionario funciona con normalidad.";
+   console.info("OQTHERA visual model:",error.message);
+   return null;
+  }finally{visualModelPromise=null;}
+ })();
+ return visualModelPromise;
+}
+function waitForImage(img){
+ return new Promise((resolve,reject)=>{
+  if(img.complete&&img.naturalWidth){resolve();return;}
+  img.addEventListener("load",resolve,{once:true});
+  img.addEventListener("error",()=>reject(new Error("No se pudo leer una fotografía")), {once:true});
+ });
+}
+async function predictPhoto(img){
+ await waitForImage(img);
+ const predictions=await visualModel.predict(img);
+ const byClass={};
+ for(const item of predictions)byClass[item.className]=item.probability;
+ const best=predictions.reduce((a,b)=>b.probability>a.probability?b:a);
+ return {byClass,best:best.className,probability:best.probability};
+}
+async function analyzeVisualPhotos(images){
+ if(!visualModel||!images.length)return null;
+ const individual=[];
+ for(const img of images)individual.push(await predictPhoto(img));
+ const average={};
+ for(const result of individual){
+  for(const [name,value] of Object.entries(result.byClass)){
+   average[name]=(average[name]||0)+value/individual.length;
+  }
+ }
+ const ranking=Object.entries(average).map(([name,probability])=>({name,probability})).sort((a,b)=>b.probability-a.probability);
+ const votes=individual.filter(item=>item.probability>=PHOTO_VOTE_THRESHOLD&&item.best!==CLASS_OTHER).map(item=>item.best);
+ return {ranking,individual,contradictory:new Set(votes).size>1};
+}
+function renderVisualSuggestion(result){
+ if(!visualBox)return;
+ visualBox.replaceChildren();
+ if(!result)return;
+ const title=document.createElement("strong");
+ title.textContent="Sugerencia visual (experimental)";
+ const message=document.createElement("p");
+ const best=result.ranking[0];
+ if(result.contradictory){
+  message.textContent="Las fotos dan señales contradictorias. Prueba con más luz o con otra cara de la muestra.";
+ }else if(!best||best.name===CLASS_OTHER||best.probability<SUGGESTION_THRESHOLD){
+  message.textContent="No se puede clasificar con estas fotos. Prueba con otra cara, más luz o una imagen más cercana.";
+ }else{
+  message.textContent=best.name+". Esta sugerencia no modifica los candidatos del cuestionario.";
+ }
+ visualBox.append(title,message);
+}
+async function runVisualAnalysis(){
+ const images=Array.from(photoPreview?.querySelectorAll("img")||[]);
+ if(!images.length){if(photoStatus)photoStatus.textContent="Añade al menos una fotografía para el análisis visual.";return;}
+ const model=await loadVisualModel();
+ if(!model)return;
+ if(photoStatus)photoStatus.textContent="Analizando las fotografías localmente…";
+ try{
+  const result=await analyzeVisualPhotos(images);
+  renderVisualSuggestion(result);
+  if(photoStatus)photoStatus.textContent="Análisis visual terminado. Es una sugerencia experimental, no una identificación definitiva.";
+ }catch(error){
+  if(photoStatus)photoStatus.textContent="No se ha podido analizar alguna fotografía. El cuestionario sigue disponible.";
+  console.warn("OQTHERA image analysis:",error);
+ }
+}
+loadVisualModel();
+
+analyzeButton?.addEventListener("click",async()=>{
  if(!selectedPhotos.length){photoStatus.textContent="Añade al menos una fotografía o continúa únicamente con el cuestionario.";return;}
- const answered=Object.values(answers).filter(value=>value&&value!=="unknown").length;
- photoStatus.textContent=selectedPhotos.length+" fotografía(s) combinadas documentalmente con "+answered+" respuesta(s) conocidas. La imagen aún no se clasifica automáticamente; los candidatos proceden solo de las propiedades del cuestionario.";
- if(stepIndex===questions.length-1)showResult();
- else {const next=questions.findIndex((q,index)=>index>stepIndex&&!answers[q.key]);if(next>=0){stepIndex=next;renderQuestion();}}
+ analyzeButton.disabled=true;
+ try{
+  const answered=Object.values(answers).filter(value=>value&&value!=="unknown").length;
+  await runVisualAnalysis();
+  if(stepIndex===questions.length-1)showResult();
+  else{
+   const next=questions.findIndex((q,index)=>index>stepIndex&&!answers[q.key]);
+   if(next>=0){stepIndex=next;renderQuestion();}
+  }
+  if(photoStatus&&visualModel)photoStatus.textContent+=" Cuestionario: "+answered+" respuesta(s) conocidas.";
+ }finally{analyzeButton.disabled=false;}
 });
 
 // Navegación móvil accesible.
