@@ -24,12 +24,12 @@
 <body>
 <header class="top">
   <a class="brand" href="#inicio" aria-label="OQTHERA, inicio"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a>
-  <nav id="main-nav"><a href="botanica.html">Botánica</a><a href="paleontologia.html">Paleontología</a><a href="mineralogia.html">Mineralogía</a><a href="rutas.html">Rutas</a><a href="#emergencias">Emergencias</a></nav>
+  <nav id="main-nav" aria-label="Navegación principal"><a href="#identificar">Identificar</a><a href="#coleccion">Colección</a><a href="#field-explorer">Territorio</a><a href="#fuentes">Fuentes</a><a href="#sobre">Sobre el proyecto</a></nav>
   <a class="toplink" href="#identificar">ABRIR EXPLORADOR ↗</a>
   <button id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
 </header>
 
-<main id="inicio">
+<main id="main-content">
   <section class="hero">
     <div class="hero-copy">
       <label class="eyebrow">ARCHIVO DIGITAL · CIENCIAS DE LA TIERRA</label>
@@ -75,7 +75,7 @@
     </div>
     <div class="lab-panel">
       <div class="panel-head"><span>OQTHERA / FIELD ANALYSIS</span><span id="step-count">PASO 01 / 04</span></div>
-      <div class="progress"><i id="progress"></i></div>
+      <div id="progress-wrap" class="progress" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i id="progress"></i></div>
       <div id="question-area" aria-live="polite"></div>
       <div class="panel-foot"><button id="back" disabled>← ANTERIOR</button><button id="restart">REINICIAR ↺</button></div>
     </div>
@@ -112,7 +112,7 @@
     <div class="field-note"><b>Exploración responsable</b><p>Las rutas se incorporarán con fuentes verificables, coordenadas revisadas, accesibilidad y situación legal. No publicaremos puntos sensibles de yacimientos vulnerables ni indicaciones para extraer fósiles.</p></div>
   </section>
 
-  <section id="botanica" class="section botanical-section">
+  <section id="botanica" class="section botanical-section secondary-content"><p>Contenido complementario; el núcleo de esta versión se centra en geología y paleontología. <a href="botanica.html">Consultar archivo botánico</a>.</p>
     <label class="eyebrow">07 — OQTHERA BOTANICAL ARCHIVE</label>
     <h2>El mundo <em>vegetal.</em></h2>
     <p class="section-lead">Una sección de botánica con la misma estructura documental que mineralogía: taxonomía, morfología, distribución, hábitat, ecología, fotografías y referencias.</p>
@@ -125,7 +125,7 @@
     <p class="small-note">La sección queda preparada como estructura; sus fichas y claves se añadirán cuando cada dato tenga referencias y revisión.</p>
   </section>
 
-  <section id="emergencias" class="section emergency-section">
+  <section id="emergencias" class="section emergency-section secondary-content">
     <label class="eyebrow">08 — SEGURIDAD EN EL CAMPO</label>
     <h2>Información de <em>emergencias.</em></h2>
     <p class="section-lead">Guías breves para saber cómo actuar ante imprevistos durante una salida. No sustituyen a los servicios de emergencia ni a la formación oficial.</p>
@@ -141,7 +141,7 @@
     <p class="small-note">Contenido inicial para España. Antes de publicar la sección como guía definitiva, revisaremos cada protocolo con fuentes oficiales de protección civil, emergencias y autoridades autonómicas.</p>
   </section>
 
-  <section id="responsabilidad" class="project-section">
+  <section id="responsabilidad" class="project-section"><span id="sobre"></span>
     <div class="section project-grid">
       <div><label class="eyebrow">03 — COMPROMISO OQTHERA</label><h2>Explorar con <em>responsabilidad.</em></h2><p>OQTHERA es una plataforma de exploración y aprendizaje sobre la Tierra, la vida y su historia. Nos comprometemos a observar antes de concluir, contrastar antes de publicar y proteger el patrimonio natural y científico.</p></div>
       <div class="project-points">
@@ -152,7 +152,7 @@
     </div>
   </section>
 
-  <section class="section sources-section">
+  <section id="fuentes" class="section sources-section">
     <label class="eyebrow">04 — CONSULTA EXTERNA</label>
     <h2>Contrasta con <em>fuentes.</em></h2>
     <p class="section-lead">OQTHERA mantiene su propio catálogo y no depende de APIs externas para funcionar. Las fuentes especializadas se utilizan como referencias de consulta para documentar y revisar los datos, no como servicios de los que dependa la aplicación.</p>
@@ -167,8 +167,8 @@
   </section>
 </main>
 
-<footer><a class="brand" href="#inicio"><span class="brand-mark">✧</span><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a><p>Explora · Identifica · Descubre</p><small>OQTHERA · CIENCIA, RESPETO Y RESPONSABILIDAD</small> <a href="RIGHTS_AND_ATTRIBUTION.md">Autoría y licencias</a><a href="privacidad.html">Privacidad</a></footer>
-<script src="app.js"></script>
+<footer><a href="seguridad.html">Seguridad en el campo</a><a class="brand" href="#inicio"><span class="brand-mark">✧</span><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a><p>Explora · Identifica · Descubre</p><small>OQTHERA · CIENCIA, RESPETO Y RESPONSABILIDAD</small> <a href="RIGHTS_AND_ATTRIBUTION.md">Autoría y licencias</a><a href="privacidad.html">Privacidad</a></footer>
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a><script src="app.js"></script>
 <script src="commons-gallery.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/GEOAI/sw.js").catch(error=>console.warn("OQTHERA offline mode:",error)));}</script>
 </body></html>
