@@ -223,3 +223,32 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .visual-suggestion:empty{display:none}
 .visual-suggestion strong{display:block;color:#67ddf5;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
 .visual-suggestion p{margin:0;font-size:13px}
+
+
+/* OQTHERA — panels de sugerencia visual y comparación */
+.panel-visual{border:1px solid #47728d;border-left-width:4px;border-radius:6px;padding:.75rem 1rem;margin-top:1rem;font-size:1rem;line-height:1.6;max-width:60ch;background:#0d1d2b;color:#e3f0f8}
+.panel-visual:empty{display:none}
+.panel-visual strong{display:block;color:#8bdcf2;margin-bottom:.35rem}
+.panel-visual p{margin:.25rem 0}
+#visual-comparison{border-left-color:#8b9aa6;font-size:.95rem}
+@media(prefers-reduced-motion:no-preference){.panel-visual{transition:border-color .2s}}
+
+
+/* Portada OQTHERA: sustituye la composición geométrica por el cartel aportado. */
+.hero{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:38px;min-height:0;padding-top:48px;padding-bottom:48px}
+.hero-art.hero-poster{height:auto;max-width:none;width:100%;margin:0;border:0;background:transparent;overflow:visible;display:block;box-shadow:0 24px 70px #0009}
+.hero-art.hero-poster:before{display:none}
+.hero-poster img{display:block;width:100%;height:auto;max-height:780px;object-fit:contain;object-position:center;border:1px solid #554b3c}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:26px}.hero-art.hero-poster{grid-row:1;max-width:560px;margin:0 auto}.hero-poster img{max-height:none}}
+
+
+/* Pantalla inicial OQTHERA: el cartel es la portada; aceptar abre la página principal. */
+.challenge-screen{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2vh,24px);padding:clamp(10px,2vh,24px);background:#05080d;overflow:auto}
+.challenge-poster{display:block;width:min(100%,calc((100svh - 110px)*.5));height:auto;max-height:calc(100svh - 100px);object-fit:contain;box-shadow:0 18px 70px #000b}
+.challenge-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:54px;padding:12px 30px;border:1px solid #d5bd8c;background:#171b20;color:#f3e8d2;font:700 14px "DM Sans",sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 30px #0008;transition:background .2s,transform .2s}
+.challenge-button:hover{background:#34302a;transform:translateY(-2px)}
+.challenge-button:focus-visible{outline:3px solid #f3e8d2;outline-offset:4px}
+body.challenge-gated{overflow:hidden}
+body.challenge-gated>.top,body.challenge-gated>#main-content,body.challenge-gated>footer{visibility:hidden}
+body.challenge-open .challenge-screen{display:none}
+@media(max-width:600px){.challenge-screen{gap:12px}.challenge-poster{width:auto;height:auto;max-width:100%;max-height:calc(100svh - 100px)}.challenge-button{min-height:50px;width:min(100%,340px)}}
