@@ -1,4 +1,4 @@
-const CACHE_NAME = "oqthera-shell-v7";
+const CACHE_NAME = "oqthera-shell-v10";
 const APP_SHELL = [
   "/GEOAI/",
   "/GEOAI/index.html",
