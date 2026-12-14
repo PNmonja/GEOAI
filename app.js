@@ -16,7 +16,12 @@ async function loadCatalog(){
     catalogReady = true;
     renderSamples();
   } catch(error) {
-    if(samples) samples.innerHTML = "<p class='empty-state'>No se ha podido cargar el catálogo propio de OQTHERA. Inténtalo más tarde.</p>";
+    if(samples) {
+      const message = document.createElement("p");
+      message.className = "empty-state";
+      message.textContent = "No se ha podido cargar el catálogo propio de OQTHERA. Inténtalo más tarde.";
+      samples.replaceChildren(message);
+    }
     console.error("OQTHERA catalog:", error);
   }
 }
@@ -31,15 +36,50 @@ function renderSamples(){
   const q=(search?.value||"").trim().toLocaleLowerCase("es");
   const category=filter?.value||"Todos";
   const found=minerals.filter(m=>(category==="Todos"||m.type===category)&&Object.values(m).join(" ").toLocaleLowerCase("es").includes(q));
-  samples.innerHTML=found.length?found.map(m=>`
-    <article class="sample-card">
-      <div class="sample-top"><span>${m.type.toUpperCase()}</span><span>OQ / REF</span></div>
-      <div class="sample-glyph">${m.type==="Roca"?"▧":"◇"}</div>
-      <h3>${m.name}</h3><p class="formula">${m.formula}</p><p>${m.description}</p>
-      <dl><div><dt>Dureza</dt><dd>${m.hardness}</dd></div><div><dt>Brillo</dt><dd>${m.luster}</dd></div><div><dt>Raya</dt><dd>${m.streak}</dd></div></dl>
-      <p class="confusions"><b>Posibles confusiones:</b> ${m.confusions}</p>
-      <span class="reference-link">Ficha propia OQTHERA · ${m.review_status==="verified"?"Revisada":"Pendiente de revisión científica"}</span>
-    </article>`).join(""):"<p class='empty-state'>No hay resultados para esa búsqueda. Prueba otro término.</p>";
+  if(!found.length){
+    const empty=document.createElement("p");
+    empty.className="empty-state";
+    empty.textContent="No hay resultados para esa búsqueda. Prueba otro término.";
+    samples.replaceChildren(empty);
+    return;
+  }
+  const fragment=document.createDocumentFragment();
+  const addText=(parent,tag,className,value)=>{
+    const node=document.createElement(tag);
+    if(className)node.className=className;
+    node.textContent=value==null?"—":String(value);
+    parent.append(node);
+    return node;
+  };
+  found.forEach(m=>{
+    const article=document.createElement("article");
+    article.className="sample-card";
+    const top=document.createElement("div");
+    top.className="sample-top";
+    addText(top,"span","",String(m.type||"").toUpperCase());
+    addText(top,"span","","OQ / REF");
+    article.append(top);
+    addText(article,"div","sample-glyph",m.type==="Roca"?"▧":"◇");
+    addText(article,"h3","",m.name);
+    addText(article,"p","formula",m.formula);
+    addText(article,"p","",m.description);
+    const dl=document.createElement("dl");
+    [["Dureza",m.hardness],["Brillo",m.luster],["Raya",m.streak]].forEach(([label,value])=>{
+      const row=document.createElement("div");
+      addText(row,"dt","",label);
+      addText(row,"dd","",value);
+      dl.append(row);
+    });
+    article.append(dl);
+    const confusions=document.createElement("p");
+    confusions.className="confusions";
+    addText(confusions,"b","","Posibles confusiones:");
+    confusions.append(document.createTextNode(" "+(m.confusions==null?"—":String(m.confusions))));
+    article.append(confusions);
+    addText(article,"span","reference-link","Ficha propia OQTHERA · "+(m.review_status==="verified"?"Revisada":"Pendiente de revisión científica"));
+    fragment.append(article);
+  });
+  samples.replaceChildren(fragment);
 }
 search?.addEventListener("input",renderSamples);
 filter?.addEventListener("change",renderSamples);
@@ -235,7 +275,6 @@ async function runVisualAnalysis(){
   console.warn("OQTHERA image analysis:",error);
  }
 }
-loadVisualModel();
 
 analyzeButton?.addEventListener("click",async()=>{
  if(!selectedPhotos.length){photoStatus.textContent="Añade al menos una fotografía o continúa únicamente con el cuestionario.";return;}
