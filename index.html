@@ -21,7 +21,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=9">
 </head>
-<body>
+<body class="challenge-gated">
+<section id="challenge-screen" class="challenge-screen" aria-label="Presentación de OQTHERA">
+  <img class="challenge-poster" src="https://raw.githubusercontent.com/PNmonja/GEOAI/visual-experimental/assets/oqthera-poster.webp" alt="Cartel de presentación de OQTHERA" fetchpriority="high">
+  <button id="accept-challenge" class="challenge-button" type="button">ACEPTO EL RETO <span aria-hidden="true">→</span></button>
+</section>
+
 <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 <header class="top">
   <a class="brand" href="#inicio" aria-label="OQTHERA, inicio"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a>
@@ -171,6 +176,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.3/dist/teachablemachine-image.min.js" defer></script>
 <script src="app.js" defer></script>
+<script src="challenge-gate.js" defer></script>
 <script src="commons-gallery.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/GEOAI/sw.js").catch(error=>console.warn("OQTHERA offline mode:",error)));}</script>
 </body></html>
