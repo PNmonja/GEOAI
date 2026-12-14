@@ -71,7 +71,7 @@
       <label class="eyebrow">01 — LABORATORIO DE OBSERVACIÓN</label>
       <h2>Una muestra.<br><em>Varias pistas.</em></h2>
       <p>Esta primera versión trabaja con un conjunto limitado de minerales frecuentes. Responde solo a propiedades que hayas observado. Si no tienes información suficiente, puedes indicarlo.</p>
-      <div class="notice"><b>Importante</b><br>La fotografía se combina con tus respuestas como documentación visual. En esta fase todavía no hay un clasificador entrenado que interprete la imagen; no confirma identidades.</div>
+      <div class="notice"><b>Importante</b><br>Las fotografías se muestran como documentación visual independiente. El cuestionario genera una orientación basada en las propiedades respondidas; no hay un clasificador visual entrenado y validado en esta versión.</div>
       <div class="accepted"><b>Conjunto inicial admitido</b><span>Cuarzo · Calcita · Yeso · Halita · Moscovita · Biotita</span></div>
     </div>
     <div class="analysis-tools">
@@ -89,8 +89,8 @@
         <input id="specimen-photos" type="file" accept="image/jpeg,image/png,image/webp,image/avif" capture="environment" multiple>
         <div id="photo-preview" class="photo-preview" aria-live="polite"><p>Aún no has seleccionado imágenes.</p></div>
         <p class="photo-privacy">Las imágenes se previsualizan en este dispositivo. No se envían ni guardan en un servidor.</p>
-        <button id="analyze-specimen" class="btn" type="button">COMBINAR FOTOS Y RESPUESTAS</button>
-        <p id="photo-status" class="commons-status" role="status">Comprobando disponibilidad del modelo visual…</p><div id="sugerenciaVisual" class="visual-suggestion" aria-live="polite"></div>
+        <button id="analyze-specimen" class="btn" type="button">CONSULTAR ANÁLISIS VISUAL</button>
+        <p id="photo-status" class="commons-status" role="status">El modelo visual solo se comprobará si solicitas el análisis. Las fotografías se previsualizan en este dispositivo.</p><div id="sugerenciaVisual" class="visual-suggestion" aria-live="polite"></div>
       </aside>
     </div>
   </section>
