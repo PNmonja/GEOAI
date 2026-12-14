@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Informe de privacidad, tratamiento de datos, propiedad intelectual y derechos de OQTHERA.">
+  <meta name="description" content="Información de privacidad, tecnologías, conexiones externas y derechos de OQTHERA.">
   <meta name="theme-color" content="#080d16">
   <title>Privacidad y derechos | OQTHERA</title>
   <link rel="canonical" href="https://pnmonja.github.io/GEOAI/privacidad.html">
@@ -19,110 +19,111 @@
       <a href="index.html">Inicio</a><a href="botanica.html">Botánica</a><a href="paleontologia.html">Paleontología</a><a href="mineralogia.html">Mineralogía</a><a href="rutas.html">Rutas</a>
     </nav>
   </header>
-
   <main>
     <section class="module-hero">
       <label class="eyebrow">OQTHERA / TRANSPARENCIA Y PROTECCIÓN</label>
       <h1>Privacidad, autoría y <em>derechos.</em></h1>
-      <p>Informe de la versión web publicada en GitHub Pages. Describe las funciones y conexiones observadas en el código del proyecto; no promete que los proveedores externos tengan las mismas prácticas que OQTHERA.</p>
-      <p><strong>Última revisión documental: 14 de diciembre de 2026.</strong></p>
+      <p>Información correspondiente al código del repositorio revisado en la rama de cambios de privacidad. No es una certificación jurídica ni una auditoría de tráfico en tiempo real. La versión publicada puede diferir hasta que los cambios se integren y desplieguen.</p>
+      <p><strong>Revisión técnica documental: 14 de diciembre de 2026.</strong></p>
     </section>
-
     <section class="module-grid">
       <article class="module-card">
-        <h2>1. Responsable del proyecto</h2>
-        <p>OQTHERA es un proyecto publicado bajo el identificador público <strong>PNmonja</strong>. PNmonja es la atribución pública solicitada para las aportaciones originales del proyecto. La identidad legal, domicilio y canal privado de contacto del responsable del tratamiento no se publican en esta versión y deben ser completados con ayuda de una persona adulta responsable antes de habilitar cuentas, formularios, envíos de datos o cualquier tratamiento adicional.</p>
-        <p>Esta limitación se indica expresamente: la página informa sobre el funcionamiento técnico, pero todavía no sustituye a un aviso legal completo con todos los datos identificativos y de contacto exigibles.</p>
+        <h2>1. Responsable y estado de la información legal</h2>
+        <p>Nombre público del proyecto: OQTHERA. Identificador público del repositorio: PNmonja. La identidad legal, domicilio y canal privado de contacto del responsable del tratamiento no se incluyen en esta página porque no han sido facilitados ni verificados. PNmonja es la atribución pública solicitada para las aportaciones originales, pero un nombre de usuario no sustituye los datos identificativos exigibles del responsable cuando la normativa resulte aplicable.</p>
+        <p>Antes de habilitar cuentas, formularios, comunicaciones, envíos a servidores o tratamientos nuevos, la persona adulta responsable del proyecto debe revisar y completar los datos legales y de contacto por un canal privado. No publiques aquí direcciones particulares, teléfonos ni otros datos personales.</p>
       </article>
-
       <article class="module-card">
-        <h2>2. Datos que trata la web</h2>
-        <p>La versión revisada no ofrece registro de cuentas, inicio de sesión, formularios de contacto, pagos, publicidad personalizada ni analítica propia. No solicita nombre, correo electrónico ni perfil personal para consultar las secciones públicas.</p>
-        <p>Como cualquier sitio web, el proveedor de alojamiento puede recibir datos técnicos necesarios para servir las páginas, como dirección IP, fecha y hora de la solicitud, navegador y recurso solicitado. El tratamiento y los plazos de sus registros dependen del proveedor de alojamiento, no de una base de datos propia de OQTHERA.</p>
+        <h2>2. Qué ofrece la versión revisada</h2>
+        <p>El repositorio revisado contiene una web estática con páginas informativas, un catálogo JSON público, un cuestionario orientativo de minerales, previsualización local de fotografías, una conversión opcional de coordenadas a UTM y búsquedas de imágenes en servicios externos. En los archivos revisados no se ha identificado un sistema propio de cuentas, inicio de sesión, pagos, formulario de contacto, base de datos de usuarios ni herramienta propia de analítica o publicidad.</p>
+        <p>Esta descripción se refiere al código examinado, no a los registros técnicos que pueda generar GitHub Pages o cualquier proveedor externo.</p>
       </article>
-
       <article class="module-card">
-        <h2>3. Fotografías y archivos</h2>
-        <p>Las fotografías seleccionadas para la identificación se previsualizan en el navegador mediante direcciones temporales locales. El código de la versión revisada no contiene una función que suba esas fotografías a un servidor de OQTHERA ni que las almacene en una cuenta. El usuario puede retirar la selección al reiniciar el cuestionario o cerrar la página.</p>
-        <p>No subas imágenes que muestren documentos, rostros, matrículas, domicilios u otros datos personales de terceros.</p>
+        <h2>3. Fotografías que selecciona el usuario</h2>
+        <p>En el explorador de muestras, las fotografías seleccionadas se muestran mediante URL temporales creadas en el navegador (URL.createObjectURL). El código revisado no contiene una función que envíe esas fotografías a un servidor de OQTHERA. Se limitan el número y tamaño de archivos admitidos en el control de selección. Las vistas temporales se revocan al reiniciar el cuestionario.</p>
+        <p>El código también intenta cargar un modelo visual local desde la carpeta «modelo/». Esa carpeta no aparece en el árbol de archivos de la rama principal examinada; por tanto, no se puede afirmar que el modelo esté disponible o que el análisis visual funcione en la versión publicada. Las bibliotecas de ejecución sí se solicitan desde jsDelivr. No se debe presentar la función como IA operativa hasta comprobar que los archivos del modelo existen y que el análisis funciona correctamente.</p>
+        <p>No selecciones imágenes que incluyan documentos, rostros, matrículas, domicilios u otros datos personales de terceros.</p>
       </article>
-
       <article class="module-card">
         <h2>4. Ubicación y coordenadas UTM</h2>
-        <p>La geolocalización solo se solicita después de pulsar expresamente «Usar mi posición ahora» y aceptar el permiso del navegador. La conversión a UTM WGS84 se realiza en el dispositivo. El código revisado no envía las coordenadas a un servidor ni las guarda en una cuenta de OQTHERA.</p>
-        <p>Se puede utilizar el sitio sin conceder el permiso. La precisión depende del dispositivo y no debe tratarse como levantamiento topográfico.</p>
+        <p>El código solicita geolocalización únicamente después de pulsar el botón de ubicación y de que el navegador gestione el permiso. La conversión a UTM WGS84 se realiza mediante código JavaScript en el dispositivo. En el código revisado, las coordenadas y la precisión del dispositivo se muestran en la página y no se envían mediante una petición de OQTHERA a un servidor propio.</p>
+        <p>El navegador, el sistema operativo o el proveedor de ubicación pueden intervenir en la determinación de la posición conforme a sus propias condiciones. Se puede utilizar el resto de la web sin conceder el permiso. La precisión depende del dispositivo y no equivale a un levantamiento topográfico.</p>
       </article>
-
       <article class="module-card">
-        <h2>5. Catálogo, caché y almacenamiento</h2>
-        <p>Las fichas del catálogo se descargan desde archivos públicos del propio sitio. El service worker guarda recursos de la aplicación en la caché del navegador para permitir una carga más rápida o sin conexión. Esa caché se mantiene en el dispositivo y se puede borrar desde los ajustes del navegador.</p>
-        <p>En el código revisado no se han encontrado usos de cookies propias, localStorage, sessionStorage ni herramientas de seguimiento publicitario. La caché del service worker no es una cookie.</p>
+        <h2>5. Almacenamiento en el navegador y caché</h2>
+        <p>Corrección importante respecto a borradores anteriores: el archivo «mineral-images.js» utiliza localStorage para guardar una caché de metadatos de imágenes de minerales, como URL de miniatura, título, enlace a la ficha original y nombre de licencia. No es un perfil de usuario ni un registro de fotografías personales, pero sí es almacenamiento local y debe describirse con transparencia.</p>
+        <p>El service worker guarda en la caché del navegador recursos del propio sitio y respuestas GET satisfactorias del mismo origen para facilitar la carga y el uso sin conexión. La caché y los datos de localStorage se almacenan en el dispositivo y pueden eliminarse desde los ajustes del navegador. La duración concreta depende del navegador y de las acciones del usuario.</p>
+        <p>En los archivos JavaScript principales revisados no se ha identificado un uso de cookies propias. Esta observación estática no acredita que ningún proveedor externo utilice cookies o tecnologías similares: eso debe comprobarse mediante una prueba de red y almacenamiento en navegadores reales antes de decidir si se necesita un mecanismo de consentimiento.</p>
       </article>
-
       <article class="module-card">
-        <h2>6. Servicios de terceros</h2>
-        <p>La web carga bibliotecas de TensorFlow.js y Teachable Machine desde jsDelivr, y tipografías desde Google Fonts. Si se utiliza la búsqueda visual, el navegador consulta la API de Wikimedia Commons y carga las miniaturas que esta devuelve. Estos proveedores pueden recibir datos técnicos de conexión y tratar la información conforme a sus propias políticas.</p>
-        <p>OQTHERA no controla los sistemas, la conservación ni las transferencias internacionales que puedan realizar esos proveedores. Consulta sus avisos antes de utilizar las funciones que dependen de ellos.</p>
+        <h2>6. Servicios y recursos de terceros identificados</h2>
+        <p>El código revisado realiza o puede realizar conexiones a los siguientes servicios. Cuando el navegador solicita recursos a otro dominio, ese proveedor puede recibir datos técnicos de conexión, como la dirección IP, información del navegador, fecha y hora y recurso solicitado, conforme a sus propias políticas.</p>
         <ul>
-          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacidad de Google</a>.</li>
-          <li><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">Privacidad de jsDelivr</a>.</li>
-          <li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener noreferrer">Política de privacidad de Wikimedia</a>.</li>
-          <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Privacidad de GitHub</a>.</li>
+          <li><strong>GitHub Pages:</strong> alojamiento de la web y entrega de sus archivos. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Aviso de privacidad de GitHub</a>.</li>
+          <li><strong>Google Fonts:</strong> tipografías solicitadas desde fonts.googleapis.com y fonts.gstatic.com. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacidad de Google</a>.</li>
+          <li><strong>jsDelivr:</strong> bibliotecas TensorFlow.js y Teachable Machine solicitadas desde cdn.jsdelivr.net. <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">Política de privacidad de jsDelivr</a>.</li>
+          <li><strong>Wikimedia Commons:</strong> búsquedas de imágenes y metadatos, y carga de miniaturas desde commons.wikimedia.org. <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener noreferrer">Política de privacidad de Wikimedia</a>.</li>
+          <li><strong>Unsplash:</strong> imágenes remotas de fondo referenciadas en estilos de páginas de mineralogía y rutas. <a href="https://unsplash.com/privacy" target="_blank" rel="noopener noreferrer">Privacidad de Unsplash</a>.</li>
+          <li><strong>Google Maps:</strong> se abre mediante un enlace cuando la persona pulsa la acción de ver una zona en el mapa. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacidad de Google</a>.</li>
         </ul>
+        <p>OQTHERA no controla las políticas, la conservación de registros ni las posibles transferencias internacionales de esos proveedores. La lista se basa en referencias encontradas en el código y no sustituye una comprobación de las solicitudes de red de la versión desplegada.</p>
       </article>
-
       <article class="module-card">
-        <h2>7. Finalidad, base y conservación</h2>
-        <p>Las funciones locales se ejecutan para ofrecer la identificación orientativa, la consulta del catálogo y la conversión de coordenadas solicitada por el usuario. Cuando interviene un proveedor externo, su propio tratamiento se rige por sus condiciones y políticas. OQTHERA no vende datos personales ni mantiene perfiles de usuarios en esta versión.</p>
-        <p>OQTHERA no conserva fotografías ni coordenadas en un servidor propio. La duración de registros técnicos del alojamiento y de los proveedores externos depende de cada proveedor y no puede fijarse desde el código de esta web. La caché local permanece hasta que el navegador la actualiza o el usuario la elimina.</p>
+        <h2>7. Finalidades y bases jurídicas</h2>
+        <p>Las funciones locales sirven para mostrar el catálogo, recoger respuestas del cuestionario, previsualizar imágenes y convertir una ubicación cuando la persona lo solicita. La caché local sirve para recordar recursos visuales y facilitar la carga. Las conexiones externas sirven para entregar tipografías y bibliotecas, buscar imágenes y abrir mapas.</p>
+        <p>No se atribuye aquí una base jurídica única a todos los tratamientos de terceros: cada proveedor determina sus propios tratamientos y responsabilidades. La base jurídica que corresponda a cualquier tratamiento bajo control del responsable de OQTHERA debe documentarse antes de activar nuevas recogidas de datos personales. No se ha identificado elaboración propia de perfiles de usuarios.</p>
       </article>
-
       <article class="module-card">
-        <h2>8. Derechos de las personas</h2>
-        <p>Cuando resulte aplicable el Reglamento General de Protección de Datos, las personas pueden ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, así como retirar un consentimiento cuando el tratamiento se base en él. También pueden presentar una reclamación ante la Agencia Española de Protección de Datos.</p>
-        <p>Esta versión aún no publica un canal privado ni los datos legales completos del responsable para tramitar solicitudes. No envíes datos personales mediante incidencias públicas de GitHub. El canal de contacto y la identificación formal deben añadirse antes de habilitar funciones que recojan datos personales o de presentar esta página como aviso legal definitivo.</p>
+        <h2>8. Conservación y destinatarios</h2>
+        <p>OQTHERA no dispone en el código revisado de una base de datos propia para conservar fotografías o coordenadas. Los metadatos de imágenes pueden permanecer en localStorage y los recursos del sitio en la caché del service worker hasta que se sustituyan o se eliminen desde el navegador. Los registros técnicos y plazos de conservación de GitHub, Google, jsDelivr, Wikimedia y Unsplash dependen de cada proveedor y no se pueden fijar desde el código de OQTHERA.</p>
+        <p>Los proveedores indicados reciben solicitudes técnicas cuando se utilizan los recursos que alojan. La existencia de una transferencia internacional, su mecanismo y sus garantías deben comprobarse en las condiciones vigentes de cada proveedor; esta auditoría de código no permite certificar ese extremo.</p>
+      </article>
+      <article class="module-card">
+        <h2>9. Derechos de las personas</h2>
+        <p>Cuando el RGPD resulte aplicable, pueden existir derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, además del derecho a retirar el consentimiento cuando esa sea la base jurídica. También se puede reclamar ante la autoridad de control competente.</p>
+        <p>Esta web todavía no publica un canal privado verificado para recibir y responder solicitudes ni identifica legalmente al responsable. Por eso no se debe afirmar que el procedimiento de ejercicio de derechos está plenamente operativo. No envíes solicitudes con datos personales mediante incidencias públicas de GitHub. La identificación y el canal de contacto deben completarse antes de presentar este texto como información legal definitiva.</p>
         <p><a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos (AEPD)</a>.</p>
       </article>
-
       <article class="module-card">
-        <h2>9. Menores y uso responsable</h2>
-        <p>La versión actual no crea cuentas ni solicita datos de edad. No se deben incorporar perfiles, mensajería, formularios, geolocalización persistente ni envío de fotografías a servidores sin una revisión específica de privacidad, seguridad y garantías para menores. Cualquier futura función de ese tipo deberá cumplir la normativa aplicable y, cuando corresponda, contar con la intervención de madres, padres o tutores legales.</p>
+        <h2>10. Menores y uso responsable</h2>
+        <p>El repositorio revisado no implementa cuentas ni solicita edad. Antes de incorporar cuentas, perfiles, mensajería, publicidad, formularios, geolocalización persistente o envíos de imágenes a servidores, será necesaria una revisión específica de privacidad, seguridad y garantías para menores, con intervención de una persona adulta responsable cuando corresponda.</p>
       </article>
-
-      <article class="module-card">
-        <h2>10. Seguridad y cambios</h2>
-        <p>El proyecto procura reducir los datos tratados, mantener la ubicación y las fotografías en el dispositivo y limitar las conexiones externas a las funciones que las necesitan. Ninguna aplicación conectada puede garantizar seguridad absoluta. Los cambios sustanciales de funciones o proveedores exigirán revisar y actualizar este informe antes de activar la nueva función.</p>
-      </article>
-
       <article class="module-card">
         <h2>11. Derechos de autor y titularidad</h2>
-        <p><strong>© 2026 PNmonja. OQTHERA. Todos los derechos reservados sobre las obras y aportaciones originales cuya autoría y titularidad correspondan efectivamente a PNmonja.</strong></p>
-        <p>Esta reserva comprende, en la medida en que sean creaciones originales propias, el código, textos, diseño de interfaz, composición gráfica, logotipo, elementos visuales, documentación y organización original del proyecto. Queda prohibida su reproducción, distribución, modificación, comunicación pública o explotación comercial no autorizada, salvo los usos permitidos por la ley o autorizados expresamente por el titular.</p>
-        <p>La reserva no se extiende a obras, fotografías, tipografías, bibliotecas, modelos, datos, mapas ni otros materiales de terceros. Estos conservan sus autores, titulares, licencias y condiciones de uso. En particular, cada imagen de Wikimedia Commons debe revisarse individualmente y atribuirse según su licencia. Los componentes de software de terceros se rigen por sus respectivas licencias.</p>
-        <p>La mención «todos los derechos reservados» no sustituye el registro de una marca, no convierte un nombre en marca registrada y no elimina los límites o excepciones establecidos por la legislación de propiedad intelectual.</p>
-        <p>Inventario y criterios de atribución: <a href="RIGHTS_AND_ATTRIBUTION.md">OQTHERA — Autoría, titularidad y atribución</a>.</p>
+        <p><strong>© 2026 PNmonja. OQTHERA. Todos los derechos reservados sobre las aportaciones originales cuya autoría y titularidad correspondan legalmente a PNmonja.</strong></p>
+        <p>La reserva pretende identificar las aportaciones originales que realmente sean de autoría y titularidad de PNmonja, por ejemplo código, textos, documentación, diseño, composición gráfica y logotipo, siempre que se pueda acreditar quién creó cada elemento y que no existan derechos de terceros o acuerdos incompatibles.</p>
+        <p>Las fotografías, ilustraciones, mapas, tipografías, bibliotecas, modelos, datos, contenidos científicos y demás materiales de terceros no pasan a ser propiedad de PNmonja por estar incluidos o enlazados en OQTHERA. Cada recurso debe conservar su autoría, licencia, atribución y condiciones. En particular, cada imagen de Wikimedia Commons exige revisar su ficha individual antes de descargarla, modificarla o publicarla.</p>
+        <p>El código publicado en un repositorio público puede ser visible, pero eso no significa por sí solo que todo el contenido sea de dominio público o que tenga una licencia abierta general. En el árbol del repositorio revisado no se ha identificado un archivo LICENSE en la raíz; no se debe inferir una licencia global que no esté expresamente concedida.</p>
+        <p>La expresión «todos los derechos reservados» no elimina excepciones legales, no prueba por sí sola la titularidad, no convierte OQTHERA en una marca registrada y no otorga derechos sobre materiales ajenos. La protección de una marca o nombre comercial es distinta de los derechos de autor.</p>
+        <p>Inventario de autoría y licencias: <a href="RIGHTS_AND_ATTRIBUTION.md">OQTHERA — Autoría, titularidad y atribución</a>.</p>
+      </article>
+      <article class="module-card">
+        <h2>12. Seguridad, límites y actualización</h2>
+        <p>La web aplica medidas básicas como mantener la ubicación bajo acción expresa, realizar la conversión UTM localmente y limitar el service worker a solicitudes GET del mismo origen. Esto no equivale a una certificación de seguridad. El código contiene usos de innerHTML en algunas vistas que deben seguir limitándose a datos estáticos controlados por el repositorio o valores escapados; no se deben insertar directamente datos no confiables.</p>
+        <p>GitHub Pages no permite asumir que cabeceras HTTP de seguridad específicas están configuradas. Deben comprobarse en la respuesta real del servidor. También deben probarse las conexiones externas, el almacenamiento local, la caché, la navegación móvil y el funcionamiento real del modelo antes del lanzamiento.</p>
+      </article>
+      <article class="module-card">
+        <h2>13. Normativa y fuentes de referencia</h2>
+        <ul>
+          <li>Reglamento (UE) 2016/679, Reglamento General de Protección de Datos.</li>
+          <li>Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales.</li>
+          <li>Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual.</li>
+          <li><a href="https://www.aepd.es/preguntas-frecuentes/2-tus-obligaciones-como-responsable-del-tratamiento/2-aplicacion-de-la-normativa/FAQ-0201-cual-es-la-normativa-vigente-en-proteccion-de-datos" target="_blank" rel="noopener noreferrer">AEPD: normativa vigente de protección de datos</a>.</li>
+          <li><a href="https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-informacion" target="_blank" rel="noopener noreferrer">AEPD: derecho de información</a>.</li>
+          <li><a href="https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes" target="_blank" rel="noopener noreferrer">AEPD: obligaciones y responsabilidad proactiva</a>.</li>
+          <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930" target="_blank" rel="noopener noreferrer">BOE: Ley de Propiedad Intelectual</a>.</li>
+        </ul>
+        <p>Este documento es una descripción técnica del código revisado y una guía de transparencia. No constituye asesoramiento jurídico, auditoría de red, certificación de cumplimiento ni sustituto de la revisión por una persona adulta responsable y, cuando proceda, un profesional cualificado.</p>
       </article>
     </section>
-
-    <section class="module-card">
-      <h2>12. Normativa de referencia</h2>
-      <ul>
-        <li>Reglamento (UE) 2016/679, Reglamento General de Protección de Datos.</li>
-        <li>Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales.</li>
-        <li>Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual.</li>
-      </ul>
-      <p>Este informe es una descripción técnica y documental del estado revisado del sitio; no constituye una certificación de cumplimiento ni asesoramiento jurídico. La identificación legal y el canal de contacto del responsable siguen pendientes.</p>
-    </section>
-
     <div class="module-links">
       <a href="index.html">← Volver a OQTHERA</a>
       <a href="RIGHTS_AND_ATTRIBUTION.md">Documento de autoría y licencias</a>
+      <a href="PRIVACY_COMPLIANCE_CHECKLIST.md">Control de cumplimiento pendiente</a>
     </div>
   </main>
-
   <footer>
     <a class="brand" href="index.html"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA</span></a>
-    <small>Privacidad, autoría y derechos · PNmonja · 14/12/2026</small>
+    <small>Privacidad, autoría y derechos · PNmonja · revisión 14/12/2026</small>
     <a href="seguridad.html">Seguridad en el campo</a>
     <a href="RIGHTS_AND_ATTRIBUTION.md">Autoría y licencias</a>
   </footer>
