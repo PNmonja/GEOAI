@@ -223,3 +223,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .visual-suggestion:empty{display:none}
 .visual-suggestion strong{display:block;color:#67ddf5;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
 .visual-suggestion p{margin:0;font-size:13px}
+
+
+/* OQTHERA — portada inicial «Acepto el reto» */
+.challenge-screen{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2vh,24px);padding:clamp(10px,2vh,24px);background:#05080d;overflow:auto}
+.challenge-poster{display:block;width:min(100%,calc((100svh - 110px)*.5));height:auto;max-height:calc(100svh - 100px);object-fit:contain;box-shadow:0 18px 70px #000b}
+.challenge-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:54px;padding:12px 30px;border:1px solid #67ddf5;background:#101b29;color:#edf5fb;font:700 14px "DM Sans",sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 30px #0008;transition:background .2s,transform .2s}
+.challenge-button:hover{background:#17344a;transform:translateY(-2px)}
+.challenge-button:focus-visible{outline:3px solid #67ddf5;outline-offset:4px}
+body.challenge-gated{overflow:hidden}
+body.challenge-gated>.top,body.challenge-gated>#main-content,body.challenge-gated>footer{visibility:hidden}
+body.challenge-open .challenge-screen{display:none}
+@media(max-width:600px){.challenge-screen{gap:12px}.challenge-poster{width:auto;height:auto;max-width:100%;max-height:calc(100svh - 100px)}.challenge-button{min-height:50px;width:min(100%,340px)}}
+@media(prefers-reduced-motion:reduce){.challenge-button{transition:none}}
