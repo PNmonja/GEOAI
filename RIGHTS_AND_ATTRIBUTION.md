@@ -1,51 +1,72 @@
 # OQTHERA — autoría, titularidad y atribución
 
-**Documento de control del proyecto · borrador de trabajo**
+**Documento de control del proyecto · revisión 14 de diciembre de 2026**
 
-Este documento organiza la procedencia de los materiales de OQTHERA. No constituye una cesión de derechos, un contrato ni una certificación legal de titularidad.
+Este documento establece el criterio de autoría y el inventario de licencias de OQTHERA. No es una cesión de derechos, un contrato ni una certificación jurídica de titularidad.
 
-## Identificación
-- Proyecto: OQTHERA.
+## 1. Identificación del proyecto
+
+- Nombre público: **OQTHERA**.
+- Atribución pública solicitada: **PNmonja**.
 - Repositorio: https://github.com/PNmonja/GEOAI
-- Sitio: https://pnmonja.github.io/GEOAI/
-- Titular/promotor: pendiente de confirmar legalmente.
-- Historial de versiones: conservar los commits de Git como evidencia de evolución.
+- Sitio web: https://pnmonja.github.io/GEOAI/
+- Historial de versiones: los commits y versiones publicadas sirven como registro cronológico de cambios, pero no prueban por sí solos la titularidad de todos los elementos.
 
-## Regla de autoría
-En España, los derechos de autor nacen por la creación de una obra original. La autoría corresponde a personas físicas creadoras; no debe atribuirse automáticamente a una persona el trabajo creativo de terceros ni contenido generado por herramientas. Antes de afirmar titularidad exclusiva hay que revisar quién realizó cada aportación, los acuerdos aplicables y las licencias de los componentes incorporados.
+## 2. Aviso de derechos reservados
 
-## Inventario obligatorio
-| Elemento | Qué registrar |
+**© 2026 PNmonja. OQTHERA. Todos los derechos reservados sobre las obras y aportaciones originales cuya autoría y titularidad correspondan efectivamente a PNmonja.**
+
+La reserva se aplica, en la medida en que sean creaciones originales propias, al código, textos, documentación, diseño de interfaz, composición gráfica, logotipo, elementos visuales y organización original del proyecto.
+
+No se permite reproducir, distribuir, modificar, comunicar públicamente o explotar comercialmente esas aportaciones originales sin autorización del titular, salvo los usos permitidos por la legislación aplicable.
+
+La expresión «todos los derechos reservados» no elimina las excepciones legales, no equivale al registro de una marca y no convierte automáticamente en propiedad de PNmonja materiales creados por otras personas o entidades.
+
+## 3. Materiales de terceros y licencias
+
+Los materiales externos conservan sus autores, titulares y condiciones. La reserva de derechos de PNmonja **no** se extiende a:
+
+- Fotografías, ilustraciones, mapas o textos de terceros.
+- Archivos obtenidos de Wikimedia Commons: cada archivo exige comprobar su ficha, autoría, licencia, atribución y posibles restricciones.
+- Tipografías, bibliotecas JavaScript, modelos, pesos, conjuntos de datos y servicios externos.
+- Datos científicos tomados o adaptados de fuentes externas, que deben conservar su referencia y licencia.
+- Aportaciones de colaboradores u otras personas, salvo acuerdo válido que disponga otra cosa.
+
+No incorporar un recurso si no se ha podido identificar su procedencia y sus condiciones de reutilización. No utilizar datos o imágenes de Mindat para entrenar, evaluar o mejorar sistemas de IA sin autorización suficiente y revisión de sus condiciones.
+
+## 4. Inventario de procedencia obligatorio
+
+| Elemento | Información que debe conservarse |
 |---|---|
-| Código | Historial de commits, aportaciones y dependencias |
-| Marca y logotipos | Autoría del diseño y comprobación de marca |
-| Textos | Autoría, fuentes citadas y revisiones |
-| Fotografías | Autor, URL, licencia, atribución y fecha |
-| Datos científicos | Fuente, versión, fecha, licencia y revisión |
-| Modelos y datasets | Origen de imágenes, etiquetas, permisos y pesos |
-| Bibliotecas y servicios | Nombre, versión, licencia y condiciones |
+| Código propio | Autoría real, commits, fecha, versión y dependencias |
+| Logotipo e identidad visual | Diseñador, archivos fuente, fecha y acuerdos |
+| Textos y documentación | Autor, fuentes consultadas y revisiones |
+| Fotografías e ilustraciones | Autor, URL original, licencia, atribución y fecha de consulta |
+| Datos científicos | Fuente, versión, fecha, licencia y revisión científica |
+| Modelos y datasets | Origen de imágenes, etiquetas, permisos, licencia y pesos |
+| Bibliotecas y servicios | Nombre, versión, licencia y condiciones de uso |
 
-## Criterios
-- No declarar que todo pertenece a OQTHERA si incluye material de terceros.
-- Mantener atribuciones y avisos de licencia.
-- Revisar la licencia individual de cada imagen antes de publicarla.
-- No utilizar datos o imágenes de Mindat para entrenar, evaluar o mejorar IA sin autorización escrita.
-- Conservar copias fechadas de versiones, permisos y manifiestos.
+El inventario debe actualizarse antes de cada publicación que incorpore nuevos recursos.
 
-## Preparación para registro
-El Registro de la Propiedad Intelectual español permite solicitar la inscripción de obras y programas de ordenador. Para software puede solicitarse código fuente y documentación descriptiva; para contenidos web deben identificarse las creaciones concretas y sus autores. El registro es voluntario y no sustituye la revisión de derechos de terceros.
+## 5. Uso de herramientas automatizadas y colaboración
 
-Preparar: identificación de autores reales; código fuente y versión; memoria funcional; inventario de imágenes, fuentes y licencias; permisos y acuerdos; descripción transparente del uso de herramientas automatizadas y de la intervención creativa humana.
+La utilización de herramientas de asistencia no convierte automáticamente todo resultado en una obra exclusiva de PNmonja. Debe conservarse constancia de las aportaciones humanas originales, las aportaciones de terceros y las condiciones de cada herramienta. No atribuir a PNmonja trabajo creativo ajeno ni declarar una titularidad exclusiva que no pueda justificarse.
 
-## Aviso recomendado (solo tras revisar la titularidad)
-`© [AÑO] [TITULAR CONFIRMADO]. OQTHERA. Algunos materiales de terceros se utilizan bajo sus respectivas licencias y conservan sus atribuciones.`
+## 6. Registro y prueba de autoría
 
-No rellenar el titular hasta revisar la titularidad real. Este aviso no convierte materiales de terceros en propiedad de OQTHERA.
+En España, los derechos de autor nacen con la creación de una obra original. El Registro de la Propiedad Intelectual permite solicitar la inscripción de obras y programas de ordenador; la inscripción es voluntaria y no sustituye la revisión de derechos de terceros.
 
-## Fuentes oficiales
-- Ministerio de Cultura — Propiedad intelectual: https://www.cultura.gob.es/cultura/areas/propiedadintelectual/mc/rpi/que-es/pi.html
-- Registro — programas de ordenador: https://www.cultura.gob.es/eu/cultura/areas/propiedadintelectual/mc/rpi/registro-obras/como-registrar/progordenador.html
-- Registro — páginas web y obras multimedia: https://www.cultura.gob.es/en/cultura/areas/propiedadintelectual/mc/rpi/registro-obras/como-registrar/multimedia.html
-- BOE — Ley de Propiedad Intelectual: https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930
+Para preparar una solicitud, reunir la versión concreta del código o contenido, memoria descriptiva, identificación de autores reales, historial de versiones, inventario de recursos externos y permisos o licencias aplicables. Antes de presentar documentación registral, revisar los requisitos oficiales y la titularidad de cada aportación.
 
-**Estado: borrador documental. Revisar antes de usar como declaración legal o solicitar un registro.**
+## 7. Aviso breve para el sitio
+
+> © 2026 PNmonja. OQTHERA. Todos los derechos reservados sobre las aportaciones originales cuya autoría y titularidad correspondan a PNmonja. Los materiales de terceros conservan sus respectivos autores, licencias y atribuciones.
+
+## 8. Fuentes oficiales
+
+- [Ministerio de Cultura — Propiedad intelectual](https://www.cultura.gob.es/cultura/areas/propiedadintelectual/mc/rpi/que-es/pi.html)
+- [Registro de la Propiedad Intelectual — Programas de ordenador](https://www.cultura.gob.es/eu/cultura/areas/propiedadintelectual/mc/rpi/registro-obras/como-registrar/progordenador.html)
+- [Registro de la Propiedad Intelectual — Obras multimedia y páginas web](https://www.cultura.gob.es/en/cultura/areas/propiedadintelectual/mc/rpi/registro-obras/como-registrar/multimedia.html)
+- [BOE — Real Decreto Legislativo 1/1996, Ley de Propiedad Intelectual](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930)
+
+**Estado:** documento de atribución y control actualizado. La titularidad debe corresponder siempre a la autoría real y a los acuerdos existentes; este documento no sustituye asesoramiento jurídico ni el registro voluntario.
