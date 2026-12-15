@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<boletin-aludes xmlns="https://oqthera.org/schemas/boletines/1.0" xmlns:caaml="http://caaml.org/Schemas/V6.0/Profiles/BulletinEAWS" idioma="es" tipo="extracto-normalizado">
+  <metadatos>
+    <fuente-formato>CAAML EAWS Bulletin V6.0</fuente-formato>
+    <publicacion>2026-12-14T16:00:00Z</publicacion>
+    <valido-desde>2026-12-14T16:00:00Z</valido-desde>
+    <valido-hasta>2026-12-15T16:00:00Z</valido-hasta>
+    <fecha-de-referencia>2026-12-14</fecha-de-referencia>
+    <nota>Transcripción estructurada de los datos facilitados en la conversación. Se conservan las regiones, el nivel de peligro, los problemas, la previsión y las recomendaciones esenciales; se omite la serie histórica repetitiva de siete días y los metadatos fotográficos detallados. No es un feed en directo.</nota>
+  </metadatos>
+  <boletin id="a49e349b-5fae-4550-ae3b-27237fbac7c3">
+    <zonas peligro="low">
+      <zona id="ES-AR-20">Turbón</zona>
+      <zona id="ES-AR-13">Sur de Bielsa - Gistaín</zona>
+      <zona id="ES-AR-11">Valle de Ordesa - Góriz</zona>
+      <zona id="ES-AR-16">Cotiella-Sierra de Chía</zona>
+      <zona id="ES-AR-15">Posets</zona>
+      <zona id="ES-AR-18">Vallibierna-Llauset</zona>
+      <zona id="ES-AR-19">Cerler-Castanesa</zona>
+    </zonas>
+    <actividad-aludes>Es poco probable que se produzcan avalanchas.</actividad-aludes>
+    <manto-nivoso>El manto de nieve antiguo es estable en general.</manto-nivoso>
+    <prevision>
+      <cielo>Poco nuboso o despejado.</cielo>
+      <precipitaciones>No se esperan.</precipitaciones>
+      <viento>Flojo de dirección variable, tendiendo a componente sur y aumentando a moderado al final del día.</viento>
+      <temperatura>En ascenso; isocero en torno a 3300-3500 m.</temperatura>
+      <valle-1200m temperatura="4 a 12 ºC" viento="S 10 km/h"/>
+      <cota-media-2200m temperatura="2 a 7 ºC" viento="SW 20 km/h"/>
+      <cota-alta-3000m temperatura="-5 a 1 ºC" viento="SW 30 km/h"/>
+    </prevision>
+    <recomendacion>La superficie dura del manto puede provocar resbalones y caídas incluso en laderas moderadamente inclinadas. Condiciones precarias para el esquí de montaña.</recomendacion>
+    <tendencia tipo="steady" peligro-previsto="low">El manto permanece estable en general. Tendencia válida del 2026-12-15T16:00:00Z al 2026-12-16T16:00:00Z.</tendencia>
+  </boletin>
+  <boletin id="35847b35-fec4-4b8d-a90a-113caaf68885">
+    <zonas peligro="low">
+      <zona id="ES-AR-12">Norte de Bielsa - Marboré</zona>
+      <zona id="ES-AR-17">Perdiguero y Norte de Maladeta</zona>
+      <zona id="ES-AR-14">Cabecera del Cinqueta - Estós</zona>
+    </zonas>
+    <problema tipo="wind_slab" cota-inferior-m="2100" estabilidad="poor" frecuencia="few" tamano="1" peligro="low">
+      <orientaciones>N, E, NW, NE</orientaciones>
+      <descripcion>Placas de viento en canales, cubetas y laderas umbrías protegidas del viento; pueden ser reactivas al paso de una persona, especialmente en pendientes pronunciadas por encima de unos 2100 m.</descripcion>
+    </problema>
+    <actividad-aludes>Nieve venteada en canales y cubetas. Las acumulaciones pueden ser fáciles de desencadenar y generalmente de tamaño pequeño.</actividad-aludes>
+    <manto-nivoso>El manto es escaso y discontinuo. La nevada del día 12 formó acumulaciones pequeñas y confinadas; en orientaciones umbrías todavía pueden ser inestables sobre cristales grandes y angulosos.</manto-nivoso>
+    <prevision>
+      <cielo>Poco nuboso o despejado.</cielo>
+      <precipitaciones>No se esperan.</precipitaciones>
+      <viento>Flojo de dirección variable, tendiendo a componente sur y aumentando a moderado al final del día.</viento>
+      <temperatura>En ascenso; isocero en torno a 3300-3500 m.</temperatura>
+    </prevision>
+    <recomendacion>Las avalanchas pequeñas pueden tener consecuencias graves en terreno extremo. Aunque aisladas, las placas de viento son reactivas.</recomendacion>
+    <tendencia tipo="steady" peligro-previsto="low">El peligro de aludes permanecerá invariable. Tendencia válida del 2026-12-15T16:00:00Z al 2026-12-16T16:00:00Z.</tendencia>
+  </boletin>
+  <boletin id="2fb1d057-c7ff-4db4-9300-2ab993c6055b">
+    <zonas peligro="low">
+      <zona id="ES-AR-01">Franja norte de los Valles Occidentales</zona>
+      <zona id="ES-AR-02">Franja sur de los Valles Occidentales</zona>
+      <zona id="ES-AR-10">Cabeceras del Ara - Bujaruelo</zona>
+      <zona id="ES-AR-05">Canfranc-Formigal</zona>
+      <zona id="ES-AR-06">Collarada-Telera</zona>
+      <zona id="ES-AR-03">Aspe-Somport</zona>
+      <zona id="ES-AR-04">Canal Roya-Portalet</zona>
+      <zona id="ES-AR-09">Tendeñera-Cotefablo</zona>
+      <zona id="ES-AR-07">La Sarra-Respomuso</zona>
+      <zona id="ES-AR-08">Balneario de Panticosa-Bachimaña</zona>
+    </zonas>
+    <problema tipo="wind_slab" cota-inferior-m="2500" estabilidad="fair" frecuencia="few" tamano="1" peligro="low">
+      <orientaciones>N, E, NW, NE</orientaciones>
+      <descripcion>Acumulaciones antiguas de nieve venteada, aisladas y en general desencadenables solo por sobrecargas fuertes en laderas umbrías muy inclinadas por encima de unos 2500 m. Aludes pequeños.</descripcion>
+    </problema>
+    <actividad-aludes>Las acumulaciones de nieve venteada más antiguas representan la principal fuente de peligro.</actividad-aludes>
+    <manto-nivoso>El manto es escaso e irregular. En umbrías alternan costras duras y acumulaciones antiguas bien estabilizadas; en solanas la poca nieve está helada a primera hora y transforma durante el día.</manto-nivoso>
+    <prevision>
+      <cielo>Poco nuboso o despejado.</cielo>
+      <precipitaciones>No se esperan.</precipitaciones>
+      <viento>Flojo de dirección variable, tendiendo a componente sur y aumentando a moderado al final del día.</viento>
+      <temperatura>En ascenso; isocero en torno a 3300-3500 m.</temperatura>
+    </prevision>
+    <recomendacion>La costra de hielo puede provocar resbalones y caídas incluso en laderas moderadamente inclinadas. Condiciones precarias para el esquí de montaña.</recomendacion>
+    <tendencia tipo="increasing" peligro-previsto="low">Con las precipitaciones, ligero aumento del peligro de aludes. Tendencia válida del 2026-12-15T16:00:00Z al 2026-12-16T16:00:00Z.</tendencia>
+  </boletin>
+  <titular-general>Peligro débil de aludes, con manto escaso y bien estabilizado. Válido del 14/12 a las 17 al 15/12 a las 17.</titular-general>
+  <aviso-de-seguridad>El nivel bajo no significa riesgo cero. La información corresponde únicamente al periodo indicado y no debe utilizarse para decidir una salida después de su caducidad. Consultar el boletín oficial actualizado y comprobar las condiciones locales antes de cualquier actividad.</aviso-de-seguridad>
+</boletin-aludes>
