@@ -1,2 +1,214 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Información de privacidad de OQTHERA y tratamiento de datos en su versión web."><meta name="theme-color" content="#080d16"><title>Privacidad | OQTHERA</title><link rel="canonical" href="https://pnmonja.github.io/GEOAI/privacidad.html"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/oqthera-app-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=6"><link rel="stylesheet" href="disciplinas.css?v=2"></head><body class="discipline-page"><header class="top"><a class="brand" href="index.html"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a><nav id="main-nav"><a href="index.html">Inicio</a><a href="botanica.html">Botánica</a><a href="paleontologia.html">Paleontología</a><a href="mineralogia.html">Mineralogía</a><a href="rutas.html">Rutas</a></nav></header><main><section class="module-hero"><label class="eyebrow">OQTHERA / TRANSPARENCIA</label><h1>Privacidad y <em>datos</em></h1><p>Esta página describe el funcionamiento conocido de la versión web actual. Se actualizará antes de incorporar cuentas, analítica, publicidad, pagos o servicios externos adicionales.</p></section><section class="module-grid"><article class="module-card"><h2>Ubicación</h2><p>La herramienta de coordenadas solo solicita permiso cuando la persona pulsa expresamente el botón. La conversión a UTM se realiza en el navegador; esta versión no envía las coordenadas a un servidor ni las guarda en una cuenta.</p></article><article class="module-card"><h2>Catálogo y preferencias</h2><p>El catálogo científico se descarga como archivo JSON público. La versión actual no requiere crear una cuenta ni introducir datos personales para consultar sus fichas.</p></article><article class="module-card"><h2>Servicios externos</h2><p>La web puede cargar tipografías desde Google Fonts y consultar Wikimedia Commons cuando la persona utiliza la búsqueda visual. Esos servicios pueden recibir datos técnicos de conexión conforme a sus propias políticas.</p></article><article class="module-card"><h2>Contacto y cambios</h2><p>OQTHERA todavía no dispone aquí de un formulario de contacto ni de un sistema de cuentas. Antes de publicar una aplicación en tiendas se preparará una política completa con responsable, contacto, conservación de datos y requisitos de cada plataforma.</p></article></section><div class="module-links"><a href="index.html">← Volver a OQTHERA</a><a href="RIGHTS_AND_ATTRIBUTION.md">Autoría y licencias</a></div></main><footer><a class="brand" href="index.html"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA</span></a><small>Información de privacidad · versión web</small></footer></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Aviso de privacidad de OQTHERA: información sobre ubicación, fotografías, servicios externos y datos técnicos.">
+  <meta name="theme-color" content="#080d16">
+  <link rel="canonical" href="https://pnmonja.github.io/GEOAI/privacidad.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/oqthera-app-icon.svg" type="image/svg+xml">
+  <meta name="application-name" content="OQTHERA">
+  <title>Privacidad y protección de datos | OQTHERA</title>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="disciplinas.css?v=3">
+  <style>
+    .privacy-page{--discipline:#54d7d0;--discipline-rgb:84,215,208}
+    .privacy-page .module-hero{min-height:330px;padding-bottom:35px}
+    .privacy-page .privacy-status{max-width:1184px;margin:0 auto 24px;padding:18px 22px;border:1px solid rgba(255,190,90,.45);background:rgba(255,190,90,.07);color:#f0d7a8;border-radius:6px;line-height:1.7;font-size:13px}
+    .privacy-page .privacy-content{max-width:1184px;margin:0 auto;padding:0 28px 65px}
+    .privacy-page .privacy-section{margin:0 0 16px;padding:25px 28px;border:1px solid rgba(84,215,208,.18);background:linear-gradient(145deg,rgba(84,215,208,.055),#101b29 70%);border-radius:6px}
+    .privacy-page .privacy-section h2{font:700 22px "DM Sans",sans-serif;margin:0 0 13px;color:#eef7fa}
+    .privacy-page .privacy-section h3{font:700 15px "DM Sans",sans-serif;margin:20px 0 8px;color:#d7e8ee}
+    .privacy-page .privacy-section p,.privacy-page .privacy-section li{color:#b4c6d4;font-size:13px;line-height:1.85}
+    .privacy-page .privacy-section p{margin:8px 0}
+    .privacy-page .privacy-section ul{padding-left:21px;margin:8px 0}
+    .privacy-page .privacy-section a{color:#72ddd7;text-decoration:underline;text-underline-offset:3px}
+    .privacy-page .privacy-meta{display:flex;flex-wrap:wrap;gap:10px 24px;color:#9eb4c3;font-size:11px}
+    .privacy-page .privacy-table-wrap{overflow-x:auto}
+    .privacy-page table{width:100%;border-collapse:collapse;min-width:520px;color:#b4c6d4;font-size:12px;line-height:1.7}
+    .privacy-page th,.privacy-page td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}
+    .privacy-page th{color:#e5f4f4}
+    .privacy-page .privacy-pending{color:#f0d7a8;font-weight:700}
+    .privacy-page .module-links{padding-top:0}
+    .privacy-page footer a{color:#72ddd7}
+    @media(max-width:560px){.privacy-page .privacy-content{padding:0 18px 45px}.privacy-page .privacy-section{padding:21px 18px}.privacy-page .privacy-status{margin:0 18px 22px}.privacy-page .privacy-meta{flex-direction:column;gap:6px}}
+  </style>
+</head>
+<body class="discipline-page privacy-page">
+<a class="skip-link" href="#privacy-main">Saltar al contenido principal</a>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="OQTHERA, inicio"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a>
+  <nav id="main-nav" aria-label="Navegación principal">
+    <a href="index.html">Inicio</a><a href="mineralogia.html">Mineralogía</a><a href="paleontologia.html">Paleontología</a><a href="botanica.html">Botánica</a><a href="rutas.html">Rutas</a>
+  </nav>
+  <button id="menu" type="button" aria-label="Abrir menú" aria-controls="main-nav" aria-expanded="false">☰</button>
+</header>
+<main id="privacy-main">
+  <section class="module-hero">
+    <label class="eyebrow">OQTHERA / TRANSPARENCIA</label>
+    <h1>Privacidad y <em>protección de datos</em></h1>
+    <p>Información sobre el tratamiento de datos en la versión web actualmente revisada, incluidas las funciones de ubicación, fotografías, catálogo científico y servicios externos.</p>
+    <div class="privacy-meta"><span>Versión 0.2 — borrador técnico</span><span>Revisión: 15 de diciembre de 2026</span><span>Proyecto: OQTHERA</span></div>
+  </section>
+
+  <div class="privacy-status"><strong>AVISO IMPORTANTE — BORRADOR NO VALIDADO PARA PUBLICACIÓN LEGAL.</strong> La identidad y los datos de contacto del responsable del tratamiento todavía no están confirmados. Esta página documenta el comportamiento observado en el código de esta versión, pero no sustituye la revisión jurídica, la comprobación de las solicitudes de red ni la información de privacidad de los proveedores.</div>
+
+  <div class="privacy-content">
+    <section class="privacy-section">
+      <h2>1. Responsable e identificación</h2>
+      <p><strong>Proyecto:</strong> OQTHERA.</p>
+      <p><strong>Repositorio:</strong> <a href="https://github.com/PNmonja/GEOAI" target="_blank" rel="noopener noreferrer">github.com/PNmonja/GEOAI ↗</a>.</p>
+      <p><strong>Sitio web:</strong> <a href="https://pnmonja.github.io/GEOAI/" target="_blank" rel="noopener noreferrer">pnmonja.github.io/GEOAI ↗</a>.</p>
+      <p><strong>Responsable del tratamiento:</strong> <span class="privacy-pending">pendiente de identificación y confirmación legal.</span></p>
+      <p><strong>Dirección y correo de privacidad:</strong> <span class="privacy-pending">pendientes de confirmar.</span></p>
+      <p>La identidad del titular o promotor del proyecto no se presume a partir del nombre del repositorio, de la cuenta que lo aloja ni de la autoría de una aportación concreta.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>2. Alcance y funciones de la versión revisada</h2>
+      <p>OQTHERA es un proyecto web de divulgación y observación científica sobre mineralogía, paleontología, botánica y rutas. En el código revisado no se ha identificado un sistema de cuentas, inicio de sesión, formulario de contacto, pagos, publicidad ni herramienta propia de analítica.</p>
+      <p>La web consulta archivos públicos del propio sitio para mostrar el catálogo y los recursos de la aplicación. Esta descripción corresponde a la versión examinada y deberá actualizarse si se incorporan nuevas funciones.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>3. Datos y operaciones técnicas observadas</h2>
+      <ul>
+        <li><strong>Datos técnicos de conexión:</strong> el proveedor de alojamiento puede tratar información técnica de las solicitudes, como dirección IP, fecha, navegador y datos necesarios para servir la web. Los plazos y detalles dependen del proveedor y deben verificarse en sus condiciones.</li>
+        <li><strong>Preferencias e imágenes de catálogo:</strong> un script de la web utiliza el almacenamiento local del navegador para conservar referencias y direcciones de imágenes de minerales. No se ha observado que ese almacenamiento contenga un perfil o una cuenta personal.</li>
+        <li><strong>Caché sin conexión:</strong> el service worker guarda en el dispositivo determinados archivos del propio sitio para facilitar su funcionamiento sin conexión.</li>
+        <li><strong>Catálogo:</strong> el navegador solicita archivos de datos públicos alojados en el mismo sitio.</li>
+      </ul>
+      <p>El almacenamiento local y la caché del navegador no son lo mismo que una cuenta de usuario ni implican por sí solos que los datos se transmitan a un servidor. Pueden borrarse desde los ajustes del navegador.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>4. Geolocalización y coordenadas UTM</h2>
+      <p>La función de ubicación está desactivada inicialmente. El navegador solo solicita la posición cuando la persona pulsa el botón «Usar mi posición ahora» y concede el permiso correspondiente.</p>
+      <ul>
+        <li>La conversión de coordenadas geográficas a UTM se realiza en el navegador.</li>
+        <li>El código revisado no transmite las coordenadas a un servidor ni las guarda en una cuenta.</li>
+        <li>La persona puede denegar o revocar el permiso desde los ajustes del navegador o del dispositivo.</li>
+        <li>La precisión mostrada depende del dispositivo y de las condiciones de recepción.</li>
+      </ul>
+      <p>La autorización del navegador permite acceder a la posición del dispositivo; no debe confundirse automáticamente con el consentimiento jurídico para otros tratamientos. Si se modifica esta función o se transmiten coordenadas a terceros, habrá que actualizar este aviso antes de activarlo.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>5. Fotografías y análisis visual</h2>
+      <p>En la herramienta de identificación, las fotografías seleccionadas se muestran mediante una previsualización local. El código revisado utiliza direcciones temporales del navegador para mostrar los archivos y ejecuta la predicción visual en el propio navegador con un modelo descargado desde el directorio del proyecto.</p>
+      <ul>
+        <li>El código revisado no contiene una función que suba esas fotografías a un servidor.</li>
+        <li>Las imágenes seleccionadas se mantienen en el contexto de la página mientras se utilizan; no se ha identificado una cuenta ni un archivo remoto asociado al usuario.</li>
+        <li>Antes de publicar una versión con procesamiento remoto o entrenamiento, deberá informarse de los destinatarios, finalidad, base jurídica y conservación.</li>
+        <li>Se recomienda no seleccionar fotografías que incluyan rostros, matrículas, documentos, domicilios u otros datos personales innecesarios.</li>
+      </ul>
+      <p>Esta descripción se refiere al código de la versión revisada y deberá comprobarse de nuevo si cambia el modelo o el método de análisis.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>6. Servicios y recursos de terceros</h2>
+      <p>La versión revisada puede realizar conexiones con proveedores externos para cargar recursos o consultar imágenes. Esos proveedores pueden recibir la dirección IP y datos técnicos de la conexión, además de la información necesaria para atender la solicitud.</p>
+      <ul>
+        <li><a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts ↗</a>: tipografías utilizadas en la página principal.</li>
+        <li><a href="https://www.jsdelivr.com/" target="_blank" rel="noopener noreferrer">jsDelivr ↗</a>: bibliotecas JavaScript TensorFlow.js y Teachable Machine utilizadas por la herramienta visual.</li>
+        <li><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons ↗</a>: consultas de búsqueda de archivos y carga de imágenes o miniaturas cuando se utilizan las funciones visuales.</li>
+        <li><a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a>: alojamiento estático del sitio.</li>
+      </ul>
+      <p>Las consultas a Wikimedia Commons pueden incluir el término de búsqueda elegido. Al abrir una imagen o página externa, el navegador se conecta directamente con el sitio de destino. Cada proveedor aplica sus propias condiciones y políticas.</p>
+      <p>Antes de una publicación definitiva se deberán revisar los contratos, condiciones, ubicación de los servicios y garantías aplicables a posibles transferencias internacionales de datos.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>7. Cookies, almacenamiento y tecnologías similares</h2>
+      <p>En el código revisado no se ha identificado una herramienta propia de publicidad, seguimiento o analítica ni una cookie propia destinada a elaborar perfiles. Sí se utilizan almacenamiento local del navegador y caché del service worker para funciones técnicas.</p>
+      <p>Los proveedores externos podrían utilizar sus propias tecnologías. Es necesario realizar una comprobación técnica de cookies y solicitudes de red en la versión publicada antes de afirmar que no se utilizan cookies o de determinar si hace falta un mecanismo de consentimiento.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>8. Finalidades y bases jurídicas</h2>
+      <p>Las operaciones técnicas descritas tienen como finalidad servir la web, mostrar el catálogo, permitir las funciones solicitadas y mantener la disponibilidad y seguridad del sitio. La base jurídica deberá concretarse por el responsable para cada tratamiento real, conforme al Reglamento General de Protección de Datos.</p>
+      <p>Cuando se añadan formularios, cuentas, geolocalización transmitida, analítica u otras funciones, deberán identificarse previamente su finalidad, base jurídica, datos obligatorios y opcionales y destinatarios.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>9. Conservación</h2>
+      <ul>
+        <li>Las fotografías seleccionadas para la previsualización se utilizan en la sesión de la página; no se ha identificado una subida al servidor.</li>
+        <li>Las referencias de imágenes guardadas en el almacenamiento local permanecen en el navegador hasta que se sustituyan o se borren los datos del sitio.</li>
+        <li>La caché sin conexión permanece en el dispositivo hasta que se actualice o elimine desde el navegador o mediante una nueva versión de la aplicación.</li>
+        <li>Los registros técnicos del alojamiento, si existen, se rigen por las condiciones y plazos del proveedor; están pendientes de verificación.</li>
+      </ul>
+      <p>No se fija un plazo de conservación de datos personales en servidores de OQTHERA porque, en el código revisado, no se ha identificado un sistema propio de cuentas o almacenamiento remoto de datos personales.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>10. Derechos de las personas</h2>
+      <p>Cuando exista un tratamiento de datos personales, las personas interesadas podrán ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad cuando procedan, así como retirar el consentimiento cuando esa sea la base jurídica.</p>
+      <p>La solicitud deberá dirigirse al responsable del tratamiento por el canal que se publique aquí una vez confirmado: <span class="privacy-pending">correo de privacidad pendiente de establecer.</span></p>
+      <p>También se puede presentar una reclamación ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos (AEPD) ↗</a>.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>11. Menores de edad</h2>
+      <p>La información deberá ser clara y comprensible para las personas menores de edad. Cuando un tratamiento se base en el consentimiento y resulte aplicable el artículo 7 de la Ley Orgánica 3/2018, se respetará la edad legal establecida y, cuando corresponda, se obtendrá la autorización de quienes ejerzan la patria potestad o tutela.</p>
+      <p>OQTHERA no debe solicitar datos personales que no sean necesarios para las funciones científicas que ofrece.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>12. Seguridad</h2>
+      <p>El proyecto deberá aplicar medidas proporcionadas para proteger el código, las cuentas de desarrollo y los servicios que se incorporen. Entre ellas: control de permisos, protección de credenciales, revisión de dependencias, actualización de componentes y separación entre información pública y privada.</p>
+      <p>No deben incluirse contraseñas, claves privadas, tokens ni PIN privados en el repositorio público ni en el código enviado al navegador.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>13. Fuentes normativas y de información</h2>
+      <ul>
+        <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener noreferrer">Reglamento (UE) 2016/679 — RGPD ↗</a>.</li>
+        <li><a href="https://www.boe.es/eli/es/lo/2018/12/05/3/con" target="_blank" rel="noopener noreferrer">Ley Orgánica 3/2018 — protección de datos y garantía de los derechos digitales ↗</a>.</li>
+        <li><a href="https://www.boe.es/eli/es/l/2002/07/11/34/con" target="_blank" rel="noopener noreferrer">Ley 34/2002 — servicios de la sociedad de la información y comercio electrónico ↗</a>.</li>
+        <li><a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos ↗</a>.</li>
+      </ul>
+    </section>
+
+    <section class="privacy-section">
+      <h2>14. Cambios del aviso</h2>
+      <p>Este documento se actualizará cuando cambien las funciones, los proveedores o los tratamientos de datos. La versión publicada deberá indicar su fecha de revisión y describir de forma fiel el funcionamiento de la web.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>15. Estado de validación</h2>
+      <p><strong>Estado:</strong> borrador técnico incorporado al código, pendiente de validación legal y comprobación final en el sitio publicado.</p>
+      <ul>
+        <li>Identificar al responsable y facilitar una dirección de contacto válida.</li>
+        <li>Revisar las condiciones de GitHub Pages, Google Fonts, jsDelivr y Wikimedia Commons.</li>
+        <li>Comprobar cookies, almacenamiento y solicitudes de red en todos los apartados de la web.</li>
+        <li>Confirmar que el comportamiento de fotografías y ubicación coincide con esta descripción.</li>
+        <li>Actualizar el aviso antes de activar cuentas, formularios, analítica, publicidad o procesamiento remoto.</li>
+      </ul>
+      <p>Este documento no constituye una certificación de cumplimiento normativo ni sustituye una revisión jurídica y técnica.</p>
+    </section>
+
+    <div class="module-links">
+      <a href="index.html">← Volver a OQTHERA</a>
+      <a href="RIGHTS_AND_ATTRIBUTION.md">Autoría y licencias</a>
+      <a href="seguridad.html">Seguridad en el campo</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a>
+  <p>Explora · Investiga · Conserva</p>
+  <a href="RIGHTS_AND_ATTRIBUTION.md">Autoría y licencias</a>
+  <a href="privacidad.html" aria-current="page">Privacidad</a>
+</footer>
+<script>
+  const menuButton=document.getElementById("menu");
+  const mainNav=document.getElementById("main-nav");
+  menuButton?.addEventListener("click",()=>{
+    const opened=mainNav.classList.toggle("nav-open");
+    menuButton.setAttribute("aria-expanded",String(opened));
+  });
+</script>
+</body>
+</html>
