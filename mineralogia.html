@@ -99,8 +99,9 @@
     const meta=document.createElement("p");meta.textContent="Grupo: "+mineral.group+" · Brillo: "+mineral.luster+" · Exfoliación: "+mineral.cleavage;
     const status=document.createElement("span");status.className="review";status.textContent="PENDIENTE DE REVISIÓN";
     const credit=document.createElement("a");credit.className="mineral-image-credit";credit.textContent=image?.source?("Imagen: "+image.author+" · "+image.license+" ↗"):"Fotografía pendiente de selección";credit.href=image?.source||("https://commons.wikimedia.org/w/index.php?search="+encodeURIComponent(mineral.name+" mineral specimen")+"&title=Special:MediaSearch&type=image");credit.target="_blank";credit.rel="noopener noreferrer";
-    body.append(description,meta,status,credit);
+    body.append(description,meta,status);
    }
+   const credit=document.createElement("a");credit.className="mineral-image-credit";credit.textContent=image?.source?("Imagen: "+image.author+" · "+image.license+" ↗"):"Fotografía pendiente de selección";credit.href=image?.source||("https://commons.wikimedia.org/w/index.php?search="+encodeURIComponent(mineral.name+" mineral specimen")+"&title=Special:MediaSearch&type=image");credit.target="_blank";credit.rel="noopener noreferrer";body.append(credit);
    card.append(body);return card;
   };
   root.replaceChildren();showcase.replaceChildren();
