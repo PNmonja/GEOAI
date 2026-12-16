@@ -108,7 +108,7 @@
     <label class="eyebrow">05 — BANCO VISUAL · PRESELECCIÓN</label>
     <h2>Construye el <em>archivo de muestras.</em></h2>
     <p class="section-lead">Busca fotografías en Wikimedia Commons y revisa su autoría, licencia y página original. Los resultados son candidatos: no se incorporan al entrenamiento hasta que una persona confirme la identificación y los permisos.</p>
-    <div class="commons-controls"><label>Mineral que estás documentando<select id="commons-class"><option value="MIN-001|Cuarzo">Cuarzo</option><option value="MIN-002|Calcita">Calcita</option><option value="MIN-003|Yeso">Yeso</option><option value="MIN-004|Halita">Halita</option><option value="MIN-005|Moscovita">Moscovita</option><option value="MIN-006|Biotita">Biotita</option></select></label><label>Buscar fotografías<input id="commons-query" type="search" value="quartz mineral specimen" placeholder="Ej. quartz mineral specimen"></label><button class="btn" id="commons-search">BUSCAR EN COMMONS ↗</button></div>
+    <div class="commons-controls"><label>Mineral que estás documentando<select id="commons-class"><option value="MIN-001|Cuarzo">Cuarzo</option><option value="MIN-002|Calcita">Calcita</option><option value="MIN-003|Yeso">Yeso</option><option value="MIN-004|Halita">Halita</option><option value="MIN-005|Moscovita">Moscovita</option><option value="MIN-006|Biotita">Biotita</option><option value="OTHER-000|Otros / no clasificable">Otros / no clasificable</option></select></label><label>Buscar fotografías<input id="commons-query" type="search" value="quartz mineral specimen" placeholder="Ej. quartz mineral specimen"></label><button class="btn" id="commons-search">BUSCAR EN COMMONS ↗</button></div>
     <div class="commons-status" id="commons-status" aria-live="polite">Elige una categoría y busca fotografías para revisarlas.</div><div id="commons-results" class="commons-grid"></div>
     <div class="commons-export"><div><b>Cola de revisión: <span id="commons-count">0</span> candidatos</b><p>La exportación genera filas pendientes. No asigna un ejemplar físico ni marca ninguna foto como científicamente verificada.</p></div><button class="btn ghost" id="commons-export" disabled>EXPORTAR CSV DE REVISIÓN ↓</button></div>
     <p class="small-note">Cada archivo de Wikimedia Commons puede tener condiciones distintas. Comprueba siempre la página original y la licencia completa antes de reutilizarlo.</p>
@@ -169,7 +169,6 @@
 
 <footer><a href="seguridad.html">Seguridad en el campo</a><a class="brand" href="#inicio"><span class="brand-mark">✧</span><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a><p>Explora · Identifica · Descubre</p><small>OQTHERA · CIENCIA, RESPETO Y RESPONSABILIDAD</small> <a href="RIGHTS_AND_ATTRIBUTION.md">Autoría y licencias</a><a href="privacidad.html">Privacidad</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.3/dist/teachablemachine-image.min.js" defer></script>
 <script src="app.js" defer></script>
 <script src="commons-gallery.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/GEOAI/sw.js").catch(error=>console.warn("OQTHERA offline mode:",error)));}</script>
