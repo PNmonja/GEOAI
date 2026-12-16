@@ -4,7 +4,7 @@ import re
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
-from typing import Any
+from typing import Annotated, Any
 from uuid import uuid4
 
 import httpx
@@ -196,9 +196,9 @@ async def mineral_detail(request: Request, mindat_id: int):
 @app.post("/api/v1/botany/identify")
 async def identify_plant(
     request: Request,
-    image: UploadFile = File(...),
-    project: str = Form("all"),
-    organ: str = Form("auto"),
+    image: Annotated[UploadFile, File()],
+    project: Annotated[str, Form()] = "all",
+    organ: Annotated[str, Form()] = "auto",
 ):
     """Secure server-side proxy for Pl@ntNet; the API key never reaches the browser."""
     check_rate_limit(request)
