@@ -116,7 +116,25 @@ def main():
     try:
         import tensorflowjs as tfjs
         tfjs.converters.save_keras_model(model, ROOT / "modelo")
-        print("Modelo TensorFlow.js exportado a modelo/ para la integración web.")
+        metadata = {
+            "tfjsVersion": tf.__version__,
+            "tmVersion": "2.4.10",
+            "packageVersion": "0.8.3",
+            "modelName": "OQTHERA Mineral Classifier",
+            "modelVersion": 1,
+            "labels": [LABELS[class_id] for class_id in CLASSES],
+            "imageSize": IMAGE_SIZE[0],
+            "userMetadata": {
+                "project": "OQTHERA",
+                "status": "experimental_not_for_diagnosis",
+                "abstentionClass": "Otros / no clasificable",
+                "requiresHumanReview": True,
+            },
+        }
+        (ROOT / "modelo" / "metadata.json").write_text(
+            json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print("Modelo y metadata TensorFlow.js exportados a modelo/ para la integración web.")
     except ImportError:
         print("TensorFlow.js Converter no está instalado; el modelo Keras se guardó, pero no se exportó para el navegador.")
     result = {
