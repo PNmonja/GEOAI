@@ -223,3 +223,79 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .visual-suggestion:empty{display:none}
 .visual-suggestion strong{display:block;color:#67ddf5;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
 .visual-suggestion p{margin:0;font-size:13px}
+
+
+/* OQTHERA mobile navigation: menu desplegable sin tapar ni comprimir el contenido. */
+@media (max-width: 800px) {
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: 68px;
+    height: auto;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    background: rgba(8, 13, 22, .97);
+    backdrop-filter: blur(14px);
+  }
+  .top .brand { min-width: 0; gap: 8px; font-size: 16px; letter-spacing: 1.4px; }
+  .top .brand-logo { width: 36px; height: 36px; flex: 0 0 36px; }
+  .top #menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    border: 1px solid #3c718b;
+    border-radius: 6px;
+    background: #102538;
+    color: #eaf8ff;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .top nav,
+  .top nav.nav-open {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    width: 100%;
+    max-height: min(72vh, 480px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 16px 14px;
+    margin: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    background: #0c1927;
+    border: 1px solid #29445a;
+    border-top: 0;
+    box-shadow: 0 18px 35px rgba(0,0,0,.55);
+  }
+  .top nav.nav-open { display: flex; }
+  .top nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    font-size: 14px;
+  }
+  .top nav a:last-child { border-bottom: 0; }
+  .toplink { display: none; }
+  html { scroll-padding-top: 82px; }
+}
+@media (max-width: 420px) {
+  .top { padding-inline: 12px; }
+  .top .brand { font-size: 14px; letter-spacing: 1px; }
+  .top .brand small { font-size: 7px; letter-spacing: 1.2px; }
+  .top .brand-logo { width: 32px; height: 32px; flex-basis: 32px; }
+}
