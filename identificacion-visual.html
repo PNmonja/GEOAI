@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="Identifica de forma orientativa plantas y rocas a partir de una fotografía con OQTHERA.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/oqthera-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <title>Identificador por foto | OQTHERA</title>
+  <style>
+    .photo-ai{max-width:900px;margin:0 auto;padding:72px 28px 100px}
+    .photo-ai h1{font-size:clamp(38px,6vw,58px);line-height:1.1;letter-spacing:-2px;margin:15px 0}
+    .photo-ai-intro{max-width:700px;color:var(--muted);line-height:1.8}
+    .photo-card{margin-top:30px;padding:clamp(20px,4vw,36px);border:1px solid #28627a;border-radius:6px;background:linear-gradient(145deg,#102235,#0b1420)}
+    .ai-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+    .ai-option{padding:18px;text-align:left;background:#0b1724;border:1px solid #29445a;color:var(--ink);cursor:pointer}
+    .ai-option[aria-pressed="true"]{border-color:var(--gold2);background:#123047;box-shadow:inset 0 0 0 1px var(--gold2)}
+    .ai-option strong,.ai-option span{display:block}
+    .ai-option strong{font-size:17px;color:var(--gold2)}
+    .ai-option span{font-size:11px;color:var(--muted);margin-top:5px}
+    .server-status{padding:12px 14px;border:1px solid #29445a;background:#0b1724;color:#c3d2dc;font-size:12px}
+    .queue-status{font-size:11px;color:#b9dbe9}
+    .offline-results{display:grid;gap:8px;margin-top:18px}
+    .offline-results button{padding:12px 14px;text-align:left;background:#0b1724;border:1px solid #29445a;color:var(--ink);cursor:pointer}
+    .offline-results button:hover{border-color:var(--gold2)}
+    .offline-results button small{display:block;color:var(--muted);margin-top:4px}
+    .drop-zone{min-height:220px;display:grid;place-items:center;text-align:center;padding:24px;border:1px dashed #43809a;background:#0b1724;cursor:pointer}
+    .drop-zone:hover,.drop-zone.dragging{border-color:var(--gold2);background:#102438}
+    .drop-zone strong{display:block;color:var(--gold2);font-size:18px}
+    .drop-zone span{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+    .drop-zone input{position:absolute;width:1px;height:1px;opacity:0}
+    .preview{display:none;max-width:100%;max-height:420px;object-fit:contain;margin:20px auto 0;border-radius:4px}
+    .photo-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .photo-actions button:disabled{opacity:.5;cursor:wait}
+    .ai-status{min-height:24px;color:#b9dbe9;font-size:13px;margin:16px 0}
+    .ai-result{display:grid;gap:12px}
+    .result-card{padding:20px;border:1px solid #31566b;background:#0b1724}
+    .result-card h2{font-size:24px;margin:8px 0}
+    .result-card h3{font-size:14px;color:var(--gold2);margin:18px 0 6px}
+    .result-card p,.result-card li{font-size:13px;color:#c3d2dc}
+    .result-card ul{padding-left:20px}
+    .confidence{display:inline-block;padding:4px 8px;border:1px solid #43809a;color:#c9f3ff;font-size:10px;letter-spacing:1px}
+    .privacy-note,.safety-note{margin-top:16px;padding:14px;border-left:2px solid var(--gold);background:#102033;color:#c3d2dc;font-size:12px}
+    .safety-note{border-color:#c47b55}
+    @media(max-width:600px){.photo-ai{padding:48px 20px 70px}.drop-zone{min-height:180px}.ai-options{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#photo-identification">Saltar al identificador</a>
+<header class="top">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a>
+  <nav id="main-nav" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="botanica.html">Botánica</a><a href="mineralogia.html">Mineralogía</a><a href="privacidad.html">Privacidad</a></nav>
+  <a class="toplink" href="index.html">VOLVER AL ARCHIVO ↗</a>
+  <button id="menu" aria-label="Abrir menú" aria-controls="main-nav" aria-expanded="false">☰</button>
+</header>
+<main id="photo-identification" class="photo-ai">
+  <div class="eyebrow">OQTHERA / IDENTIFICACIÓN VISUAL</div>
+  <h1>Una foto.<br><em>Una primera pista.</em></h1>
+  <p class="photo-ai-intro">Selecciona una fotografía de una planta, roca o mineral. La IA propondrá una identificación orientativa y explicará qué rasgos visibles ha utilizado. No hace falta escribir una descripción.</p>
+  <div id="server-status" class="server-status" role="status" aria-live="polite">Comprobando los perfiles locales NOK IA y MAR AI…</div>
+  <section class="photo-card" aria-labelledby="upload-title">
+    <h2 id="upload-title">Analizar una fotografía</h2>
+    <div class="ai-options" role="group" aria-label="Elige el modelo de identificación">
+      <button class="ai-option" type="button" data-ai="geo" aria-pressed="true"><strong>NOK IA</strong><span>Perfil de rocas y minerales</span><span id="geo-model">gemma3:4b · comprobando</span></button>
+      <button class="ai-option" type="button" data-ai="botanic" aria-pressed="false"><strong>MAR AI</strong><span>Perfil de plantas</span><span id="botanic-model">gemma3:4b · comprobando</span></button>
+    </div>
+    <label class="drop-zone" id="drop-zone" for="specimen-photo">
+      <span><strong>Selecciona o arrastra una foto</strong><span>JPG, PNG o WebP · máximo 8 MB</span></span>
+      <input id="specimen-photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+    </label>
+    <img id="photo-preview" class="preview" alt="Vista previa de la fotografía seleccionada">
+    <div class="photo-actions">
+      <button id="identify-photo" class="btn" type="button" disabled>IDENTIFICAR SIN NUBE ↗</button>
+      <button id="clear-photo" class="btn ghost" type="button">LIMPIAR</button>
+      <button id="clear-offline-results" class="btn ghost" type="button">BORRAR RESULTADOS OFFLINE</button>
+    </div>
+    <p id="queue-status" class="queue-status" aria-live="polite"></p>
+    <p id="photo-status" class="ai-status" role="status" aria-live="polite">El análisis se procesa en el servidor local de OQTHERA; no se envían fotos a servicios de IA en Internet.</p>
+    <div id="photo-result" class="ai-result" aria-live="polite"></div>
+    <section aria-labelledby="offline-title">
+      <h3 id="offline-title">Resultados guardados en este dispositivo</h3>
+      <p class="queue-status">Abre una identificación anterior sin conexión ni volver a subir la foto.</p>
+      <div id="offline-results" class="offline-results" aria-live="polite"></div>
+    </section>
+    <p class="privacy-note">El servidor conserva la foto solo mientras espera en la cola y la elimina al terminar; guarda el resultado hasta 30 días. Este dispositivo puede guardar hasta 50 resultados (sin la foto) para consultarlos offline. Consulta <a href="privacidad.html">Privacidad</a>.</p>
+    <p class="safety-note"><strong>Precaución:</strong> las sugerencias pueden equivocarse. No uses una identificación visual para decidir si una planta es comestible o medicinal, ni para tomar decisiones de seguridad. Contrasta el resultado con una fuente especializada.</p>
+  </section>
+</main>
+<footer><a class="brand" href="index.html"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a><p>Explora · Investiga · Contrasta</p><a href="privacidad.html">Privacidad</a></footer>
+<script src="gateway-config.js"></script>
+<script src="identificacion-visual.js" defer></script>
+<script>
+  const menuButton=document.getElementById("menu"),nav=document.getElementById("main-nav");
+  menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("nav-open");menuButton.setAttribute("aria-expanded",String(open));});
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/GEOAI/sw.js",{scope:"/GEOAI/"}).catch(error=>console.warn("OQTHERA offline mode:",error)));}</script>
+</body>
+</html>
