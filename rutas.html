@@ -52,6 +52,27 @@
 
 .route-status-alert{padding:12px 14px;border:1px solid #e6a04b88;background:#4b2b163d;color:#ffd19b;font-size:12px;line-height:1.6;border-radius:5px;margin:6px 0 12px}
 .national-routes{max-width:1240px;margin:0 auto;padding:42px 28px}.national-routes>h2{font-size:clamp(30px,4vw,44px);margin:12px 0}.national-routes-lead{max-width:800px;color:#b4c6d4;line-height:1.8}.national-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.national-route{padding:23px;border:1px solid rgba(126,214,176,.25);border-radius:10px;background:linear-gradient(145deg,#10251f,#0a1717)}.national-route small{color:#8fe2bb;letter-spacing:1.4px;font-size:10px}.national-route h3{font-size:21px;margin:9px 0}.national-route p,.national-route li{color:#bdcdc5;font-size:13px;line-height:1.75}.national-route ul{padding-left:19px}.national-route a{color:#a8ebca}.national-route .route-detail{margin-top:12px}.national-route .route-detail-panel{max-height:420px;overflow:auto}@media(max-width:700px){.national-routes{padding:32px 18px}.national-route-grid{grid-template-columns:1fr}}.route-detail-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Atlas clasificado: rutas documentadas y redes de itinerarios */
+.classified-atlas{max-width:1240px;margin:40px auto;padding:42px 28px;border-top:1px solid rgba(126,214,176,.25)}
+.classified-atlas h2{font-size:clamp(30px,4vw,44px);margin:12px 0}
+.classified-atlas-lead{max-width:850px;color:#b4c6d4;line-height:1.8}
+.atlas-filter{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.atlas-filter button{border:1px solid rgba(126,214,176,.35);border-radius:999px;background:#0b1918;color:#c7d8d1;padding:9px 13px;font:inherit;font-size:11px;cursor:pointer}
+.atlas-filter button[aria-pressed="true"]{background:#17372d;border-color:#8fe2bb;color:#fff}
+.atlas-classified-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.atlas-classified-card{padding:20px;border:1px solid rgba(126,214,176,.25);border-radius:10px;background:linear-gradient(145deg,#10251f,#0a1717)}
+.atlas-classified-card[hidden]{display:none!important}
+.atlas-classified-card small{color:#8fe2bb;letter-spacing:1.2px;font-size:9px}
+.atlas-classified-card h3{font-size:19px;margin:10px 0}
+.atlas-classified-card p{color:#bdcdc5;font-size:12px;line-height:1.7}
+.atlas-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.atlas-tags span{padding:5px 7px;border:1px solid rgba(143,226,187,.25);border-radius:4px;color:#c7ded2;font-size:9px}
+.atlas-classified-card a{display:inline-block;margin-top:8px;color:#a8ebca;font-size:11px}
+.atlas-method-note{margin-top:20px;padding:15px;border-left:2px solid #8fe2bb;background:#0b1918;color:#bdcdc5;font-size:12px;line-height:1.7}
+@media(max-width:900px){.atlas-classified-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.classified-atlas{padding:32px 18px}.atlas-classified-grid{grid-template-columns:1fr}}
+
 </style></head><body class="discipline-page routes">
 <header class="top"><a class="brand" href="index.html"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a><nav id="main-nav"><a href="botanica.html">Botánica</a><a href="paleontologia.html">Paleontología</a><a href="mineralogia.html">Mineralogía</a><a href="rutas.html">Rutas</a></nav><a class="toplink" href="index.html">INICIO ↗</a><button id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></header>
 <main>
@@ -215,6 +236,90 @@
  </section>
 </section>
 <section class="route-planning"><div class="eyebrow">ANTES DE PUBLICAR UNA RUTA</div><h2>Ficha de ruta OQTHERA</h2><div class="route-checks"><div><b>Localización y acceso</b><p>Municipio, punto de inicio público, transporte y permisos.</p></div><div><b>Distancia y dificultad</b><p>Longitud, desnivel, duración orientativa y tipo de terreno.</p></div><div><b>Contenido científico</b><p>Paradas, explicación, bibliografía y fecha de revisión.</p></div><div><b>Seguridad y conservación</b><p>Riesgos, meteorología, accesibilidad y normas ambientales.</p></div></div><p class="route-disclaimer">OQTHERA no sustituye las indicaciones de autoridades, gestores del espacio ni servicios de emergencia. Comprueba avisos y restricciones oficiales antes de salir.</p></section>
+
+<section class="classified-atlas" id="atlas-clasificado" aria-labelledby="atlas-clasificado-title">
+ <div class="eyebrow">OQTHERA / AMPLIACIÓN NACIONAL · CLASIFICACIÓN DOCUMENTAL</div>
+ <h2 id="atlas-clasificado-title">Más rutas, mejor clasificadas</h2>
+ <p class="classified-atlas-lead">Esta ampliación reúne itinerarios concretos y redes de rutas de distintas comunidades. No todos son senderos para caminar: algunos son recorridos guiados, itinerarios territoriales o visitas a museos. La dificultad, distancia y duración se muestran únicamente cuando la entidad responsable las publica para una ruta concreta.</p>
+ <div class="atlas-filter" role="group" aria-label="Filtrar por disciplina">
+  <button type="button" data-atlas-filter="all" aria-pressed="true">Todas</button>
+  <button type="button" data-atlas-filter="geologia" aria-pressed="false">Geología</button>
+  <button type="button" data-atlas-filter="paleontologia" aria-pressed="false">Paleontología</button>
+  <button type="button" data-atlas-filter="mineralogia" aria-pressed="false">Mineralogía</button>
+  <button type="button" data-atlas-filter="botanica" aria-pressed="false">Botánica</button>
+  <button type="button" data-atlas-filter="naturaleza" aria-pressed="false">Naturaleza</button>
+ </div>
+ <div class="atlas-classified-grid" id="atlas-classified-grid">
+  <article class="atlas-classified-card" data-discipline="geologia">
+   <small>ARAGÓN · SOBRARBE · GEOPARQUE MUNDIAL UNESCO</small><h3>Geo-Rutas a pie de Sobrarbe-Pirineos</h3>
+   <div class="atlas-tags"><span>Geología</span><span>Autoguiada</span><span>Red de senderos</span><span>Dificultad por ficha</span></div>
+   <p>Red de 30 itinerarios autoguiados para interpretar lugares de interés geológico. La entidad indica que 11 se sitúan en el Parque Nacional de Ordesa y Monte Perdido y cuatro son transfronterizos. Cada recorrido dispone de folleto; hay que consultar el documento concreto para conocer su trazado y exigencia.</p>
+   <a href="https://www.geoparquepirineos.com/contenidos.php?niv=&amp;cla=_2OA1CD0KM&amp;cla2=_3RH0XP0D7&amp;cla3=&amp;tip=2&amp;idi=1" target="_blank" rel="noopener noreferrer">Ver las Geo-Rutas y sus folletos ↗</a>
+  </article>
+  <article class="atlas-classified-card" data-discipline="geologia mineralogia">
+   <small>ARAS DE LOS OLMOS · VALENCIA · COMUNITAT VALENCIANA</small><h3>Ruta geológica de Losilla</h3>
+   <div class="atlas-tags"><span>Geología</span><span>Ruta local</span><span>Recorrido por concretar</span><span>Datos técnicos pendientes</span></div>
+   <p>Recurso territorial incluido en la oferta oficial Camins de dinosaures. La ficha consultada la identifica como ruta geológica, pero no aporta aquí distancia, desnivel, duración ni una clasificación de dificultad; OQTHERA no los inventa.</p>
+   <a href="https://www.creaturisme.comunitatvalenciana.com/index.php/camins-de-dinosaures/recursos" target="_blank" rel="noopener noreferrer">Consultar el recurso turístico oficial ↗</a>
+  </article>
+  <article class="atlas-classified-card" data-discipline="paleontologia geologia">
+   <small>COMUNITAT VALENCIANA · VARIAS LOCALIDADES</small><h3>Camins de dinosaures</h3>
+   <div class="atlas-tags"><span>Paleontología</span><span>Itinerario territorial</span><span>Multisede</span><span>No es un único sendero</span></div>
+   <p>Propuesta para conocer yacimientos icnológicos, museos y colecciones vinculados a dinosaurios, con recursos en Bejís, Alpuente, Morella, Cinctorres, Millares y otros municipios. Se clasifica como recorrido educativo entre puntos; cada visita tiene sus propias condiciones y horarios.</p>
+   <a href="https://www.creaturisme.comunitatvalenciana.com/index.php/camins-de-dinosaures" target="_blank" rel="noopener noreferrer">Ver el proyecto y sus paradas ↗</a>
+  </article>
+  <article class="atlas-classified-card" data-discipline="geologia paleontologia">
+   <small>ASTURIAS · COSTA ORIENTAL</small><h3>Costa Jurásica de Asturias</h3>
+   <div class="atlas-tags"><span>Geología</span><span>Paleontología</span><span>Guiada / comercial</span><span>Condicionada por mareas</span></div>
+   <p>Actividad guiada descrita por GEOLAG en el litoral jurásico, con interés en estratos y fósiles marinos. No es una ruta oficial autoguiada. Algunas observaciones costeras dependen de la marea; la organización debe confirmar recorrido, condiciones y dificultad antes de reservar.</p>
+   <a href="https://geolag.com/rutas-geologicas-asturias-cantabria/" target="_blank" rel="noopener noreferrer">Consultar la actividad guiada ↗</a>
+  </article>
+  <article class="atlas-classified-card" data-discipline="geologia">
+   <small>ASTURIAS · CABO PEÑAS</small><h3>Entorno geológico de Cabo Peñas</h3>
+   <div class="atlas-tags"><span>Geología litoral</span><span>Guiada / comercial</span><span>Recorrido según actividad</span><span>Dificultad por confirmar</span></div>
+   <p>Propuesta de interpretación del litoral y sus materiales geológicos dentro de la oferta guiada de GEOLAG. La ficha general no permite fijar distancia, desnivel o dificultad propios de una variante concreta.</p>
+   <a href="https://geolag.com/rutas-geologicas-asturias-cantabria/" target="_blank" rel="noopener noreferrer">Ver rutas geológicas de Asturias y Cantabria ↗</a>
+  </article>
+  <article class="atlas-classified-card" data-discipline="geologia">
+   <small>CANTABRIA · COSTA QUEBRADA</small><h3>Costa Quebrada</h3>
+   <div class="atlas-tags"><span>Geomorfología litoral</span><span>Guiada / comercial</span><span>Tramo por confirmar</span><span>Dificultad por confirmar</span></div>
+   <p>GEOLAG incluye recorridos guiados en el entorno de Costa Quebrada para interpretar formas costeras y procesos geológicos. OQTHERA la identifica como actividad guiada de un proveedor, no como sendero oficial con trazado único.</p>
+   <a href="https://geolag.com/rutas-geologicas-asturias-cantabria/" target="_blank" rel="noopener noreferrer">Consultar proveedor y condiciones ↗</a>
+  </article>
+  <article class="atlas-classified-card" data-discipline="geologia">
+   <small>ASTURIAS · PICOS DE EUROPA</small><h3>Paisaje glaciar y kárstico de Picos de Europa</h3>
+   <div class="atlas-tags"><span>Geología</span><span>Guiada / comercial</span><span>Montaña</span><span>Exigencia por confirmar</span></div>
+   <p>Actividad descrita por GEOLAG para interpretar modelado glaciar y relieve kárstico. No se asigna una dificultad genérica a todo el macizo: depende del itinerario exacto, la época y las condiciones.</p>
+   <a href="https://geolag.com/rutas-geologicas-asturias-cantabria/" target="_blank" rel="noopener noreferrer">Ver información de las rutas guiadas ↗</a>
+  </article>
+  <article class="atlas-classified-card" data-discipline="paleontologia">
+   <small>RED ESTATAL · MUSEOS Y COLECCIONES</small><h3>Rutas por museos y colecciones de paleontología</h3>
+   <div class="atlas-tags"><span>Paleontología</span><span>Itinerario cultural</span><span>75 centros recopilados</span><span>No es senderismo</span></div>
+   <p>El Museo Geominero del IGME reúne guías de 75 museos y colecciones de fósiles distribuidos por comunidades autónomas. OQTHERA lo clasifica como red de visitas culturales; horarios, accesibilidad y disponibilidad se comprueban en cada centro.</p>
+   <a href="https://web.igme.es/Museo/publiRutas.htm" target="_blank" rel="noopener noreferrer">Consultar las guías del IGME ↗</a>
+  </article>
+  <article class="atlas-classified-card" data-discipline="naturaleza botanica geologia">
+   <small>RED ESTATAL · TODA ESPAÑA</small><h3>Caminos Naturales de España</h3>
+   <div class="atlas-tags"><span>Naturaleza</span><span>Andar / bicicleta / caballo</span><span>Red de itinerarios</span><span>Dificultad por tramo</span></div>
+   <p>Red estatal con más de 130 itinerarios y más de 10.800 km, según el portal oficial de turismo sostenible. Incluye antiguas vías de transporte recuperadas y caminos por distintas regiones. Cada camino debe tener su propia ficha y datos técnicos; no se asigna una dificultad común a toda la red.</p>
+   <a href="https://sustainability.spain.info/es/descubrir-espana/caminos-naturales-espana/" target="_blank" rel="noopener noreferrer">Explorar la red oficial ↗</a>
+  </article>
+  <article class="atlas-classified-card" data-discipline="naturaleza botanica geologia">
+   <small>RED ESTATAL · PARQUES NACIONALES</small><h3>Itinerarios de la Red de Parques Nacionales</h3>
+   <div class="atlas-tags"><span>Naturaleza</span><span>Red oficial</span><span>Senderos variables</span><span>Consultar cada parque</span></div>
+   <p>MITECO enlaza los itinerarios de los parques nacionales españoles. Es una fuente de entrada para seleccionar rutas concretas de bosques, humedales, alta montaña, volcanismo y litoral. La dificultad y las restricciones dependen de cada parque y sendero.</p>
+   <a href="https://www.miteco.gob.es/en/ceneam/itinerarios/itinerarios-por-los-parques-nacionales.html" target="_blank" rel="noopener noreferrer">Consultar itinerarios de MITECO ↗</a>
+  </article>
+  <article class="atlas-classified-card" data-discipline="naturaleza botanica">
+   <small>CATALUÑA · RED DE PARQUES NATURALES</small><h3>Itinerarios de la Xarxa de Parcs Naturals</h3>
+   <div class="atlas-tags"><span>Botánica y ecología</span><span>Señalizados / guiados</span><span>Hay opciones adaptadas</span><span>Según itinerario</span></div>
+   <p>La Diputació de Barcelona reúne itinerarios señalizados, paseos guiados, propuestas adaptadas y actividades de interpretación. La accesibilidad no es uniforme: debe verificarse en la ficha del recorrido elegido.</p>
+   <a href="https://parcs.diba.cat/es/web/itineraris/inici" target="_blank" rel="noopener noreferrer">Explorar itinerarios de la red ↗</a>
+  </article>
+ </div>
+ <p class="atlas-method-note"><b>Cómo clasifica OQTHERA:</b> disciplina científica principal y secundaria; modalidad (autoguiada, guiada/comercial, red oficial o visita cultural); tipo de recorrido (circular, lineal, por etapas, multisede o pendiente de concretar); y dificultad (solo oficial/documentada, variable o pendiente). Una red de rutas no se presenta como si fuera un sendero individual. Antes de visitar un lugar, comprueba permisos, horarios, avisos y condiciones con la entidad gestora.</p>
+</section>
+
 <section class="route-sources"><div class="eyebrow">FUENTES Y CONTRASTE DOCUMENTAL</div><h2>Una ruta, varias fuentes independientes</h2><p class="section-intro">OQTHERA contrastará cada ficha con la entidad que gestiona el espacio, cartografía oficial y fuentes científicas o técnicas. Si dos fuentes discrepan, indicaremos la diferencia y la fecha de consulta; no mezclaremos datos de variantes distintas ni completaremos cifras por estimación sin etiquetarlas.</p><ul><li><a href="https://www.ign.es/" target="_blank" rel="noopener noreferrer">Instituto Geográfico Nacional (IGN) — cartografía, topónimos y modelos del terreno ↗</a></li><li><a href="https://centrodedescargas.cnig.es/CentroDescargas/" target="_blank" rel="noopener noreferrer">Centro de Descargas del CNIG — mapas y datos geográficos ↗</a></li><li><a href="https://info.igme.es/" target="_blank" rel="noopener noreferrer">IGME-CSIC — cartografía e información geológica ↗</a></li><li><a href="https://www.miteco.gob.es/" target="_blank" rel="noopener noreferrer">MITECO y Red de Parques Nacionales — normativa, accesos e itinerarios ↗</a></li>
 <li><a href="https://montanasegura.com/" target="_blank" rel="noopener noreferrer">Montaña Segura — planificación de excursiones, seguridad y recursos MIDE ↗</a></li>
 <li><a href="https://www.proteccioncivil.es/coordinacion/que-hacemos-en-proteccion-civil/unidades-proteccion-civil-delegaciones-subdelegaciones-gobierno" target="_blank" rel="noopener noreferrer">Protección Civil — unidades territoriales de las Delegaciones y Subdelegaciones del Gobierno; directorio institucional de contacto ↗</a></li><li><a href="https://policia.es/_es/index.php" target="_blank" rel="noopener noreferrer">Policía Nacional — portal oficial, seguridad ciudadana, denuncias y trámites públicos ↗</a></li><li><a href="https://cndes-web.ses.mir.es/publico/cndes/" target="_blank" rel="noopener noreferrer">CNDES — Centro Nacional de Personas Desaparecidas: información oficial, alertas, orientación para familias y estadísticas ↗</a></li><li><a href="https://parcsnaturals.gencat.cat/es/" target="_blank" rel="noopener noreferrer">Generalitat de Catalunya — parques, itinerarios y fichas técnicas ↗</a></li><li><a href="https://www.aragon.es/" target="_blank" rel="noopener noreferrer">Gobierno de Aragón — espacios naturales, senderos y avisos ↗</a></li><li><a href="https://www.murcianatural.carm.es/" target="_blank" rel="noopener noreferrer">Murcia Natural — espacios protegidos y red de senderos ↗</a></li><li><a href="https://www.comunitatvalenciana.com/" target="_blank" rel="noopener noreferrer">Turisme Comunitat Valenciana — información territorial y rutas ↗</a></li><li><a href="https://www.aemet.es/" target="_blank" rel="noopener noreferrer">AEMET — predicción y avisos meteorológicos oficiales ↗</a></li><li><a href="https://www.feec.cat/" target="_blank" rel="noopener noreferrer">FEEC — senderos homologados y señalización en Cataluña ↗</a></li><li><a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF — registros de biodiversidad, con revisión de procedencia y precisión ↗</a></li><li><a href="https://sge.usal.es/archivos/REV/33%282%29/RSGE_33%282%29_completa.pdf" target="_blank" rel="noopener noreferrer">Sociedad Geológica de España — Revista SGE, volumen 33(2), 2020; artículos revisados sobre geología y paleontología ↗</a></li><li><a href="https://www.trioeclipses.es/espana-epicentro-mundial-del-turismo-astronomico" target="_blank" rel="noopener noreferrer">FECYT / Trío de Eclipses — calendario, franjas de visibilidad, destinos, seguridad y planificación responsable ↗</a></li><li><a href="https://www.transportes.gob.es/movilidad-sostenible/estudios-movilidad-big-data/el-trio-de-eclipses-solares-y-la-movilidad" target="_blank" rel="noopener noreferrer">Ministerio de Transportes — análisis de movilidad asociado al Trío de Eclipses ↗</a></li><li><a href="https://www.tourspain.es/es/b2b/experiencias-astroturismo-espana-verde/" target="_blank" rel="noopener noreferrer">Turespaña — destinos y experiencias de astroturismo en la España Verde ↗</a></li><li><a href="https://www.boe.es/eli/es/rd/2022/04/05/243/con" target="_blank" rel="noopener noreferrer">BOE — Real Decreto 243/2022, enseñanzas mínimas de Bachillerato; referencia educativa, no fuente astronómica ↗</a></li></ul><h3>Protocolo de revisión OQTHERA</h3><ul><li>Prioridad 1: organismo gestor del parque o ayuntamiento responsable del recorrido.</li><li>Prioridad 2: IGN/CNIG para cartografía y tracks oficiales; no sustituir una ruta publicada por una búsqueda genérica en mapas.</li><li>Prioridad 3: IGME-CSIC para geología, y fuentes botánicas o de biodiversidad para especies y hábitats.</li><li>Prioridad 4: fuentes turísticas y plataformas comunitarias solo como apoyo, nunca como única prueba de distancia, desnivel, dificultad o apertura.</li><li>Cada ficha debe mostrar trazado exacto, sentido, distancia total, desnivel positivo, tiempo orientativo, fecha de revisión, restricciones y enlace a la fuente.</li></ul><p class="route-disclaimer">Las cifras que aún no estén respaldadas por una ficha o track oficial seguirán marcadas como pendientes. Los mapas de ubicación no certifican que un sendero esté abierto o sea transitable.</p></section>
@@ -297,4 +402,22 @@
  });
 })();
 </script>
+
+<script>
+(()=>{
+ const root=document.getElementById("atlas-classified-grid");
+ if(!root)return;
+ const buttons=[...document.querySelectorAll("[data-atlas-filter]")];
+ const cards=[...root.querySelectorAll(".atlas-classified-card")];
+ buttons.forEach(button=>button.addEventListener("click",()=>{
+  const selected=button.dataset.atlasFilter;
+  buttons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+  cards.forEach(card=>{
+   const disciplines=(card.dataset.discipline||"").split(/\s+/);
+   card.hidden=selected!=="all"&&!disciplines.includes(selected);
+  });
+ }));
+})();
+</script>
+
 </body></html>
