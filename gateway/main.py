@@ -4,11 +4,11 @@ import re
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
-from typing import Any
+from typing import Annotated, Any
 from uuid import uuid4
 
 import httpx
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 
@@ -16,6 +16,8 @@ logger = logging.getLogger("oqthera.gateway")
 
 MINDAT_API_BASE = "https://api.mindat.org"
 MINDAT_TOKEN = os.getenv("MINDAT_API_TOKEN", "").strip()
+PLANTNET_API_KEY = os.getenv("PLANTNET_API_KEY", "").strip()
+PLANTNET_BASE = "https://my-api.plantnet.org/v2/identify"
 ENVIRONMENT = os.getenv("RAILWAY_ENVIRONMENT", os.getenv("ENVIRONMENT", "production")).lower()
 IS_PRODUCTION = ENVIRONMENT == "production"
 APP_VERSION = "0.2.0"
@@ -63,7 +65,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
     allow_credentials=False,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["Accept", "Content-Type"],
     max_age=600,
 )
@@ -189,3 +191,59 @@ async def mineral_detail(request: Request, mindat_id: int):
         raise HTTPException(status_code=422, detail="Invalid Mindat identifier.")
     result = await mindat_get(request, f"/geomaterials/{mindat_id}/", {"format": "json"})
     return {"source": "Mindat API", "mindat_id": mindat_id, "result": result}
+
+
+@app.post("/api/v1/botany/identify")
+async def identify_plant(
+    request: Request,
+    image: Annotated[UploadFile, File()],
+    project: Annotated[str, Form()] = "all",
+    organ: Annotated[str, Form()] = "auto",
+):
+    """Secure server-side proxy for Pl@ntNet; the API key never reaches the browser."""
+    check_rate_limit(request)
+    if not PLANTNET_API_KEY:
+        raise HTTPException(status_code=503, detail="PlantNet access is not configured on this server.")
+    if project not in {"all", "europe"}:
+        raise HTTPException(status_code=422, detail="Unsupported flora project.")
+    allowed_organs = {"auto", "leaf", "flower", "fruit", "bark", "habit"}
+    if organ not in allowed_organs:
+        raise HTTPException(status_code=422, detail="Unsupported plant organ.")
+    content_type = (image.content_type or "").lower()
+    if content_type not in {"image/jpeg", "image/png", "image/webp"}:
+        raise HTTPException(status_code=415, detail="Only JPEG, PNG and WEBP images are accepted.")
+    filename = (image.filename or "plant-image").replace("\\", "_").replace("/", "_")[:100]
+    payload = await image.read(15 * 1024 * 1024 + 1)
+    if not payload or len(payload) > 15 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Image is empty or exceeds 15 MB.")
+    data = {}
+    if organ != "auto":
+        data["organs"] = organ
+    url = f"{PLANTNET_BASE}/{project}"
+    try:
+        response = await request.app.state.http.post(
+            url,
+            params={"api-key": PLANTNET_API_KEY, "include-related-images": "false"},
+            data=data,
+            files={"images": (filename, payload, content_type)},
+            headers={"Accept": "application/json"},
+            timeout=httpx.Timeout(30.0, connect=5.0),
+        )
+        if response.status_code in (401, 403):
+            logger.error("Pl@ntNet rejected server credentials (HTTP %s).", response.status_code)
+            raise HTTPException(status_code=502, detail="PlantNet credentials or permissions were rejected.")
+        if response.status_code == 429:
+            raise HTTPException(status_code=503, detail="PlantNet request quota reached.")
+        if response.status_code >= 500:
+            raise HTTPException(status_code=502, detail="PlantNet is temporarily unavailable.")
+        if response.status_code >= 400:
+            raise HTTPException(status_code=400, detail="PlantNet could not process this image.")
+        if "application/json" not in response.headers.get("content-type", "").lower():
+            raise HTTPException(status_code=502, detail="PlantNet returned an unexpected response.")
+        if len(response.content) > MAX_UPSTREAM_BYTES:
+            raise HTTPException(status_code=502, detail="PlantNet response exceeded the safety limit.")
+        return response.json()
+    except httpx.TimeoutException:
+        raise HTTPException(status_code=504, detail="PlantNet did not respond in time.")
+    except httpx.HTTPError:
+        raise HTTPException(status_code=502, detail="Could not reach PlantNet.")
