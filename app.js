@@ -36,7 +36,7 @@ function renderSamples(){
       <div class="sample-top"><span>${m.type.toUpperCase()}</span><span>OQ / REF</span></div>
       <div class="sample-glyph">${m.type==="Roca"?"▧":"◇"}</div>
       <h3>${m.name}</h3><p class="formula">${m.formula}</p><p>${m.description}</p>
-      <dl><div><dt>Dureza</dt><dd>${m.hardness}</dd></div><div><dt>Brillo</dt><dd>${m.luster}</dd></div><div><dt>Raya</dt><dd>${m.streak}</dd></div></dl>
+      <dl><div><dt>Grupo</dt><dd>${m.group}</dd></div><div><dt>Brillo</dt><dd>${m.luster}</dd></div><div><dt>Exfoliación</dt><dd>${m.cleavage}</dd></div></dl>
       <p class="confusions"><b>Posibles confusiones:</b> ${m.confusions}</p>
       <span class="reference-link">Ficha propia OQTHERA · ${m.review_status==="verified"?"Revisada":"Pendiente de revisión científica"}</span>
     </article>`).join(""):"<p class='empty-state'>No hay resultados para esa búsqueda. Prueba otro término.</p>";
@@ -53,7 +53,7 @@ const questions=[
  {key:"fracture",title:"¿Qué aspecto presenta la exfoliación o fractura?",help:"Observa superficies que ya existan. No golpees ni rompas la muestra para responder.",options:[["En láminas","sheets"],["En planos regulares","planes"],["Curva o concoidea","curved"],["Irregular","irregular"]]},
  {key:"color",title:"¿Qué color predomina?",help:"El color es una pista débil y puede variar por impurezas o alteración. Describe el aspecto general, sin usarlo como identificación única.",options:[["Incoloro o transparente","colorless"],["Blanco o claro","white"],["Gris o plateado","gray"],["Negro o pardo oscuro","dark"],["Rosa","pink"],["Violeta","purple"],["Verde","green"],["Otro / variable","other"]]},
  {key:"transparency",title:"¿Cómo deja pasar la luz?",help:"Valora la muestra en su grosor actual: transparente, translúcida u opaca. Una pieza gruesa puede parecer más opaca.",options:[["Transparente","transparent"],["Translúcida","translucent"],["Opaca","opaque"]]},
- {key:"habit",title:"¿Qué forma o hábito cristalino observas?",help:"Selecciona solo la forma visible. Si la muestra es masiva o no conserva cristales reconocibles, indícalo.",options:[["Prismática","prismatic"],["Cúbica","cubic"],["Romboédrica","rhombohedral"],["Laminada / en hojas","laminar"],["Fibrosa","fibrous"],["Masiva","massive"],["Granular","granular"],["No identificable","other"]]},
+ {key:"habit",title:"¿Qué forma o hábito cristalino observas?",help:"Selecciona solo la forma visible. Si la muestra es masiva o no conserva cristales reconocibles, indícalo.",options:[["Prismática","prismatic"],["Cúbica","cubic"],["Romboédrica","rhombohedral"],["Tabular","tabular"],["Laminada / en hojas","laminar"],["Fibrosa","fibrous"],["Masiva","massive"],["Granular","granular"],["No identificable","other"]]},
  {key:"magnetism",title:"¿Hay una observación fiable de magnetismo?",help:"Es opcional. Registra únicamente una observación ya realizada en un contexto educativo o supervisado; si no lo sabes, déjalo sin determinar.",options:[["Se observó atracción magnética","yes"],["No se observó atracción","no"]]}
 ];
 let stepIndex=0;
@@ -73,7 +73,7 @@ const answerLabels={
  fracture:{sheets:"En láminas",planes:"En planos regulares",curved:"Fractura curva o concoidea",irregular:"Irregular"},
  color:{colorless:"Incoloro",white:"Blanco o claro",gray:"Gris o plateado",dark:"Negro o pardo oscuro",pink:"Rosa",purple:"Violeta",green:"Verde",other:"Otro / variable"},
  transparency:{transparent:"Transparente",translucent:"Translúcida",opaque:"Opaca"},
- habit:{prismatic:"Prismática",cubic:"Cúbica",rhombohedral:"Romboédrica",laminar:"Laminada",fibrous:"Fibrosa",massive:"Masiva",granular:"Granular",other:"No identificable"},
+ habit:{prismatic:"Prismática",cubic:"Cúbica",rhombohedral:"Romboédrica",tabular:"Tabular",laminar:"Laminada",fibrous:"Fibrosa",massive:"Masiva",granular:"Granular",other:"No identificable"},
  magnetism:{yes:"Atracción magnética observada",no:"Sin atracción observada"}
 };
 function renderQuestion(){
@@ -184,7 +184,7 @@ async function loadVisualModel(){
    if(!window.tmImage)throw new Error("TensorFlow.js o Teachable Machine no se han cargado");
    visualModel=await tmImage.load(MODEL_PATH+"model.json",MODEL_PATH+"metadata.json");
    const labels=visualModel.getClassLabels();
-   if(!labels.includes(CLASS_OTHER))console.warn("OQTHERA: falta la clase de rechazo:",CLASS_OTHER);
+   if(!labels.includes(CLASS_OTHER))throw new Error("El modelo no incluye la clase de rechazo obligatoria: "+CLASS_OTHER);
    if(photoStatus)photoStatus.textContent="Modelo visual experimental cargado. Las imágenes se analizan en este dispositivo.";
    return visualModel;
   }catch(error){
