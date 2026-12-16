@@ -138,5 +138,10 @@
     "out_of_scope_rejection",
     "external_validation",
     "confidence_calibration"
-  ]
+  ],
+  "image_collection": {
+    "provider": "Wikimedia Commons",
+    "policy": "Only public domain, CC0, CC BY and CC BY-SA candidates with source page, author and license URL are exportable. All remain pending human mineralogical review.",
+    "download_script": "scripts/download_commons_candidates.py"
+  }
 }

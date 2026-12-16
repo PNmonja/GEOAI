@@ -117,13 +117,11 @@ def main():
         import tensorflowjs as tfjs
         tfjs.converters.save_keras_model(model, ROOT / "modelo")
         metadata = {
-            "tfjsVersion": tf.__version__,
-            "tmVersion": "2.4.10",
-            "packageVersion": "0.8.3",
             "modelName": "OQTHERA Mineral Classifier",
             "modelVersion": 1,
             "labels": [LABELS[class_id] for class_id in CLASSES],
             "imageSize": IMAGE_SIZE[0],
+            "preprocessing": "mobilenet_v2_minus1_to_1",
             "userMetadata": {
                 "project": "OQTHERA",
                 "status": "experimental_not_for_diagnosis",
