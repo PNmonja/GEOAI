@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "image_manifest.csv"
-ALLOWED_CLASSES = {"MIN-001", "MIN-002", "MIN-003", "MIN-004", "MIN-005", "MIN-006"}
+ALLOWED_CLASSES = {"MIN-001", "MIN-002", "MIN-003", "MIN-004", "MIN-005", "MIN-006", "OTHER-000"}
 ALLOWED_SPLITS = {"train", "validation", "test", "out_of_scope", ""}
 REQUIRED = [
     "image_id", "sample_id", "class_id", "scientific_name",
