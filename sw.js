@@ -1,4 +1,7 @@
-const CACHE_NAME = "oqthera-shell-v12";
+/* OQTHERA — offline-first service worker.
+   La aplicación se instala con conexión; después sirve el núcleo local sin red.
+   Los servicios externos (Pl@ntNet, Commons, fuentes web) no se simulan offline. */
+const CACHE_NAME = "oqthera-offline-v13";
 const APP_SHELL = [
   "/GEOAI/",
   "/GEOAI/index.html",
@@ -16,45 +19,79 @@ const APP_SHELL = [
   "/GEOAI/data/minerals.json",
   "/GEOAI/data/mineral-classes.json",
   "/GEOAI/botanica.html",
+  "/GEOAI/botanica-ia.html",
+  "/GEOAI/botanica-registro.html",
   "/GEOAI/paleontologia.html",
+  "/GEOAI/paleontologia-archivo.html",
   "/GEOAI/mineralogia.html",
   "/GEOAI/rutas.html"
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Cache individually so one optional page cannot block installation.
+    await Promise.all(APP_SHELL.map(async path => {
+      try {
+        const response = await fetch(path, { cache: "reload" });
+        if (response.ok) await cache.put(path, response);
+      } catch (_) {
+        // The currently available shell remains installable if an optional asset fails.
+      }
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key => key.startsWith("oqthera-shell-") && key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith("oqthera-") && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", event => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    fetch(request).then(response => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+  // Navigations: network first for updates, cached page (or home) when offline.
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request);
+        if (response.ok) await cache.put(request, response.clone());
+        return response;
+      } catch (_) {
+        return (await cache.match(request))
+          || (await cache.match(url.pathname))
+          || (await cache.match("/GEOAI/index.html"))
+          || new Response("OQTHERA está sin conexión. Abre primero la aplicación con internet para guardar sus archivos.", {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
       }
+    })());
+    return;
+  }
+
+  // Local scripts, styles, data and images: cache first, refresh in background.
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    const refresh = fetch(request).then(response => {
+      if (response.ok) cache.put(request, response.clone());
       return response;
-    }).catch(() =>
-      caches.match(request).then(cached =>
-        cached || (request.mode === "navigate" ? caches.match("/GEOAI/index.html") : Response.error())
-      )
-    )
-  );
+    }).catch(() => null);
+    if (cached) {
+      event.waitUntil(refresh);
+      return cached;
+    }
+    return (await refresh) || Response.error();
+  })());
 });
