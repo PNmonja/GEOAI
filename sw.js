@@ -1,12 +1,12 @@
 /* OQTHERA — offline-first service worker.
    La aplicación se instala con conexión; después sirve el núcleo local sin red.
    Los servicios externos (Pl@ntNet, Commons, fuentes web) no se simulan offline. */
-const CACHE_NAME = "oqthera-offline-v13";
+const CACHE_NAME = "oqthera-offline-v14";
 const APP_SHELL = [
   "/GEOAI/", "/GEOAI/index.html",
   "/GEOAI/privacidad.html", "/GEOAI/seguridad.html", "/GEOAI/SECURITY.html",
   "/GEOAI/styles.css", "/GEOAI/disciplinas.css", "/GEOAI/botanica.css",
-  "/GEOAI/app.js", "/GEOAI/commons-gallery.js", "/GEOAI/mineral-images.js",
+  "/GEOAI/app.js", "/GEOAI/local-science-records.js", "/GEOAI/commons-gallery.js", "/GEOAI/mineral-images.js",
   "/GEOAI/botanica-interactiva.js", "/GEOAI/paleontologia-interactiva.js",
   "/GEOAI/manifest.webmanifest",
   "/GEOAI/assets/oqthera-mark.svg", "/GEOAI/assets/oqthera-app-icon.svg",
