@@ -1,10 +1,10 @@
 {
   "api_name": "OQTHERA Mineral Data API",
   "api_version": "v1",
-  "dataset_version": "0.2.0-draft",
-  "updated_at": "2026-11-18",
+  "dataset_version": "0.3.0-draft",
+  "updated_at": "2026-12-16",
   "status": "preliminary_unverified",
-  "notice": "Catálogo ampliado de OQTHERA. Todas las fichas añadidas en esta versión permanecen pendientes de revisión documental independiente. Los recursos externos son puntos de partida; no usar como identificación definitiva ni como conjunto de entrenamiento.",
+  "notice": "Catálogo ampliado de OQTHERA. Las fichas y fotografías candidatas siguen pendientes de revisión documental y mineralógica independiente. No utilizar como identificación definitiva ni como conjunto de entrenamiento.",
   "items": [
     {
       "id": "MIN-001",
@@ -267,6 +267,168 @@
       "review_status": "pending",
       "references": [
         "https://www.mindat.org/min-1294.html",
+        "https://www.handbookofmineralogy.org/"
+      ]
+    },
+    {
+      "id": "MIN-015",
+      "name": "Aragonito",
+      "type": "Mineral",
+      "formula": "CaCO₃",
+      "group": "Carbonatos",
+      "hardness": "3,5–4",
+      "luster": "Vítreo a resinoso",
+      "streak": "Blanca",
+      "cleavage": "Exfoliación imperfecta; fractura subconcoidea",
+      "description": "Polimorfo de la calcita que puede formar agregados radiados, prismáticos o maclados. La forma cristalina ayuda, pero no basta por sí sola.",
+      "confusions": "Calcita y otros carbonatos.",
+      "review_status": "pending",
+      "references": [
+        "https://www.mindat.org/search.php?search=Aragonito",
+        "https://www.handbookofmineralogy.org/"
+      ]
+    },
+    {
+      "id": "MIN-016",
+      "name": "Barita",
+      "type": "Mineral",
+      "formula": "BaSO₄",
+      "group": "Sulfatos",
+      "hardness": "3–3,5",
+      "luster": "Vítreo a nacarado",
+      "streak": "Blanca",
+      "cleavage": "Exfoliación buena en varias direcciones",
+      "description": "Sulfato de bario de densidad relativamente alta. Puede aparecer en cristales tabulares, masas o rosetas.",
+      "confusions": "Yeso y otros sulfatos claros.",
+      "review_status": "pending",
+      "references": [
+        "https://www.mindat.org/search.php?search=Barita",
+        "https://www.handbookofmineralogy.org/"
+      ]
+    },
+    {
+      "id": "MIN-017",
+      "name": "Galena",
+      "type": "Mineral",
+      "formula": "PbS",
+      "group": "Sulfuros",
+      "hardness": "2,5",
+      "luster": "Metálico",
+      "streak": "Gris plomo",
+      "cleavage": "Exfoliación cúbica perfecta",
+      "description": "Sulfuro de plomo de brillo metálico y densidad elevada. No debe manipularse en exceso ni generar polvo; lavarse las manos tras observar muestras.",
+      "confusions": "Otros sulfuros metálicos.",
+      "review_status": "pending",
+      "references": [
+        "https://www.mindat.org/search.php?search=Galena",
+        "https://www.handbookofmineralogy.org/"
+      ]
+    },
+    {
+      "id": "MIN-018",
+      "name": "Goethita",
+      "type": "Mineral",
+      "formula": "FeO(OH)",
+      "group": "Óxidos e hidróxidos",
+      "hardness": "5–5,5",
+      "luster": "Adamantino, sedoso o terroso",
+      "streak": "Pardo amarillenta",
+      "cleavage": "Exfoliación pobre; fractura irregular",
+      "description": "Oxihidróxido de hierro frecuente en ambientes de alteración. Puede formar agregados botrioidales, fibrosos o terrosos.",
+      "confusions": "Limonita (mezcla histórica), hematita y otros óxidos.",
+      "review_status": "pending",
+      "references": [
+        "https://www.mindat.org/search.php?search=Goethita",
+        "https://www.handbookofmineralogy.org/"
+      ]
+    },
+    {
+      "id": "MIN-019",
+      "name": "Azurita",
+      "type": "Mineral",
+      "formula": "Cu₃(CO₃)₂(OH)₂",
+      "group": "Carbonatos",
+      "hardness": "3,5–4",
+      "luster": "Vítreo",
+      "streak": "Azul claro",
+      "cleavage": "Exfoliación buena; fractura irregular",
+      "description": "Carbonato de cobre de color azul intenso, frecuente en zonas de oxidación de yacimientos cupríferos. El color no es criterio único.",
+      "confusions": "Otros minerales azules y carbonatos de cobre.",
+      "review_status": "pending",
+      "references": [
+        "https://www.mindat.org/search.php?search=Azurita",
+        "https://www.handbookofmineralogy.org/"
+      ]
+    },
+    {
+      "id": "MIN-020",
+      "name": "Malaquita",
+      "type": "Mineral",
+      "formula": "Cu₂CO₃(OH)₂",
+      "group": "Carbonatos",
+      "hardness": "3,5–4",
+      "luster": "Vítreo a sedoso",
+      "streak": "Verde claro",
+      "cleavage": "Exfoliación perfecta en una dirección",
+      "description": "Carbonato de cobre verde que suele aparecer en bandas, masas botrioidales o agregados fibrosos. Evita lijar o producir polvo.",
+      "confusions": "Otros minerales verdes y carbonatos.",
+      "review_status": "pending",
+      "references": [
+        "https://www.mindat.org/search.php?search=Malaquita",
+        "https://www.handbookofmineralogy.org/"
+      ]
+    },
+    {
+      "id": "MIN-021",
+      "name": "Apatito (grupo)",
+      "type": "Mineral",
+      "formula": "Ca₅(PO₄)₃(F,Cl,OH)",
+      "group": "Fosfatos",
+      "hardness": "5",
+      "luster": "Vítreo a resinoso",
+      "streak": "Blanca",
+      "cleavage": "Exfoliación pobre; fractura concoidea a irregular",
+      "description": "Grupo de fosfatos común en rocas ígneas, metamórficas y sedimentarias. El color y el hábito varían ampliamente.",
+      "confusions": "Berilo, turmalina y otros minerales prismáticos.",
+      "review_status": "pending",
+      "references": [
+        "https://www.mindat.org/search.php?search=Apatito%20(grupo)",
+        "https://www.handbookofmineralogy.org/"
+      ]
+    },
+    {
+      "id": "MIN-022",
+      "name": "Granate (grupo)",
+      "type": "Mineral",
+      "formula": "X₃Y₂(SiO₄)₃",
+      "group": "Silicatos · nesosilicatos",
+      "hardness": "6,5–7,5",
+      "luster": "Vítreo a resinoso",
+      "streak": "Blanca",
+      "cleavage": "Sin exfoliación; fractura concoidea a irregular",
+      "description": "Grupo de silicatos que forma cristales frecuentemente dodecaédricos. La composición varía entre especies del grupo.",
+      "confusions": "Espinela, rubí y otros cristales equidimensionales.",
+      "review_status": "pending",
+      "references": [
+        "https://www.mindat.org/search.php?search=Granate%20(grupo)",
+        "https://www.handbookofmineralogy.org/"
+      ]
+    },
+    {
+      "id": "MIN-023",
+      "name": "Turmalina (grupo)",
+      "type": "Mineral",
+      "formula": "XY₃Z₆(T₆O₁₈)(BO₃)₃V₃W",
+      "group": "Silicatos · ciclosilicatos",
+      "hardness": "7–7,5",
+      "luster": "Vítreo",
+      "streak": "Blanca",
+      "cleavage": "Exfoliación muy pobre; fractura irregular",
+      "description": "Grupo de borosilicatos con cristales prismáticos y estriaciones longitudinales frecuentes. Presenta gran variedad cromática.",
+      "confusions": "Berilo, cuarzo y otros prismas minerales.",
+      "review_status": "pending",
+      "references": [
+        "https://www.mindat.org/search.php?search=Turmalina%20(grupo)",
         "https://www.handbookofmineralogy.org/"
       ]
     }

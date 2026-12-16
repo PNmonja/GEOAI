@@ -29,3 +29,12 @@ Tras completar el manifiesto, el entrenamiento y la evaluación, instala opciona
 7. Entrena con `python ml/train.py`. No se publica el modelo hasta revisar la matriz de confusión y el comportamiento de rechazo.
 
 No se deben etiquetar como cuarzo, calcita u otra especie solo por el texto de una foto. Una página de Commons es una fuente de derechos y atribución, no una determinación mineralógica. Las imágenes candidatas no se convierten automáticamente en datos de entrenamiento.
+
+
+## Alcance del clasificador frente al catálogo
+
+El catálogo mineralógico puede contener más especies que el clasificador visual. En esta fase el modelo solo contempla Cuarzo (MIN-001), Calcita (MIN-002), Yeso (MIN-003), Halita (MIN-004), Moscovita (MIN-005), Biotita (MIN-006) y «Otros / no clasificable» (OTHER-000). Las especies añadidas al catálogo (por ejemplo, fluorita, pirita, hematita, magnetita, aragonito, barita, galena, goethita, azurita, malaquita, apatito, granate y turmalina) no son clases entrenables en esta versión: si se amplía el modelo, habrá que reunir datos independientes y suficientes para cada nueva clase, actualizar el esquema, dividir por ejemplar físico y evaluar de nuevo. Hasta entonces deben quedar fuera del alcance del clasificador y no se deben forzar a una de las seis clases existentes.
+
+## Estado real del dataset
+
+El manifiesto `data/image_manifest.csv` se inicia vacío. Las fotografías ilustrativas de las fichas y las galerías de rutas/paleontología no se copian al conjunto de entrenamiento. Solo se incorporan candidatos mediante el banco visual y el importador, quedan como `pending`, y requieren comprobación de identidad, ejemplar físico, derechos, atribución, calidad y duplicados. La web no debe afirmar que el modelo está entrenado mientras `model_trained` sea `false`.
