@@ -112,6 +112,12 @@ def main():
     matrix = confusion_matrix(y_true, y_pred, labels=list(range(len(CLASSES))))
     OUT.mkdir(exist_ok=True)
     model.save(OUT / "oqthera-mineral-experimental.keras")
+    try:
+        import tensorflowjs as tfjs
+        tfjs.converters.save_keras_model(model, ROOT / "modelo")
+        print("Modelo TensorFlow.js exportado a modelo/ para la integración web.")
+    except ImportError:
+        print("TensorFlow.js Converter no está instalado; el modelo Keras se guardó, pero no se exportó para el navegador.")
     result = {
         "status": "experimental_not_for_diagnosis",
         "classes": LABELS,
