@@ -33,9 +33,14 @@
       "class_id": "MIN-006",
       "label": "Biotita (grupo)",
       "formula": "K(Fe2+/Mg)2(Al/Fe3+/Mg/Ti)([Si/Al/Fe]2Si2O10)(OH/F)2"
+    },
+    {
+      "class_id": "OTHER-000",
+      "label": "Otros / no clasificable",
+      "formula": "No aplicable; clase de rechazo"
     }
   ],
-  "abstention_label": "unknown_or_out_of_scope",
+  "abstention_label": "Otros / no clasificable",
   "out_of_scope_examples": [
     "other_minerals",
     "rocks",
@@ -124,5 +129,14 @@
     }
   ],
   "safety_note": "No se solicita manipular ácidos ni realizar pruebas destructivas. Las propiedades son observaciones opcionales; no se debe forzar una identificación.",
-  "visual_model_status": "not_trained_no_verified_images"
+  "visual_model_status": "not_trained_no_verified_images",
+  "minimum_unique_training_specimens_per_class": 20,
+  "evaluation_requirements": [
+    "precision_per_class",
+    "recall_per_class",
+    "confusion_matrix",
+    "out_of_scope_rejection",
+    "external_validation",
+    "confidence_calibration"
+  ]
 }
