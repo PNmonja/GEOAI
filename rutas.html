@@ -73,6 +73,14 @@
 @media(max-width:900px){.atlas-classified-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.classified-atlas{padding:32px 18px}.atlas-classified-grid{grid-template-columns:1fr}}
 
+
+/* Fotografías documentales únicas por ficha, con crédito visible */
+.regional-route-image{height:190px;background:linear-gradient(135deg,#19323a,#101c24);background-size:cover;background-position:center;position:relative;overflow:hidden}
+.regional-route-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(3,12,13,.48));pointer-events:none}
+.route-image-credit{position:absolute;z-index:2;left:8px;right:8px;bottom:7px;color:#fff!important;font-size:9px!important;line-height:1.35;text-shadow:0 1px 4px #000;text-decoration:underline;text-underline-offset:2px;max-height:2.7em;overflow:hidden}
+.national-route .regional-route-image{margin:-23px -23px 15px;border-radius:10px 10px 0 0}
+.atlas-classified-card .regional-route-image{height:145px;margin:-20px -20px 14px;border-radius:7px}
+@media(max-width:560px){.regional-route-image{height:205px}.atlas-classified-card .regional-route-image{height:185px}}
 </style></head><body class="discipline-page routes">
 <header class="top"><a class="brand" href="index.html"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a><nav id="main-nav"><a href="botanica.html">Botánica</a><a href="paleontologia.html">Paleontología</a><a href="mineralogia.html">Mineralogía</a><a href="rutas.html">Rutas</a></nav><a class="toplink" href="index.html">INICIO ↗</a><button id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></header>
 <main>
@@ -181,7 +189,7 @@
  <section class="region-block" id="resto-espana">
   <div class="region-heading"><span>05 / RED ESTATAL</span><h3>De los Picos de Europa a Canarias y Baleares</h3></div>
   <div class="national-route-grid">
-   <article class="national-route regional-route-card">
+   <article class="national-route regional-route-card" data-image-query="Ruta del Cares Picos de Europa gorge Spain"><div class="regional-route-image"></div>
     <small>ASTURIAS · CANTABRIA · CASTILLA Y LEÓN · PARQUE NACIONAL</small>
     <h3>Ruta del Cares · PR-PNPE 3</h3>
     <p>Travesía oficial entre Posada de Valdeón y Poncebos, pasando por Caín. El folleto de rutas señalizadas del parque indica 21 km, 5 h 30 min y 739 m de desnivel para el recorrido completo; el tramo Caín–Poncebos figura con unas 3 horas.</p>
@@ -190,7 +198,7 @@
     <a href="https://parquenacionalpicoseuropa.es/visitas/cartografia-y-tracks/pr-pnpe3-ruta-del-cares/" target="_blank" rel="noopener noreferrer">Ficha y avisos oficiales de la Ruta del Cares ↗</a>
     <details class="route-detail"><summary>Ver trazado y documentación</summary><div class="route-detail-panel"><p>Secuencia publicada: Posada de Valdeón → Mirador del Tombo → Monte Corona → Caín → Puente Bolín → Culiembro → Los Collaos → Poncebos.</p><p><a href="https://parquenacionalpicoseuropa.es/wp-content/uploads/2022/06/folleto_rutas_senalizadas_v_2022.pdf" target="_blank" rel="noopener noreferrer">Folleto oficial de rutas señalizadas y datos técnicos ↗</a></p><p>El parque ofrece cartografía y tracks descargables. La ficha de esta página no sustituye al track oficial ni a los avisos de seguridad.</p></div></details>
    </article>
-   <article class="national-route regional-route-card">
+   <article class="national-route regional-route-card" data-image-query="Caminito del Rey El Chorro gorge Malaga"><div class="regional-route-image"></div>
     <small>MÁLAGA · ANDALUCÍA · PARAJE NATURAL DESFILADERO DE LOS GAITANES</small>
     <h3>Caminito del Rey</h3>
     <p>Recorrido lineal de Ardales (acceso norte) a El Chorro, Álora (salida sur), por pasarelas y caminos de acceso. La plataforma oficial indica 7,7 km en total: 4,8 km de accesos y 2,9 km entre las pasarelas; tiempo estimado total de 3 a 4 horas.</p>
@@ -198,7 +206,7 @@
     <a href="https://www.caminitodelrey.info/es/tu-visita/preguntas-frecuentes" target="_blank" rel="noopener noreferrer">Información oficial, accesos, reservas y avisos ↗</a>
     <details class="route-detail"><summary>Ver recorrido y condiciones de visita</summary><div class="route-detail-panel"><p>Entrada por el sector norte de Ardales y salida por El Chorro (Álora). La organización puede cerrar el itinerario por lluvia, viento u otras incidencias; la información válida es la de la plataforma oficial.</p><p><a href="https://www.caminitodelrey.info/" target="_blank" rel="noopener noreferrer">Web oficial del Caminito del Rey ↗</a></p></div></details>
    </article>
-   <article class="national-route regional-route-card">
+   <article class="national-route regional-route-card" data-image-query="Peñalara mountain summit Guadarrama Spain"><div class="regional-route-image"></div>
     <small>MADRID · CASTILLA Y LEÓN · PARQUE NACIONAL SIERRA DE GUADARRAMA</small>
     <h3>Ascensión al Pico Peñalara</h3>
     <p>Itinerario oficial de ida y vuelta desde el Centro de Visitantes Peñalara hasta la cumbre. El parque publica 10,2 km de distancia total, 3 h 50 min y 610 m de desnivel acumulado; lo clasifica para senderista avanzado.</p>
@@ -206,7 +214,7 @@
     <a href="https://www.parquenacionalsierraguadarrama.es/visita/rutas/1306-pnsg-032" target="_blank" rel="noopener noreferrer">Ficha oficial del Pico Peñalara ↗</a>
     <details class="route-detail"><summary>Ver recorrido y advertencias</summary><div class="route-detail-panel"><p>Inicio y final en el Centro de Visitantes Peñalara. El parque advierte de que la altitud y las condiciones ambientales pueden complicar la ruta en invierno, y exige consultar las normas y regulaciones del macizo.</p><p><a href="https://www.parquenacionalsierraguadarrama.es/visita/rutas" target="_blank" rel="noopener noreferrer">Catálogo oficial de rutas del parque ↗</a></p></div></details>
    </article>
-   <article class="national-route regional-route-card">
+   <article class="national-route regional-route-card" data-image-query="Camí de Cavalls Menorca coastal trail"><div class="regional-route-image"></div>
     <small>MENORCA · ILLES BALEARS</small>
     <h3>Camí de Cavalls · GR 223</h3>
     <p>Itinerario costero que rodea Menorca y está dividido en 20 etapas oficiales. La documentación turística del Consell Insular publica los nombres, distancias y tiempos estimados de cada etapa; no debe interpretarse como una única excursión de una jornada.</p>
@@ -216,7 +224,7 @@
      <li>Maó – Es Grau: 10 km · 3 h 30 min.</li><li>Es Grau – Favàritx: 8,6 km · 3 h 30 min.</li><li>Favàritx – Arenal d'en Castell: 13,6 km · 5 h.</li><li>Arenal d'en Castell – Cala Tirant: 10,8 km · 4 h.</li><li>Cala Tirant – Binimel·là: 9,6 km · 4 h.</li><li>Binimel·là – Els Alocs: 8,9 km · 5 h.</li><li>Els Alocs – Algaiarens: 9,7 km · 4 h 30 min.</li><li>Algaiarens – Cala Morell: 5,4 km · 2 h 10 min.</li><li>Cala Morell – Punta Nati: 7 km · 3 h.</li><li>Punta Nati – Ciutadella: 10,5 km · 4 h.</li><li>Ciutadella – Cap d'Artrutx: 13,5 km · 5 h.</li><li>Cap d'Artrutx – Cala en Turqueta: 13,5 km · 5 h.</li><li>Cala en Turqueta – Cala Galdana: 6,4 km · 2 h 30 min.</li><li>Cala Galdana – Sant Tomàs: 10,8 km · 4 h 30 min.</li><li>Sant Tomàs – Son Bou: 6,4 km · 2 h 30 min.</li><li>Son Bou – Cala en Porter: 8 km · 3 h 30 min.</li><li>Cala en Porter – Binisafúller: 11,8 km · 4 h 30 min.</li><li>Binisafúller – Punta Prima: 8,1 km · 3 h 30 min.</li><li>Punta Prima – Cala de Sant Esteve: 7,3 km · 2 h 40 min.</li><li>Cala de Sant Esteve – Maó: 6 km · 2 h 20 min.</li>
     </ol><p>Distancias y tiempos transcritos de la tabla oficial enlazada; confirma señalización, meteorología y condiciones costeras antes de cada etapa.</p></div></details>
    </article>
-   <article class="national-route regional-route-card">
+   <article class="national-route regional-route-card" data-image-query="Ruta de los Volcanes La Palma volcanic landscape"><div class="regional-route-image"></div>
     <small>LA PALMA · CANARIAS · PARQUE NACIONAL CALDERA DE TABURIENTE</small>
     <h3>Ruta de los Volcanes</h3>
     <p>El catálogo cartográfico oficial de Parques Nacionales registra esta ruta con 23,5 km, 7 h 45 min y recorrido de ida. La ficha no completa aquí un punto de inicio o final porque deben confirmarse en el mapa y la información vigente del parque.</p>
@@ -224,7 +232,7 @@
     <a href="https://parquesnacionales.cnig.es/caldera-de-taburiente" target="_blank" rel="noopener noreferrer">Catálogo cartográfico oficial de rutas de La Palma ↗</a>
     <details class="route-detail"><summary>Ver qué falta comprobar</summary><div class="route-detail-panel"><p>Antes de publicar una navegación paso a paso hay que contrastar el track, los extremos exactos, el transporte de retorno y las posibles restricciones con el parque. No se asigna una puntuación MIDE en esta ficha.</p><p><a href="https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/caldera-taburiente.html" target="_blank" rel="noopener noreferrer">Información del Parque Nacional ↗</a></p></div></details>
    </article>
-   <article class="national-route regional-route-card">
+   <article class="national-route regional-route-card" data-image-query="GR 150 Cadi Moixero Pedraforca mountain"><div class="regional-route-image"></div>
     <small>CATALUÑA · PARQUE NATURAL CADÍ-MOIXERÓ</small>
     <h3>GR 150 · Vuelta al Cadí-Moixeró</h3>
     <p>Sendero circular de gran recorrido que rodea el parque y enlaza paisajes del Cadí, Moixeró, Pedraforca, la Tosa y Puigllançada. La página oficial del parque indica aproximadamente 150 km; se trata de un recorrido de varias jornadas.</p>
@@ -334,7 +342,39 @@
 <li><a href="https://montanasegura.com/" target="_blank" rel="noopener noreferrer">Montaña Segura — planificación de excursiones, seguridad y recursos MIDE ↗</a></li>
 <li><a href="https://www.proteccioncivil.es/coordinacion/que-hacemos-en-proteccion-civil/unidades-proteccion-civil-delegaciones-subdelegaciones-gobierno" target="_blank" rel="noopener noreferrer">Protección Civil — unidades territoriales de las Delegaciones y Subdelegaciones del Gobierno; directorio institucional de contacto ↗</a></li><li><a href="https://policia.es/_es/index.php" target="_blank" rel="noopener noreferrer">Policía Nacional — portal oficial, seguridad ciudadana, denuncias y trámites públicos ↗</a></li><li><a href="https://cndes-web.ses.mir.es/publico/cndes/" target="_blank" rel="noopener noreferrer">CNDES — Centro Nacional de Personas Desaparecidas: información oficial, alertas, orientación para familias y estadísticas ↗</a></li><li><a href="https://parcsnaturals.gencat.cat/es/" target="_blank" rel="noopener noreferrer">Generalitat de Catalunya — parques, itinerarios y fichas técnicas ↗</a></li><li><a href="https://www.aragon.es/" target="_blank" rel="noopener noreferrer">Gobierno de Aragón — espacios naturales, senderos y avisos ↗</a></li><li><a href="https://www.murcianatural.carm.es/" target="_blank" rel="noopener noreferrer">Murcia Natural — espacios protegidos y red de senderos ↗</a></li><li><a href="https://www.comunitatvalenciana.com/" target="_blank" rel="noopener noreferrer">Turisme Comunitat Valenciana — información territorial y rutas ↗</a></li><li><a href="https://www.aemet.es/" target="_blank" rel="noopener noreferrer">AEMET — predicción y avisos meteorológicos oficiales ↗</a></li><li><a href="https://www.feec.cat/" target="_blank" rel="noopener noreferrer">FEEC — senderos homologados y señalización en Cataluña ↗</a></li><li><a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF — registros de biodiversidad, con revisión de procedencia y precisión ↗</a></li><li><a href="https://sge.usal.es/archivos/REV/33%282%29/RSGE_33%282%29_completa.pdf" target="_blank" rel="noopener noreferrer">Sociedad Geológica de España — Revista SGE, volumen 33(2), 2020; artículos revisados sobre geología y paleontología ↗</a></li><li><a href="https://www.trioeclipses.es/espana-epicentro-mundial-del-turismo-astronomico" target="_blank" rel="noopener noreferrer">FECYT / Trío de Eclipses — calendario, franjas de visibilidad, destinos, seguridad y planificación responsable ↗</a></li><li><a href="https://www.transportes.gob.es/movilidad-sostenible/estudios-movilidad-big-data/el-trio-de-eclipses-solares-y-la-movilidad" target="_blank" rel="noopener noreferrer">Ministerio de Transportes — análisis de movilidad asociado al Trío de Eclipses ↗</a></li><li><a href="https://www.tourspain.es/es/b2b/experiencias-astroturismo-espana-verde/" target="_blank" rel="noopener noreferrer">Turespaña — destinos y experiencias de astroturismo en la España Verde ↗</a></li><li><a href="https://www.boe.es/eli/es/rd/2022/04/05/243/con" target="_blank" rel="noopener noreferrer">BOE — Real Decreto 243/2022, enseñanzas mínimas de Bachillerato; referencia educativa, no fuente astronómica ↗</a></li></ul><h3>Protocolo de revisión OQTHERA</h3><ul><li>Prioridad 1: organismo gestor del parque o ayuntamiento responsable del recorrido.</li><li>Prioridad 2: IGN/CNIG para cartografía y tracks oficiales; no sustituir una ruta publicada por una búsqueda genérica en mapas.</li><li>Prioridad 3: IGME-CSIC para geología, y fuentes botánicas o de biodiversidad para especies y hábitats.</li><li>Prioridad 4: fuentes turísticas y plataformas comunitarias solo como apoyo, nunca como única prueba de distancia, desnivel, dificultad o apertura.</li><li>Cada ficha debe mostrar trazado exacto, sentido, distancia total, desnivel positivo, tiempo orientativo, fecha de revisión, restricciones y enlace a la fuente.</li></ul><p class="route-disclaimer">Las cifras que aún no estén respaldadas por una ficha o track oficial seguirán marcadas como pendientes. Los mapas de ubicación no certifican que un sendero esté abierto o sea transitable.</p></section>
 <div class="module-links"><a href="index.html">← Página principal</a><a href="botanica.html">Botánica</a><a href="paleontologia.html">Paleontología</a><a href="mineralogia.html">Mineralogía</a></div></main><footer><a class="brand" href="index.html"><img class="brand-logo" src="assets/oqthera-mark.svg" alt=""><span>OQTHERA<small>EXPLORACIÓN CIENTÍFICA</small></span></a><p>Explora · Investiga · Conserva</p><small>OQTHERA</small><a href="privacidad.html">Privacidad</a></footer><script>const m=document.getElementById('menu'),n=document.getElementById('main-nav');m?.addEventListener('click',()=>{const open=n.classList.toggle('nav-open');m.setAttribute('aria-expanded',String(open));});</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/GEOAI/sw.js").catch(error=>console.warn("OQTHERA offline mode:",error)));}</script><script>
-(async()=>{for(const card of document.querySelectorAll('.regional-route-card[data-image-query]')){try{const q=card.dataset.imageQuery;const p=new URLSearchParams({action:'query',format:'json',origin:'*',generator:'search',gsrsearch:'filetype:bitmap '+q,gsrnamespace:'6',gsrlimit:'8',prop:'imageinfo',iiprop:'url',iiurlwidth:'1100'});const r=await fetch('https://commons.wikimedia.org/w/api.php?'+p);if(!r.ok)continue;const d=await r.json();const pages=Object.values(d.query?.pages||{});const terms=q.toLowerCase().split(/\\s+/).filter(x=>x.length>3);const ranked=pages.filter(x=>x.imageinfo?.[0]?.thumburl).map(x=>({x,score:terms.reduce((n,t)=>n+((x.title||'').toLowerCase().includes(t)?1:0),0)})).sort((a,b)=>b.score-a.score);const best=ranked.find(x=>x.score>=1)?.x;if(best)card.querySelector('.regional-route-image').style.backgroundImage='linear-gradient(180deg,rgba(2,8,10,.04),rgba(2,8,10,.2)),url("'+best.imageinfo[0].thumburl.replace(/"/g,'')+'")';}catch(e){console.warn('OQTHERA route image unavailable',e)}}})();
+(async()=>{
+ const used=new Set();
+ const clean=v=>String(v||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\\s+/g," ").trim();
+ const reusable=license=>/public domain|\\bpd\\b|cc0|cc by(?:-sa)?(?:\\s|$)/i.test(String(license||""));
+ const cards=[...document.querySelectorAll(".regional-route-card[data-image-query]")];
+ for(const card of document.querySelectorAll(".atlas-classified-card")){
+  const title=card.querySelector("h3")?.textContent?.trim()||"paisaje natural España";
+  const label=card.querySelector("small")?.textContent?.trim()||"";
+  const discipline=card.dataset.discipline||"geología";
+  card.dataset.imageQuery=[title,label,discipline,"Spain landscape"].join(" ");
+  const image=document.createElement("div");image.className="regional-route-image";image.setAttribute("aria-hidden","true");card.prepend(image);cards.push(card);
+ }
+ for(const card of cards){
+  const target=card.querySelector(".regional-route-image");if(!target)continue;
+  const query=card.dataset.imageQuery||"Spain natural landscape";
+  try{
+   const p=new URLSearchParams({action:"query",format:"json",origin:"*",generator:"search",gsrsearch:"filetype:bitmap "+query,gsrnamespace:"6",gsrlimit:"25",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1100"});
+   const r=await fetch("https://commons.wikimedia.org/w/api.php?"+p.toString());if(!r.ok)continue;
+   const d=await r.json();
+   const terms=query.toLowerCase().split(/\\s+/).filter(x=>x.length>3&&!["spain","landscape","route","ruta","trail","natural","the","and"].includes(x));
+   const candidates=Object.values(d.query?.pages||{}).map(page=>{
+    const info=page.imageinfo?.[0],meta=info?.extmetadata||{},title=(page.title||"").toLowerCase();
+    const score=terms.reduce((n,t)=>n+(title.includes(t)?3:0),0);
+    return {page,info,meta,score,license:clean(meta.LicenseShortName?.value||"")};
+   }).filter(x=>x.info?.thumburl&&x.score>=3&&reusable(x.license)&&!used.has(x.page.pageid)).sort((a,b)=>b.score-a.score);
+   const item=candidates[0];if(!item)continue;used.add(item.page.pageid);
+   target.style.backgroundImage='linear-gradient(180deg,rgba(2,8,10,.02),rgba(2,8,10,.18)),url("'+item.info.thumburl.replace(/"/g,"")+'")';
+   const credit=document.createElement("a");credit.className="route-image-credit";credit.href=item.info.descriptionurl||"https://commons.wikimedia.org/";credit.target="_blank";credit.rel="noopener noreferrer";
+   credit.textContent=clean(item.meta.Artist?.value||"Autoría no indicada")+" · "+item.license+" · Wikimedia Commons";
+   credit.setAttribute("aria-label","Crédito y licencia de la fotografía: "+credit.textContent);target.append(credit);
+  }catch(e){console.warn("OQTHERA route image unavailable",query,e)}
+ }
+})();
 </script>
 <script>
 (()=>{
