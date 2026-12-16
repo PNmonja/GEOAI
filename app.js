@@ -167,12 +167,15 @@ photoInput?.addEventListener("change",()=>{
  });
  photoStatus.textContent=files.length+" fotografía(s) preparadas. Permanecen en este dispositivo.";
 });
-// Clasificador visual experimental. No altera answers, perfiles ni puntuaciones.
+// Clasificador visual TensorFlow.js (exportación Keras convertida por ml/train.py).
+// La predicción se ejecuta en el navegador; nunca se envían las fotografías.
 const MODEL_PATH="modelo/";
 const CLASS_OTHER="Otros / no clasificable";
-const SUGGESTION_THRESHOLD=0.6;
-const PHOTO_VOTE_THRESHOLD=0.5;
+const MODEL_INPUT_SIZE=224;
+const SUGGESTION_THRESHOLD=0.72;
+const PHOTO_VOTE_THRESHOLD=0.65;
 let visualModel=null;
+let visualLabels=[];
 let visualModelPromise=null;
 const visualBox=document.querySelector("#sugerenciaVisual");
 
@@ -181,15 +184,23 @@ async function loadVisualModel(){
  if(visualModelPromise)return visualModelPromise;
  visualModelPromise=(async()=>{
   try{
-   if(!window.tmImage)throw new Error("TensorFlow.js o Teachable Machine no se han cargado");
-   visualModel=await tmImage.load(MODEL_PATH+"model.json",MODEL_PATH+"metadata.json");
-   const labels=visualModel.getClassLabels();
-   if(!labels.includes(CLASS_OTHER))throw new Error("El modelo no incluye la clase de rechazo obligatoria: "+CLASS_OTHER);
-   if(photoStatus)photoStatus.textContent="Modelo visual experimental cargado. Las imágenes se analizan en este dispositivo.";
+   if(!window.tf)throw new Error("TensorFlow.js no está disponible");
+   const [model,response]=await Promise.all([
+    tf.loadLayersModel(MODEL_PATH+"model.json"),
+    fetch(MODEL_PATH+"metadata.json",{cache:"no-store"})
+   ]);
+   if(!response.ok)throw new Error("No se encontró la metadata del modelo");
+   const metadata=await response.json();
+   if(!Array.isArray(metadata.labels)||!metadata.labels.includes(CLASS_OTHER))throw new Error("El modelo no contiene la clase de rechazo");
+   if(Number(metadata.imageSize)!==MODEL_INPUT_SIZE)throw new Error("El tamaño de entrada del modelo no coincide");
+   if(metadata.preprocessing!=="mobilenet_v2_minus1_to_1")throw new Error("Preprocesamiento del modelo no compatible");
+   visualLabels=metadata.labels;
+   visualModel=model;
+   if(photoStatus)photoStatus.textContent="Modelo experimental cargado. La inferencia se ejecuta en este dispositivo.";
    return visualModel;
   }catch(error){
    visualModel=null;
-   if(photoStatus)photoStatus.textContent="Modelo visual no disponible. El cuestionario funciona con normalidad.";
+   if(photoStatus)photoStatus.textContent="Modelo visual todavía no disponible. El cuestionario por propiedades sigue funcionando.";
    console.info("OQTHERA visual model:",error.message);
    return null;
   }finally{visualModelPromise=null;}
@@ -205,11 +216,17 @@ function waitForImage(img){
 }
 async function predictPhoto(img){
  await waitForImage(img);
- const predictions=await visualModel.predict(img);
+ const values=tf.tidy(()=>{
+  const input=tf.browser.fromPixels(img)
+   .resizeBilinear([MODEL_INPUT_SIZE,MODEL_INPUT_SIZE])
+   .toFloat().div(127.5).sub(1).expandDims(0);
+  const output=visualModel.predict(input);
+  return Array.from(output.dataSync());
+ });
  const byClass={};
- for(const item of predictions)byClass[item.className]=item.probability;
- const best=predictions.reduce((a,b)=>b.probability>a.probability?b:a);
- return {byClass,best:best.className,probability:best.probability};
+ visualLabels.forEach((label,index)=>{byClass[label]=Number(values[index]||0);});
+ const ranking=Object.entries(byClass).map(([name,probability])=>({name,probability})).sort((a,b)=>b.probability-a.probability);
+ return {byClass,best:ranking[0]?.name||CLASS_OTHER,probability:ranking[0]?.probability||0,ranking};
 }
 async function analyzeVisualPhotos(images){
  if(!visualModel||!images.length)return null;
