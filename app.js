@@ -47,27 +47,41 @@ loadCatalog();
 
 // Cuestionario OQTHERA: cinco pasos, respuestas opcionales y puntuación explicable.
 const questions=[
- {key:"luster",title:"¿Qué tipo de brillo observas?",help:"Ejemplos orientativos: metálico (reflejo de metal), vítreo (como vidrio), nacarado o sedoso, mate. Observa sin raspar la muestra.",options:[["Metálico","metallic"],["Vítreo","vitreous"],["Nacarado o sedoso","pearly"],["Mate o terroso","dull"]]},
- {key:"streak",title:"¿Qué color tiene la raya?",help:"La raya es el color del polvo sobre una placa de prueba adecuada. Es opcional: no frotes piezas valiosas ni superficies desconocidas.",options:[["Blanca o clara","light"],["Oscura","dark"],["Rojiza o parda rojiza","reddish"]]},
- {key:"hardness",title:"¿Qué observación de dureza tienes?",help:"No uses navajas ni herramientas cortantes. Si no tienes una prueba segura y supervisada, selecciona «No lo sé». No dañes muestras.",options:[["La uña deja marca","nail"],["La uña no deja marca","not_nail"],["No lo he comprobado","unknown"]]},
- {key:"fracture",title:"¿Cómo se rompe o separa la muestra?",help:"No golpees ni rompas la muestra para responder. Elige solo lo que ya observes en una superficie rota.",options:[["En láminas","sheets"],["En planos regulares","planes"],["Con fractura curva o concoidea","curved"],["Irregular, sin planos claros","irregular"]]},
- {key:"acid",title:"¿Se ha comprobado su reacción con ácido diluido?",help:"Esta prueba no es necesaria para completar la guía. No manipules ácidos: solo debe realizarla personal cualificado con protección y protocolo adecuado.",options:[["Sí, reacción observada por personal cualificado","yes"],["No hubo reacción en una prueba cualificada","no"],["No se ha probado / No lo sé","unknown"]]}
+ {key:"luster",title:"¿Qué tipo de brillo observas?",help:"Describe cómo refleja la luz: metálico, vítreo, nacarado/sedoso o mate. No necesitas raspar la muestra.",options:[["Metálico","metallic"],["Vítreo","vitreous"],["Nacarado o sedoso","pearly"],["Mate o terroso","dull"]]},
+ {key:"streak",title:"¿Qué color tiene la raya?",help:"Dato opcional: solo anota una raya ya observada en una placa adecuada. No es necesario realizar esta prueba.",options:[["Blanca o clara","light"],["Oscura","dark"],["Rojiza o parda rojiza","reddish"]]},
+ {key:"hardness",title:"¿Qué observación de dureza tienes?",help:"Registra únicamente una observación segura ya realizada, por ejemplo si la muestra se marca con la uña. No uses herramientas ni dañes piezas.",options:[["La uña deja marca","nail"],["La uña no deja marca","not_nail"],["No lo he comprobado","unknown"]]},
+ {key:"fracture",title:"¿Qué aspecto presenta la exfoliación o fractura?",help:"Observa superficies que ya existan. No golpees ni rompas la muestra para responder.",options:[["En láminas","sheets"],["En planos regulares","planes"],["Curva o concoidea","curved"],["Irregular","irregular"]]},
+ {key:"color",title:"¿Qué color predomina?",help:"El color es una pista débil y puede variar por impurezas o alteración. Describe el aspecto general, sin usarlo como identificación única.",options:[["Incoloro o transparente","colorless"],["Blanco o claro","white"],["Gris o plateado","gray"],["Negro o pardo oscuro","dark"],["Rosa","pink"],["Violeta","purple"],["Verde","green"],["Otro / variable","other"]]},
+ {key:"transparency",title:"¿Cómo deja pasar la luz?",help:"Valora la muestra en su grosor actual: transparente, translúcida u opaca. Una pieza gruesa puede parecer más opaca.",options:[["Transparente","transparent"],["Translúcida","translucent"],["Opaca","opaque"]]},
+ {key:"habit",title:"¿Qué forma o hábito cristalino observas?",help:"Selecciona solo la forma visible. Si la muestra es masiva o no conserva cristales reconocibles, indícalo.",options:[["Prismática","prismatic"],["Cúbica","cubic"],["Romboédrica","rhombohedral"],["Laminada / en hojas","laminar"],["Fibrosa","fibrous"],["Masiva","massive"],["Granular","granular"],["No identificable","other"]]},
+ {key:"magnetism",title:"¿Hay una observación fiable de magnetismo?",help:"Es opcional. Registra únicamente una observación ya realizada en un contexto educativo o supervisado; si no lo sabes, déjalo sin determinar.",options:[["Se observó atracción magnética","yes"],["No se observó atracción","no"]]}
 ];
 let stepIndex=0;
 let answers={};
 let selectedPhotos=[];
 let previewUrls=[];
+let lastVisualResult=null;
 const questionArea=document.querySelector("#question-area");
 const stepCount=document.querySelector("#step-count");
 const progress=document.querySelector("#progress");
 const back=document.querySelector("#back");
 const progressWrap=document.querySelector("#progress-wrap");
-const answerLabels={luster:{metallic:"Metálico",vitreous:"Vítreo",pearly:"Nacarado o sedoso",dull:"Mate o terroso"},streak:{light:"Blanca o clara",dark:"Oscura",reddish:"Rojiza"},hardness:{nail:"La uña deja marca",not_nail:"La uña no deja marca"},fracture:{sheets:"En láminas",planes:"En planos regulares",curved:"Fractura curva o concoidea",irregular:"Irregular"},acid:{yes:"Sí, prueba cualificada",no:"No, prueba cualificada"}};
+const answerLabels={
+ luster:{metallic:"Metálico",vitreous:"Vítreo",pearly:"Nacarado o sedoso",dull:"Mate o terroso"},
+ streak:{light:"Blanca o clara",dark:"Oscura",reddish:"Rojiza"},
+ hardness:{nail:"La uña deja marca",not_nail:"La uña no deja marca"},
+ fracture:{sheets:"En láminas",planes:"En planos regulares",curved:"Fractura curva o concoidea",irregular:"Irregular"},
+ color:{colorless:"Incoloro",white:"Blanco o claro",gray:"Gris o plateado",dark:"Negro o pardo oscuro",pink:"Rosa",purple:"Violeta",green:"Verde",other:"Otro / variable"},
+ transparency:{transparent:"Transparente",translucent:"Translúcida",opaque:"Opaca"},
+ habit:{prismatic:"Prismática",cubic:"Cúbica",rhombohedral:"Romboédrica",laminar:"Laminada",fibrous:"Fibrosa",massive:"Masiva",granular:"Granular",other:"No identificable"},
+ magnetism:{yes:"Atracción magnética observada",no:"Sin atracción observada"}
+};
 function renderQuestion(){
  if(!questionArea)return;
  const q=questions[stepIndex], current=answers[q.key]??"unknown";
  stepCount.textContent="Paso "+(stepIndex+1)+" de "+questions.length;
  progress.style.width=((stepIndex+1)/questions.length*100)+"%";
+ progressWrap?.setAttribute("aria-valuemax",String(questions.length));
  progressWrap?.setAttribute("aria-valuenow",String(stepIndex+1));
  back.disabled=stepIndex===0;
  questionArea.innerHTML='<h3 id="question-title">'+q.title+'</h3><p id="question-help">'+q.help+'</p><div class="answers" role="group" aria-labelledby="question-title" aria-describedby="question-help">'+q.options.map(([label,value])=>'<button type="button" class="answer '+(current===value?"selected":"")+'" data-value="'+value+'" aria-pressed="'+(current===value)+'">'+label+'</button>').join("")+'<button type="button" class="answer answer-unknown '+(current==="unknown"?"selected":"")+'" data-value="unknown" aria-pressed="'+(current==="unknown")+'">No lo sé</button></div>';
@@ -77,16 +91,16 @@ function renderQuestion(){
  }));
 }
 const profiles=[
- {id:"MIN-001",name:"Cuarzo",luster:["vitreous"],streak:["light"],hardness:["not_nail"],fracture:["curved"],acid:["no"],why:"Brillo vítreo, raya clara y fractura concoidea; normalmente no se marca con la uña.",next:"Para distinguirlo de calcita, contrasta la dureza con una prueba profesional adecuada."},
- {id:"MIN-002",name:"Calcita",luster:["vitreous","pearly"],streak:["light"],hardness:["not_nail"],fracture:["planes"],acid:["yes"],why:"Puede presentar brillo vítreo o nacarado, raya clara y exfoliación romboédrica.",next:"La reacción con ácido diluido, realizada por personal cualificado, ayuda a distinguirla del cuarzo."},
- {id:"MIN-003",name:"Yeso",luster:["vitreous","pearly"],streak:["light"],hardness:["nail"],fracture:["planes","sheets"],acid:["no"],why:"Su baja dureza y exfoliación son compatibles con las observaciones.",next:"La marca de la uña es una pista orientativa; contrasta con exfoliación y referencias."},
- {id:"MIN-004",name:"Halita",luster:["vitreous"],streak:["light"],hardness:["nail"],fracture:["planes"],acid:["no"],why:"Brillo vítreo, raya clara y exfoliación cúbica pueden ser compatibles.",next:"La forma cúbica de la exfoliación la ayuda a diferenciar de yeso."},
- {id:"MIN-005",name:"Moscovita",luster:["pearly","vitreous"],streak:["light"],hardness:["nail"],fracture:["sheets"],acid:["no"],why:"La exfoliación basal en láminas y el brillo nacarado son pistas relevantes.",next:"Compara el color y aspecto de las láminas con biotita; no uses una sola propiedad."},
- {id:"MIN-006",name:"Biotita (grupo)",luster:["pearly","vitreous"],streak:["light","dark"],hardness:["nail","not_nail"],fracture:["sheets"],acid:["no"],why:"La exfoliación en láminas y el brillo nacarado son compatibles con una mica.",next:"Contrasta color, composición y referencias para diferenciarla de moscovita."}
+ {id:"MIN-001",name:"Cuarzo",luster:["vitreous"],streak:["light"],hardness:["not_nail"],fracture:["curved","irregular"],color:["colorless","white","gray","pink","purple","other"],transparency:["transparent","translucent","opaque"],habit:["prismatic","massive","granular"],magnetism:["no"],why:"Brillo vítreo y fractura concoidea pueden ser compatibles; el color y la transparencia son variables.",next:"Contrasta hábito, fractura y dureza observada con una ficha mineralógica fiable."},
+ {id:"MIN-002",name:"Calcita",luster:["vitreous","pearly"],streak:["light"],hardness:["not_nail"],fracture:["planes","irregular"],color:["colorless","white","gray","pink","other"],transparency:["transparent","translucent","opaque"],habit:["rhombohedral","massive","granular"],magnetism:["no"],why:"La exfoliación romboédrica y el brillo vítreo a nacarado son pistas útiles.",next:"Distingue calcita de otros carbonatos mediante referencias y análisis apropiados; no hagas pruebas químicas."},
+ {id:"MIN-003",name:"Yeso",luster:["vitreous","pearly"],streak:["light"],hardness:["nail"],fracture:["planes","sheets","irregular"],color:["colorless","white","gray","other"],transparency:["transparent","translucent","opaque"],habit:["fibrous","tabular","massive","other"],magnetism:["no"],why:"La baja dureza relativa y los hábitos fibrosos o tabulares pueden ser compatibles.",next:"Contrasta hábito, exfoliación y contexto geológico con una fuente especializada."},
+ {id:"MIN-004",name:"Halita",luster:["vitreous"],streak:["light"],hardness:["nail"],fracture:["planes","irregular"],color:["colorless","white","pink","other"],transparency:["transparent","translucent","opaque"],habit:["cubic","massive","granular"],magnetism:["no"],why:"La exfoliación cúbica, el brillo vítreo y el hábito cúbico pueden ser compatibles.",next:"No utilices el sabor como prueba. Contrasta la forma de exfoliación y el contexto evaporítico."},
+ {id:"MIN-005",name:"Moscovita",luster:["pearly","vitreous"],streak:["light"],hardness:["nail"],fracture:["sheets"],color:["colorless","white","gray","other"],transparency:["translucent","opaque"],habit:["laminar"],magnetism:["no"],why:"La exfoliación basal en láminas y el brillo nacarado son pistas relevantes.",next:"Compara el aspecto de las láminas con otras micas y revisa composición y referencias."},
+ {id:"MIN-006",name:"Biotita (grupo)",luster:["pearly","vitreous"],streak:["light","dark"],hardness:["nail","not_nail"],fracture:["sheets"],color:["dark","gray","other"],transparency:["opaque"],habit:["laminar"],magnetism:["no"],why:"La exfoliación en láminas, el brillo y el tono oscuro pueden ser compatibles con biotita.",next:"Contrasta color, composición y contexto; no la diferencies de otras micas por una sola pista."}
 ];
 function scoreMineral(mineral){
  let points=0,possible=0,matches=[],mismatches=[];
- const weights={luster:2,streak:1,hardness:2,fracture:3,acid:2};
+ const weights={luster:2,streak:1,hardness:1,fracture:2,color:1,transparency:1,habit:2,magnetism:2};
  for(const key of Object.keys(weights)){
   const value=answers[key];
   if(!value||value==="unknown")continue;
@@ -99,17 +113,25 @@ function scoreMineral(mineral){
 function showResult(){
  const known=Object.entries(answers).filter(([,v])=>v!=="unknown").length;
  const ranked=profiles.map(scoreMineral).filter(x=>x.possible>0).sort((a,b)=>b.points-a.points||b.ratio-a.ratio).slice(0,3);
- const level=x=>{const coverage=x.possible/10;return coverage>=.8&&x.ratio>=.75?"Coincidencia alta":coverage>=.4&&x.ratio>=.45?"Coincidencia media":"Coincidencia baja";};
- const describe=key=>({luster:"brillo",streak:"raya",hardness:"dureza observada",fracture:"rotura/exfoliación",acid:"reacción al ácido"}[key]||key);
+ const level=x=>{const coverage=x.possible/12;return coverage>=.7&&x.ratio>=.75?"Coincidencia relativa alta":coverage>=.35&&x.ratio>=.45?"Coincidencia relativa media":"Coincidencia relativa baja";};
+ const describe=key=>({luster:"brillo",streak:"raya",hardness:"dureza observada",fracture:"exfoliación o fractura",color:"color",transparency:"transparencia",habit:"hábito cristalino",magnetism:"magnetismo observado"}[key]||key);
  const summary=Object.entries(answers).map(([k,v])=>'<li><b>'+describe(k)+':</b> '+(answerLabels[k]?.[v]||"No lo sé")+'</li>').join("");
- const photoSummary=selectedPhotos.length?'<p><b>Documentación visual:</b> '+selectedPhotos.length+' fotografía(s) adjunta(s) localmente. No han sido analizadas por un modelo de visión.</p>':'<p><b>Documentación visual:</b> no se han añadido fotografías.</p>';
- questionArea.innerHTML='<div class="result-card"><span class="result-label">ORIENTACIÓN PRELIMINAR · '+known+'/5 PISTAS CONOCIDAS</span><h3>'+(known<2?"Faltan pistas para distinguir entre estas opciones":"Candidatos para contrastar")+'</h3><p>Coincidencias relativas con reglas orientativas; no son probabilidades ni una confirmación científica.</p>'+photoSummary+(ranked.length?'<div class="candidate-list">'+ranked.map(x=>'<article><b>'+x.name+'</b><strong>'+level(x)+'</strong><p><b>Coincide:</b> '+(x.matches.length?x.matches.map(describe).join(", "):"ninguna propiedad registrada")+'.</p><p><b>No coincide:</b> '+(x.mismatches.length?x.mismatches.map(describe).join(", "):"ninguna de las propiedades respondidas")+'.</p><p><b>Qué comprobar para distinguirlo:</b> '+x.next+'</p><small>'+x.why+'</small></article>').join("")+'</div>':"<p>No hay información suficiente para proponer candidatos.</p>")+'<details class="answer-summary" open><summary>Resumen de respuestas</summary><ul>'+summary+'</ul></details><p class="result-caution">Resultado orientativo; confirma con una fuente especializada. Si hay muchas respuestas desconocidas, faltan pistas para distinguir entre estas opciones. No realices pruebas químicas ni destructivas por tu cuenta.</p><div class="result-actions"><button type="button" class="btn ghost" id="edit-answers">EDITAR RESPUESTAS</button><button type="button" class="btn" id="try-again">VOLVER A EMPEZAR</button></div></div>';
+ let photoSummary=selectedPhotos.length?'<p><b>Fotografías:</b> '+selectedPhotos.length+' vista(s) guardadas temporalmente en este dispositivo.</p>':'<p><b>Fotografías:</b> no se han añadido imágenes.</p>';
+ if(lastVisualResult?.ranking?.length){
+  const bestVisual=lastVisualResult.ranking[0];
+  const conflict=ranked.length&&ranked[0].name!==bestVisual.name&&bestVisual.name!=="Otros / no clasificable";
+  photoSummary+='<p><b>Modelo visual experimental:</b> '+(bestVisual.name==="Otros / no clasificable"?"El modelo ha rechazado la imagen como clase no reconocida.":bestVisual.name+".")+' '+(conflict?"No coincide con el primer candidato del cuestionario; se muestran por separado y requieren revisión.":"La salida visual es solo una pista independiente, no una confirmación.")+'</p>';
+ }else if(selectedPhotos.length){
+  photoSummary+='<p>El modelo visual entrenado no está disponible en esta versión; las fotos no se han clasificado.</p>';
+ }
+ questionArea.innerHTML='<div class="result-card"><span class="result-label">ORIENTACIÓN PRELIMINAR · '+known+'/8 VARIABLES CONOCIDAS</span><h3>'+(known<3?"Faltan observaciones para comparar con criterio":"Candidatos para contrastar")+'</h3><p>La clasificación por propiedades es una regla orientativa de OQTHERA. No representa probabilidades ni una confirmación científica.</p>'+photoSummary+(ranked.length?'<div class="candidate-list">'+ranked.map(x=>'<article><b>'+x.name+'</b><strong>'+level(x)+'</strong><p><b>Coincide:</b> '+(x.matches.length?x.matches.map(describe).join(", "):"ninguna propiedad registrada")+'.</p><p><b>No coincide:</b> '+(x.mismatches.length?x.mismatches.map(describe).join(", "):"ninguna de las propiedades respondidas")+'.</p><p><b>Qué contrastar:</b> '+x.next+'</p><small>'+x.why+'</small></article>').join("")+'</div>':"<p>No hay información suficiente para proponer candidatos.</p>")+'<details class="answer-summary" open><summary>Resumen de observaciones</summary><ul>'+summary+'</ul></details><p class="result-caution">No realices pruebas químicas ni destructivas. El color y una fotografía aislada no bastan. Contrasta las propiedades con bibliografía especializada y solicita revisión experta cuando sea necesario.</p><div class="result-actions"><button type="button" class="btn ghost" id="edit-answers">EDITAR RESPUESTAS</button><button type="button" class="btn" id="try-again">VOLVER A EMPEZAR</button></div></div>';
  document.querySelector("#edit-answers")?.addEventListener("click",()=>{stepIndex=0;renderQuestion()});
  document.querySelector("#try-again")?.addEventListener("click",restart);
 }
+
 function clearPhotoPreviews(){previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];}
 function restart(){
- stepIndex=0;answers={};selectedPhotos=[];clearPhotoPreviews();
+ stepIndex=0;answers={};selectedPhotos=[];lastVisualResult=null;clearPhotoPreviews();
  const preview=document.querySelector("#photo-preview");
  if(preview)preview.textContent="Aún no has seleccionado imágenes.";
  const input=document.querySelector("#specimen-photos");if(input)input.value="";
@@ -228,6 +250,7 @@ async function runVisualAnalysis(){
  if(photoStatus)photoStatus.textContent="Analizando las fotografías localmente…";
  try{
   const result=await analyzeVisualPhotos(images);
+  lastVisualResult=result;
   renderVisualSuggestion(result);
   if(photoStatus)photoStatus.textContent="Análisis visual terminado. Es una sugerencia experimental, no una identificación definitiva.";
  }catch(error){
