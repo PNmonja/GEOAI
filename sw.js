@@ -3,28 +3,21 @@
    Los servicios externos (Pl@ntNet, Commons, fuentes web) no se simulan offline. */
 const CACHE_NAME = "oqthera-offline-v13";
 const APP_SHELL = [
-  "/GEOAI/",
-  "/GEOAI/index.html",
-  "/GEOAI/privacidad.html",
-  "/GEOAI/seguridad.html",
-  "/GEOAI/styles.css",
-  "/GEOAI/disciplinas.css",
-  "/GEOAI/botanica.css",
-  "/GEOAI/app.js",
-  "/GEOAI/commons-gallery.js",
-  "/GEOAI/mineral-images.js",
+  "/GEOAI/", "/GEOAI/index.html",
+  "/GEOAI/privacidad.html", "/GEOAI/seguridad.html", "/GEOAI/SECURITY.html",
+  "/GEOAI/styles.css", "/GEOAI/disciplinas.css", "/GEOAI/botanica.css",
+  "/GEOAI/app.js", "/GEOAI/commons-gallery.js", "/GEOAI/mineral-images.js",
+  "/GEOAI/botanica-interactiva.js", "/GEOAI/paleontologia-interactiva.js",
   "/GEOAI/manifest.webmanifest",
-  "/GEOAI/assets/oqthera-mark.svg",
-  "/GEOAI/assets/oqthera-app-icon.svg",
-  "/GEOAI/data/minerals.json",
-  "/GEOAI/data/mineral-classes.json",
-  "/GEOAI/botanica.html",
-  "/GEOAI/botanica-ia.html",
-  "/GEOAI/botanica-registro.html",
-  "/GEOAI/paleontologia.html",
-  "/GEOAI/paleontologia-archivo.html",
-  "/GEOAI/mineralogia.html",
-  "/GEOAI/rutas.html"
+  "/GEOAI/assets/oqthera-mark.svg", "/GEOAI/assets/oqthera-app-icon.svg",
+  "/GEOAI/assets/oqthera-emblem.svg",
+  "/GEOAI/data/minerals.json", "/GEOAI/data/mineral-classes.json",
+  "/GEOAI/botanica.html", "/GEOAI/botanica-ia.html",
+  "/GEOAI/botanica-registro.html", "/GEOAI/botanica-anatomia.html",
+  "/GEOAI/botanica-clasificacion.html", "/GEOAI/botanica-ecosistemas.html",
+  "/GEOAI/botanica-fichas.html", "/GEOAI/botanica-identificacion.html",
+  "/GEOAI/paleontologia.html", "/GEOAI/paleontologia-archivo.html",
+  "/GEOAI/mineralogia.html", "/GEOAI/rutas.html"
 ];
 
 self.addEventListener("install", event => {
