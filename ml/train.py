@@ -12,10 +12,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "image_manifest.csv"
 OUT = ROOT / "models"
-CLASSES = ["MIN-001", "MIN-002", "MIN-003", "MIN-004", "MIN-005", "MIN-006"]
+CLASSES = ["MIN-001", "MIN-002", "MIN-003", "MIN-004", "MIN-005", "MIN-006", "OTHER-000"]
 LABELS = {
     "MIN-001": "Cuarzo", "MIN-002": "Calcita", "MIN-003": "Yeso",
-    "MIN-004": "Halita", "MIN-005": "Moscovita", "MIN-006": "Biotita"
+    "MIN-004": "Halita", "MIN-005": "Moscovita", "MIN-006": "Biotita",
+    "OTHER-000": "Otros / no clasificable"
 }
 IMAGE_SIZE = (224, 224)
 BATCH_SIZE = 16
@@ -50,12 +51,12 @@ def load_rows():
         raise RuntimeError("No hay imágenes verificadas y particionadas. Recopila y revisa el dataset primero.")
     for split in ("train", "validation", "test"):
         present = {c for _, c, s, _ in valid if s == split}
-        if split != "test" and present != set(CLASSES):
-            raise RuntimeError(f"El conjunto {split} debe contener las seis clases; presentes: {sorted(present)}")
+        if present != set(CLASSES):
+            raise RuntimeError(f"El conjunto {split} debe contener las siete clases, incluida la clase de rechazo; presentes: {sorted(present)}")
     for class_id in CLASSES:
         n = len({sid for _, c, s, sid in valid if c == class_id and s == "train"})
-        if n < 5:
-            raise RuntimeError(f"Muy pocos ejemplares distintos para {LABELS[class_id]}: {n}. Se requieren al menos 5 para este ensayo.")
+        if n < 20:
+            raise RuntimeError(f"Muy pocos ejemplares distintos para {LABELS[class_id]}: {n}. Se requieren al menos 20 ejemplares de entrenamiento por clase para este ensayo.")
     return valid
 
 def main():
@@ -112,6 +113,30 @@ def main():
     matrix = confusion_matrix(y_true, y_pred, labels=list(range(len(CLASSES))))
     OUT.mkdir(exist_ok=True)
     model.save(OUT / "oqthera-mineral-experimental.keras")
+    try:
+        import tensorflowjs as tfjs
+        tfjs.converters.save_keras_model(model, ROOT / "modelo")
+        metadata = {
+            "tfjsVersion": tf.__version__,
+            "tmVersion": "2.4.10",
+            "packageVersion": "0.8.3",
+            "modelName": "OQTHERA Mineral Classifier",
+            "modelVersion": 1,
+            "labels": [LABELS[class_id] for class_id in CLASSES],
+            "imageSize": IMAGE_SIZE[0],
+            "userMetadata": {
+                "project": "OQTHERA",
+                "status": "experimental_not_for_diagnosis",
+                "abstentionClass": "Otros / no clasificable",
+                "requiresHumanReview": True,
+            },
+        }
+        (ROOT / "modelo" / "metadata.json").write_text(
+            json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print("Modelo y metadata TensorFlow.js exportados a modelo/ para la integración web.")
+    except ImportError:
+        print("TensorFlow.js Converter no está instalado; el modelo Keras se guardó, pero no se exportó para el navegador.")
     result = {
         "status": "experimental_not_for_diagnosis",
         "classes": LABELS,
@@ -119,7 +144,7 @@ def main():
         "test_specimens": len({r[3] for r in test_rows}),
         "classification_report": report,
         "confusion_matrix": matrix.tolist(),
-        "warning": "No calibrated confidence or out-of-scope rejection is implemented. Human review is required."
+        "warning": "The OTHER-000 rejection class is trained, but confidence is not calibrated and external validation is still required. Human review is mandatory."
     }
     (OUT / "evaluation.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))

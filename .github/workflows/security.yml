@@ -39,7 +39,10 @@ jobs:
           python -m pip install pip-audit bandit ruff pytest
 
       - name: Compile Python sources
-        run: python -m compileall -q gateway
+        run: python -m compileall -q gateway ml scripts
+
+      - name: Validate mineral image manifest schema
+        run: python scripts/validate_dataset.py
 
       - name: Run regression tests
         run: pytest -q gateway/tests
