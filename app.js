@@ -45,7 +45,7 @@ search?.addEventListener("input",renderSamples);
 filter?.addEventListener("change",renderSamples);
 loadCatalog();
 
-// Cuestionario OQTHERA: cinco pasos, respuestas opcionales y puntuación explicable.
+// Cuestionario OQTHERA: ocho variables opcionales y puntuación explicable.
 const questions=[
  {key:"luster",title:"¿Qué tipo de brillo observas?",help:"Describe cómo refleja la luz: metálico, vítreo, nacarado/sedoso o mate. No necesitas raspar la muestra.",options:[["Metálico","metallic"],["Vítreo","vitreous"],["Nacarado o sedoso","pearly"],["Mate o terroso","dull"]]},
  {key:"streak",title:"¿Qué color tiene la raya?",help:"Dato opcional: solo anota una raya ya observada en una placa adecuada. No es necesario realizar esta prueba.",options:[["Blanca o clara","light"],["Oscura","dark"],["Rojiza o parda rojiza","reddish"]]},
@@ -147,7 +147,7 @@ const photoPreview=document.querySelector("#photo-preview");
 const photoStatus=document.querySelector("#photo-status");
 const analyzeButton=document.querySelector("#analyze-specimen");
 photoInput?.addEventListener("change",()=>{
- clearPhotoPreviews();selectedPhotos=[];
+ clearPhotoPreviews();selectedPhotos=[];lastVisualResult=null;visualBox?.replaceChildren();
  const files=Array.from(photoInput.files||[]);
  if(files.length>3){photoStatus.textContent="Selecciona como máximo tres fotografías.";photoInput.value="";return;}
  for(const file of files){
