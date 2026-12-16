@@ -8,8 +8,9 @@ Read-only server-side gateway between the OQTHERA web app and the Mindat API.
 - `GET /health` health check
 - `GET /api/v1/minerals/search?q=quartz&size=8` Mindat geomaterial name search
 - `GET /api/v1/minerals/{mindat_id}` Mindat geomaterial detail
+- `POST /api/v1/botany/identify` multipart image proxy to Pl@ntNet (requires `PLANTNET_API_KEY`; accepts JPEG/PNG/WEBP up to 15 MB, project `all` or `europe`, organ allowlist). The browser never receives the API key.
 
-The browser never receives the Mindat token. This gateway deliberately exposes only two fixed read operations; it does not accept arbitrary upstream URLs, write requests, image downloads, or token values from clients.
+The browser never receives the Mindat token or Pl@ntNet API key. This gateway deliberately exposes only two fixed read operations; it does not accept arbitrary upstream URLs, write requests, image downloads, or token values from clients.
 
 ## Local run
 
@@ -28,6 +29,7 @@ pip install -r requirements.txt
 Set environment variables in your local terminal or a private environment file (never commit the real token):
 
 - `MINDAT_API_TOKEN`: token issued by Mindat, only after access and permitted use are confirmed.
+- `PLANTNET_API_KEY`: private Pl@ntNet API key used only by the server-side `/api/v1/botany/identify` proxy. Configure it as a Railway service variable; never commit it or put it in browser code.
 - `ALLOWED_ORIGINS`: comma-separated exact website origins. Default is `https://pnmonja.github.io`.
 
 Run:
