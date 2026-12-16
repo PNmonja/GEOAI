@@ -10,7 +10,7 @@ import argparse, csv, random, sys
 
 ROOT=Path(__file__).resolve().parents[1]
 CSV_PATH=ROOT/"data"/"image_manifest.csv"
-CLASSES={"MIN-001","MIN-002","MIN-003","MIN-004","MIN-005","MIN-006"}
+CLASSES={"MIN-001","MIN-002","MIN-003","MIN-004","MIN-005","MIN-006","OTHER-000"}
 
 def main():
     parser=argparse.ArgumentParser()
