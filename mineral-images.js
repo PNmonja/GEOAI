@@ -30,13 +30,13 @@
   "Granate (grupo)":["garnet crystal specimen","garnet mineral specimen"],
   "Turmalina (grupo)":["tourmaline crystal specimen","tourmaline mineral specimen"]
  };
- const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\\s+/g," ").trim();
- const norm=value=>clean(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+ const clean=value=>String(value||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
+ const norm=value=>clean(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
  const cacheKey=name=>"oqthera:mineral-image-v4:"+name.toLocaleLowerCase("es");
  const cacheRead=name=>{try{return JSON.parse(localStorage.getItem(cacheKey(name))||"null")}catch{return null}};
  const cacheWrite=(name,value)=>{try{localStorage.setItem(cacheKey(name),JSON.stringify(value))}catch{}};
  const allowed=license=>{
-  const v=String(license||"").toLowerCase().replace(/\\s+/g," ").trim();
+  const v=String(license||"").toLowerCase().replace(/\s+/g," ").trim();
   return v==="cc0"||v.startsWith("cc0 ")||v==="public domain"||v==="public domain mark"||/^cc by(?:-sa)? 4(?:\\.0)?$/.test(v)||/^cc by(?:-sa)? 3(?:\\.0)?$/.test(v)||/^cc by(?:-sa)? 2(?:\\.0)?$/.test(v);
  };
  const used=new Set(),resolved=new Map(),pending=new Map();
@@ -44,7 +44,7 @@
   const queries=searches[name]||[name+" mineral specimen"];
   const ignored=new Set(["specimen","crystal","mineral","minerals","rock","hand","photo","image"]);
   for(const query of queries){
-   const terms=query.split(/\\s+/).map(norm).filter(x=>x.length>3&&!ignored.has(x));
+   const terms=query.split(/\s+/).map(norm).filter(x=>x.length>3&&!ignored.has(x));
    const params=new URLSearchParams({action:"query",format:"json",origin:"*",generator:"search",gsrsearch:'filetype:bitmap "'+query+'"',gsrnamespace:"6",gsrlimit:"35",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1100"});
    const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString(),{headers:{"Api-User-Agent":"OQTHERA/0.1 (educational mineral reference catalogue)"}});
    if(!response.ok)continue;
