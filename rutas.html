@@ -541,34 +541,63 @@
 (async()=>{
  const used=new Set();
  const clean=v=>String(v||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
- const reusable=license=>/public domain|\bpd\b|cc0|cc by(?:-sa)?(?:\s|$)/i.test(String(license||""));
+ const norm=v=>clean(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ const allowed=license=>{
+  const v=String(license||"").toLowerCase().replace(/\s+/g," ").trim();
+  return v==="cc0"||v.startsWith("cc0 ")||v==="public domain"||v==="public domain mark"||/^cc by(?:-sa)? 4(?:\\.0)?$/.test(v)||/^cc by(?:-sa)? 3(?:\\.0)?$/.test(v)||/^cc by(?:-sa)? 2(?:\\.0)?$/.test(v);
+ };
  const cards=[...document.querySelectorAll(".regional-route-card[data-image-query]")];
  for(const card of document.querySelectorAll(".atlas-classified-card")){
-  const title=card.querySelector("h3")?.textContent?.trim()||"paisaje natural España";
+  const title=card.querySelector("h3")?.textContent?.trim()||"";
   const label=card.querySelector("small")?.textContent?.trim()||"";
-  const discipline=card.dataset.discipline||"geología";
-  card.dataset.imageQuery=[title,label,discipline,"Spain landscape"].join(" ");
+  const discipline=card.dataset.discipline||"";
+  card.dataset.imageQuery=[title,label,discipline].filter(Boolean).join(" ");
   const image=document.createElement("div");image.className="regional-route-image";image.setAttribute("aria-hidden","true");card.prepend(image);cards.push(card);
+ }
+ async function search(query,terms){
+  const p=new URLSearchParams({action:"query",format:"json",origin:"*",generator:"search",gsrsearch:"filetype:bitmap "+query,gsrnamespace:"6",gsrlimit:"35",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1100"});
+  const response=await fetch("https://commons.wikimedia.org/w/api.php?"+p.toString(),{headers:{"Api-User-Agent":"OQTHERA/0.1 (educational route image references)"}});
+  if(!response.ok)return null;
+  const data=await response.json();
+  const candidates=Object.values(data.query?.pages||{}).map(page=>{
+   const info=page.imageinfo?.[0],meta=info?.extmetadata||{};
+   const title=norm(page.title||"")+" "+norm(meta.ImageDescription?.value||"");
+   const score=terms.reduce((n,term)=>n+(title.includes(term)?(term.length>7?5:3):0),0);
+   return {page,info,meta,score,license:clean(meta.LicenseShortName?.value||"")};
+  }).filter(x=>x.info?.thumburl&&x.score>0&&allowed(x.license)&&!used.has(String(x.page.pageid)))
+   .sort((a,b)=>b.score-a.score);
+  return candidates[0]||null;
  }
  for(const card of cards){
   const target=card.querySelector(".regional-route-image");if(!target)continue;
-  const query=card.dataset.imageQuery||"Spain natural landscape";
+  const heading=card.querySelector("h4,h3")?.textContent?.trim()||"";
+  const query=card.dataset.imageQuery||heading;
+  const region=card.closest(".region-block")?.querySelector(".region-heading h3")?.textContent||"";
+  const attempts=[query,heading+" "+region,heading].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  const ignored=new Set(["spain","landscape","route","ruta","trail","natural","the","and","de","del","las","los","una","por","para","este","norte","sur","oeste"]);
+  const terms=attempts.join(" ").split(/\s+/).map(norm).filter(x=>x.length>3&&!ignored.has(x));
   try{
-   const p=new URLSearchParams({action:"query",format:"json",origin:"*",generator:"search",gsrsearch:"filetype:bitmap "+query,gsrnamespace:"6",gsrlimit:"25",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"1100"});
-   const r=await fetch("https://commons.wikimedia.org/w/api.php?"+p.toString());if(!r.ok)continue;
-   const d=await r.json();
-   const terms=query.toLowerCase().split(/\s+/).filter(x=>x.length>3&&!["spain","landscape","route","ruta","trail","natural","the","and"].includes(x));
-   const candidates=Object.values(d.query?.pages||{}).map(page=>{
-    const info=page.imageinfo?.[0],meta=info?.extmetadata||{},title=(page.title||"").toLowerCase();
-    const score=terms.reduce((n,t)=>n+(title.includes(t)?3:0),0);
-    return {page,info,meta,score,license:clean(meta.LicenseShortName?.value||"")};
-   }).filter(x=>x.info?.thumburl&&x.score>=3&&reusable(x.license)&&!used.has(x.page.pageid)).sort((a,b)=>b.score-a.score);
-   const item=candidates[0];if(!item)continue;used.add(item.page.pageid);
-   target.style.backgroundImage='linear-gradient(180deg,rgba(2,8,10,.02),rgba(2,8,10,.18)),url("'+item.info.thumburl.replace(/"/g,"")+'")';
+   let item=null;
+   for(const attempt of attempts){item=await search(attempt,terms);if(item)break;}
+   if(!item){
+    target.dataset.imageStatus="not-found";
+    target.setAttribute("aria-label","No se ha encontrado una fotografía reutilizable verificada para "+heading);
+    target.style.backgroundImage="linear-gradient(145deg,#17313b,#10221f)";
+    const note=document.createElement("span");note.className="route-image-pending";note.textContent="Fotografía pendiente de selección";target.append(note);
+    continue;
+   }
+   used.add(String(item.page.pageid));
+   target.style.backgroundImage='linear-gradient(180deg,rgba(2,8,10,.02),rgba(2,8,10,.2)),url("'+item.info.thumburl.replace(/"/g,"")+'")';
+   target.dataset.imageStatus="loaded";
+   target.setAttribute("aria-label","Fotografía de referencia para "+heading);
    const credit=document.createElement("a");credit.className="route-image-credit";credit.href=item.info.descriptionurl||"https://commons.wikimedia.org/";credit.target="_blank";credit.rel="noopener noreferrer";
    credit.textContent=clean(item.meta.Artist?.value||"Autoría no indicada")+" · "+item.license+" · Wikimedia Commons";
-   credit.setAttribute("aria-label","Crédito y licencia de la fotografía: "+credit.textContent);target.append(credit);
-  }catch(e){console.warn("OQTHERA route image unavailable",query,e)}
+   credit.setAttribute("aria-label","Abrir ficha original y licencia de la fotografía: "+credit.textContent);
+   target.append(credit);
+  }catch(error){
+   target.dataset.imageStatus="error";
+   console.warn("OQTHERA route image unavailable",heading,error);
+  }
  }
 })();
 </script>
