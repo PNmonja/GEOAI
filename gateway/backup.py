@@ -2,7 +2,7 @@ import argparse
 import os
 import sqlite3
 import stat
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 GATEWAY_DIR = Path(__file__).resolve().parent
@@ -18,7 +18,7 @@ def create_backup(database_path: Path, backup_dir: Path) -> Path:
     backup_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     if stat.S_IMODE(backup_dir.stat().st_mode) & 0o077:
         raise PermissionError("OQTHERA backup directory must not be accessible to group or other users (chmod 700).")
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     destination_path = backup_dir / f"oqthera-results-{timestamp}.sqlite3"
     temporary_path = destination_path.with_suffix(".tmp")
     source = sqlite3.connect(database_path, timeout=30)
@@ -37,9 +37,9 @@ def create_backup(database_path: Path, backup_dir: Path) -> Path:
         source.close()
     temporary_path.chmod(0o600)
     temporary_path.replace(destination_path)
-    cutoff = datetime.now(timezone.utc) - timedelta(days=BACKUP_RETENTION_DAYS)
+    cutoff = datetime.now(UTC) - timedelta(days=BACKUP_RETENTION_DAYS)
     for existing in backup_dir.glob("oqthera-results-*.sqlite3"):
-        modified = datetime.fromtimestamp(existing.stat().st_mtime, timezone.utc)
+        modified = datetime.fromtimestamp(existing.stat().st_mtime, UTC)
         if modified < cutoff:
             existing.unlink()
     return destination_path
