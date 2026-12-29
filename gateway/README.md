@@ -1,6 +1,6 @@
 # OQTHERA — servidor local
 
-Servidor autoalojado que entrega la web, mantiene una cola SQLite acotada y ejecuta los perfiles NOK IA (rocas/minerales) y MAR AI (plantas) con Ollama en la misma máquina. No requiere una plataforma de alojamiento externa, claves de IA en el navegador ni conexión a Internet durante la inferencia. Las búsquedas opcionales de Mindat siguen requiriendo su token y conexión.
+Servidor autoalojado que entrega la web, mantiene una cola SQLite acotada y ejecuta los perfiles NOK IA (rocas/minerales), MAR AI (plantas) y ULISES AI (fósiles) con Ollama en la misma máquina. No requiere una plataforma de alojamiento externa, claves de IA en el navegador ni conexión a Internet durante la inferencia. Las búsquedas opcionales de Mindat siguen requiriendo su token y conexión.
 
 ## Requisitos
 
@@ -46,14 +46,14 @@ El certificado debe ser válido para el nombre local que usarán los móviles; c
 `gateway/.env.example` documenta las variables. Las principales:
 
 - `OLLAMA_BASE_URL=http://127.0.0.1:11434`: Ollama local; no acepta un servicio remoto.
-- `OLLAMA_GEO_MODEL=gemma3:4b` y `OLLAMA_BOTANIC_MODEL=gemma3:4b`: modelos por perfil. Puedes usar modelos distintos ya instalados.
+- `OLLAMA_GEO_MODEL=gemma3:4b`, `OLLAMA_BOTANIC_MODEL=gemma3:4b` y `OLLAMA_FOSSIL_MODEL=gemma3:4b`: modelos por perfil. Puedes usar modelos distintos ya instalados.
 - `AI_WORKERS=1`: análisis simultáneos. Auméntalo solo si la memoria/GPU lo soportan.
 - `MAX_QUEUED_JOBS=256`: capacidad máxima en disco; llena la cola, el servidor responde con error controlado y no acepta más imágenes.
 - `MAX_AI_REQUESTS_PER_WINDOW=120`: solicitudes de imagen por minuto y dirección IP; los clientes que comparten IP también comparten el límite.
 - `OQTHERA_DATA_DIR`: directorio local para SQLite y fotografías temporales. Debe estar fuera de la carpeta pública y tener permisos restringidos.
 - `ALLOWED_ORIGINS`: orígenes HTTPS exactos permitidos si la web se sirve desde otro origen. La instalación recomendada sirve la web y API desde el mismo origen.
 
-NOK IA y MAR AI son perfiles de instrucciones, no dos modelos especializados entrenados por OQTHERA. Por defecto ambos usan Gemma 3 4B, un modelo general con visión. Los resultados son orientativos y requieren contraste humano.
+NOK IA, MAR AI y ULISES AI son perfiles de instrucciones, no modelos especializados entrenados por OQTHERA. Por defecto ambos usan Gemma 3 4B, un modelo general con visión. Los resultados son orientativos y requieren contraste humano.
 
 ## Cola, almacenamiento y concurrencia
 
