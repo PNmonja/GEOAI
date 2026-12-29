@@ -41,8 +41,8 @@ def test_root_reports_self_hosted_local_server():
     assert payload["service"] == "OQTHERA Local Server"
     assert payload["mode"] == "self-hosted-local"
     assert payload["ai_profiles"]["geo"]["name"] == "NOK IA"
-    assert payload["ai_profiles"]["botanic"]["name"] == "MAR AI"
-    assert payload["ai_profiles"]["fossil"]["name"] == "ULISES AI"
+    assert payload["ai_profiles"]["botanic"]["name"] == "TURK IA"
+    assert payload["ai_profiles"]["fossil"]["name"] == "ALEMÁN IA"
 
 
 def test_photo_identification_requires_ai_profile():
@@ -50,7 +50,7 @@ def test_photo_identification_requires_ai_profile():
         response = client.post("/api/v1/identify/photo", content=b"\xff\xd8\xfftest", headers={"Content-Type": "image/jpeg"})
 
     assert response.status_code == 422
-    assert response.json()["detail"] == "Select NOK IA, MAR AI, or ULISES AI."
+    assert response.json()["detail"] == "Select NOK IA, TURK IA, or ALEMÁN IA."
 
 
 def test_local_status_reports_installed_profiles(monkeypatch):
@@ -74,8 +74,8 @@ def test_local_status_reports_installed_profiles(monkeypatch):
     status = response.json()
     assert status["processing"] == "local"
     assert status["models"]["geo"]["aiName"] == "NOK IA"
-    assert status["models"]["botanic"]["aiName"] == "MAR AI"
-    assert status["models"]["fossil"]["aiName"] == "ULISES AI"
+    assert status["models"]["botanic"]["aiName"] == "TURK IA"
+    assert status["models"]["fossil"]["aiName"] == "ALEMÁN IA"
     assert status["models"]["geo"]["available"] is True
     assert status["queueCounts"] == {}
     assert status["diskFreeBytes"] > 0
