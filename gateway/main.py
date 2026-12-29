@@ -32,11 +32,12 @@ DATABASE_PATH = DATA_DIR / "oqthera.sqlite3"
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").strip().rstrip("/")
 OLLAMA_GEO_MODEL = os.getenv("OLLAMA_GEO_MODEL", "gemma3:4b").strip()
 OLLAMA_BOTANIC_MODEL = os.getenv("OLLAMA_BOTANIC_MODEL", "gemma3:4b").strip()
+OLLAMA_FOSSIL_MODEL = os.getenv("OLLAMA_FOSSIL_MODEL", "gemma3:4b").strip()
 ENVIRONMENT = os.getenv("ENVIRONMENT", "local").lower()
 IS_PRODUCTION = ENVIRONMENT == "production"
 APP_VERSION = "0.4.0"
-AI_LABELS = {"geo": "NOK IA", "botanic": "MAR AI"}
-AI_MODELS = {"geo": OLLAMA_GEO_MODEL, "botanic": OLLAMA_BOTANIC_MODEL}
+AI_LABELS = {"geo": "NOK IA", "botanic": "MAR AI", "fossil": "ULISES AI"}
+AI_MODELS = {"geo": OLLAMA_GEO_MODEL, "botanic": OLLAMA_BOTANIC_MODEL, "fossil": OLLAMA_FOSSIL_MODEL}
 IMAGE_TYPES = {
     "image/jpeg": (".jpg", b"\xff\xd8\xff"),
     "image/png": (".png", b"\x89PNG\r\n\x1a\n"),
@@ -70,7 +71,7 @@ _requests: dict[str, deque[float]] = defaultdict(deque)
 ollama_url = urlsplit(OLLAMA_BASE_URL)
 if ollama_url.scheme != "http" or ollama_url.hostname not in {"127.0.0.1", "localhost"} or ollama_url.path not in ("", "/") or ollama_url.query or ollama_url.fragment or ollama_url.username or ollama_url.password:
     raise RuntimeError("OLLAMA_BASE_URL must point to a local Ollama service on localhost.")
-if not re.fullmatch(r"[A-Za-z0-9._:-]{1,100}", OLLAMA_GEO_MODEL) or not re.fullmatch(r"[A-Za-z0-9._:-]{1,100}", OLLAMA_BOTANIC_MODEL):
+if any(not re.fullmatch(r"[A-Za-z0-9._:-]{1,100}", model) for model in AI_MODELS.values()):
     raise RuntimeError("Ollama model names contain unsupported characters.")
 if MAX_QUEUED_JOBS < 1 or MAX_QUEUED_JOBS > 1_024:
     raise RuntimeError("MAX_QUEUED_JOBS must be between 1 and 1024.")
@@ -374,7 +375,7 @@ def parse_identification(text: str) -> dict[str, Any]:
         result = json.loads(text)
     except (ValueError, TypeError):
         raise HTTPException(status_code=502, detail="The identification service returned an invalid result.")
-    categories = {"plant", "rock_or_mineral", "not_natural", "uncertain"}
+    categories = {"plant", "rock_or_mineral", "fossil", "not_natural", "uncertain"}
     confidence_levels = {"low", "medium", "high"}
     if not isinstance(result, dict) or result.get("category") not in categories:
         raise HTTPException(status_code=502, detail="The identification service returned an invalid result.")
@@ -507,14 +508,16 @@ async def get_ollama_status(request: Request) -> dict[str, Any]:
 
 
 def vision_prompt(ai_type: str) -> str:
-    scope = (
-        "Identify the visible rock or mineral, using a broad rock group when species-level identification is not supported."
-        if ai_type == "geo"
-        else "Identify the visible plant, using a broad plant group or genus when species-level identification is not supported."
-    )
+    if ai_type == "geo":
+        scope = "Identify the visible rock or mineral, using a broad rock group when species-level identification is not supported."
+    elif ai_type == "botanic":
+        scope = "Identify the visible plant, using a broad plant group or genus when species-level identification is not supported."
+    else:
+        scope = ("Identify the visible fossil cautiously. Distinguish body fossils from trace fossils; describe only visible morphology and preservation. "
+                 "Do not infer geological age, locality, provenance, authenticity, or legal status from appearance alone.")
     return (
         f"{scope} Reply only with valid JSON in Spanish using exactly these fields: "
-        "category (plant, rock_or_mineral, not_natural, or uncertain), name, scientificName, confidence "
+        "category (plant, rock_or_mineral, fossil, not_natural, or uncertain), name, scientificName, confidence "
         "(low, medium, or high), visualEvidence (array with at most five visible clues), alternatives "
         "(array with at most three plausible alternatives), caveat. Never invent a species or mineral. "
         "Use uncertain and low confidence when the photo is ambiguous or lacks diagnostic detail. "
@@ -671,7 +674,7 @@ async def health():
 async def identify_photo(request: Request):
     ai_type = request.headers.get("x-oqthera-ai", "").strip().lower()
     if ai_type not in AI_LABELS:
-        raise HTTPException(status_code=422, detail="Select NOK IA or MAR AI.")
+        raise HTTPException(status_code=422, detail="Select NOK IA, MAR AI, or ULISES AI.")
     mime_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
     if mime_type not in IMAGE_TYPES:
         raise HTTPException(status_code=415, detail="Use a JPEG, PNG, or WebP image.")
