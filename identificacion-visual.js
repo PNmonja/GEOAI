@@ -164,7 +164,7 @@ function renderOfflineHistory() {
       const button = document.createElement("button");
       button.type = "button";
       const aiType = entry.key.slice(CACHE_PREFIX.length).split(":", 1)[0];
-      const aiName = aiType === "geo" ? "NOK IA" : "MAR AI";
+      const aiName = ({geo: "NOK IA", botanic: "MAR AI", fossil: "ULISES AI"})[aiType] || "OQTHERA IA";
       button.textContent = `${entry.result.aiName || aiName} · ${entry.result.result?.name || "Identificación"}`;
       const date = document.createElement("small");
       date.textContent = new Date(entry.savedAt).toLocaleString();
@@ -234,11 +234,11 @@ function renderResult(payload) {
   card.className = "result-card";
   const category = document.createElement("span");
   category.className = "eyebrow";
-  category.textContent = ({plant: "PLANTA", rock_or_mineral: "ROCA O MINERAL", not_natural: "FUERA DE CATEGORÍA", uncertain: "NO CONCLUYENTE"})[result.category] || "RESULTADO";
+  category.textContent = ({plant: "PLANTA", rock_or_mineral: "ROCA O MINERAL", fossil: "FÓSIL", not_natural: "FUERA DE CATEGORÍA", uncertain: "NO CONCLUYENTE"})[result.category] || "RESULTADO";
   const title = document.createElement("h2");
   title.textContent = result.name || "Sin identificación concreta";
   const model = document.createElement("p");
-  model.textContent = `${payload.aiName || (selectedAI === "geo" ? "NOK IA" : "MAR AI")} · ${payload.model || "modelo local"} · Procesamiento local`;
+  model.textContent = `${payload.aiName || ({geo: "NOK IA", botanic: "MAR AI", fossil: "ULISES AI"})[selectedAI]} · ${payload.model || "modelo local"} · Procesamiento local`;
   const scientificName = document.createElement("p");
   scientificName.textContent = result.scientificName ? "Nombre científico o técnico: " + result.scientificName : "";
   const confidence = document.createElement("span");
@@ -265,7 +265,7 @@ document.querySelectorAll(".ai-option[data-ai]").forEach(button => {
     document.querySelectorAll(".ai-option[data-ai]").forEach(option => {
       option.setAttribute("aria-pressed", String(option === button));
     });
-    status.textContent = `Modelo seleccionado: ${selectedAI === "geo" ? "NOK IA" : "MAR AI"}.`;
+    status.textContent = `Modelo seleccionado: ${({geo: "NOK IA", botanic: "MAR AI", fossil: "ULISES AI"})[selectedAI]}.`;
   });
 });
 clearButton.addEventListener("click", () => {
@@ -386,9 +386,9 @@ async function refreshLocalStatus() {
     serverStatus.textContent = aiStatus.online
       ? `Servidor local disponible · ${aiStatus.queueDepth}/${aiStatus.queueLimit} tareas en cola · ${aiStatus.workers} trabajador(es) de IA · sin nube`
       : "Servidor local disponible, pero Ollama está desconectado. Se pueden consultar resultados guardados.";
-    for (const aiType of ["geo", "botanic"]) {
+    for (const aiType of ["geo", "botanic", "fossil"]) {
       const model = aiStatus.models?.[aiType];
-      const label = aiType === "geo" ? "geo-model" : "botanic-model";
+      const label = `${aiType}-model`;
       document.getElementById(label).textContent = model
         ? `${model.model} · ${model.available ? "disponible offline" : "falta instalar"}`
         : "Estado no disponible";
@@ -397,6 +397,7 @@ async function refreshLocalStatus() {
     serverStatus.textContent = "No se puede contactar con el servidor local. Los resultados guardados en este dispositivo siguen disponibles.";
     document.getElementById("geo-model").textContent = "servidor offline";
     document.getElementById("botanic-model").textContent = "servidor offline";
+    document.getElementById("fossil-model").textContent = "servidor offline";
   }
 }
 
