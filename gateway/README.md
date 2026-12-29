@@ -1,6 +1,6 @@
 # OQTHERA — servidor local
 
-Servidor autoalojado que entrega la web, mantiene una cola SQLite acotada y ejecuta los perfiles NOK IA (rocas/minerales), MAR AI (plantas) y ULISES AI (fósiles) con Ollama en la misma máquina. No requiere una plataforma de alojamiento externa, claves de IA en el navegador ni conexión a Internet durante la inferencia. Las búsquedas opcionales de Mindat siguen requiriendo su token y conexión.
+Servidor autoalojado que entrega la web, mantiene una cola SQLite acotada y ejecuta los perfiles NOK IA (rocas/minerales), TURK IA (plantas) y ALEMÁN IA (fósiles) con Ollama en la misma máquina. No requiere una plataforma de alojamiento externa, claves de IA en el navegador ni conexión a Internet durante la inferencia. Las búsquedas opcionales de Mindat siguen requiriendo su token y conexión.
 
 ## Requisitos
 
@@ -53,7 +53,7 @@ El certificado debe ser válido para el nombre local que usarán los móviles; c
 - `OQTHERA_DATA_DIR`: directorio local para SQLite y fotografías temporales. Debe estar fuera de la carpeta pública y tener permisos restringidos.
 - `ALLOWED_ORIGINS`: orígenes HTTPS exactos permitidos si la web se sirve desde otro origen. La instalación recomendada sirve la web y API desde el mismo origen.
 
-NOK IA, MAR AI y ULISES AI son perfiles de instrucciones, no modelos especializados entrenados por OQTHERA. Por defecto ambos usan Gemma 3 4B, un modelo general con visión. Los resultados son orientativos y requieren contraste humano.
+NOK IA, TURK IA y ALEMÁN IA son perfiles de instrucciones, no modelos especializados entrenados por OQTHERA. Por defecto los tres perfiles usan Gemma 3 4B, un modelo general con visión. Los resultados son orientativos y requieren contraste humano.
 
 ## Cola, almacenamiento y concurrencia
 
