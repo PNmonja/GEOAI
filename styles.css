@@ -299,3 +299,56 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .top .brand small { font-size: 7px; letter-spacing: 1.2px; }
   .top .brand-logo { width: 32px; height: 32px; flex-basis: 32px; }
 }
+
+
+/* Ajustes de portada y navegación móvil: evitar recortes y desbordamientos. */
+@media (max-width: 800px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+  .top { width: 100%; max-width: 100%; }
+  .top .brand { flex: 1 1 auto; overflow: hidden; }
+  .top .brand span { min-width: 0; }
+  .top nav.nav-open { max-height: min(70dvh, 520px); }
+  .hero {
+    width: 100%;
+    min-height: 0;
+    padding: clamp(30px, 7vw, 54px) 18px 38px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .hero-copy, .hero-art { min-width: 0; }
+  .hero h1 { font-size: clamp(2rem, 8.5vw, 3.5rem); line-height: 1.12; overflow-wrap: anywhere; }
+  .hero h1 br { display: none; }
+  .hero-copy > p { font-size: 14px; }
+  .hero-art { height: clamp(220px, 62vw, 330px); }
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 20px 18px;
+  }
+  .principles > div { min-width: 0; }
+  .principles > p { grid-column: 1 / -1; margin: 4px 0 0; }
+  .section { padding: 54px 18px; }
+  .entry-grid { grid-template-columns: minmax(0, 1fr); }
+  .entry-card { min-width: 0; min-height: 245px; }
+  .identify-section {
+    padding: 48px 18px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .analysis-tools, .lab-panel, .photo-panel { min-width: 0; width: 100%; }
+  .catalog-tools { grid-template-columns: minmax(0, 1fr); }
+  .catalog-tools input, .catalog-tools select { width: 100%; min-width: 0; }
+  .field-panel { grid-template-columns: minmax(0, 1fr); }
+  .hero-actions { display: flex; flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; text-align: center; white-space: normal; }
+}
+@media (max-width: 380px) {
+  .top { gap: 8px; padding-inline: 10px; }
+  .top .brand { font-size: 13px; letter-spacing: .7px; }
+  .top .brand small { font-size: 6px; letter-spacing: .8px; }
+  .top #menu { flex-basis: 42px; width: 42px; height: 42px; }
+  .principles { grid-template-columns: minmax(0, 1fr); }
+  .principles > p { grid-column: auto; }
+  .hero { padding-inline: 14px; }
+  .section, .identify-section { padding-inline: 14px; }
+}
