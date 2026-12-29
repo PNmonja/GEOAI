@@ -295,11 +295,24 @@ analyzeButton?.addEventListener("click",async()=>{
 // Navegación móvil accesible.
 const menu=document.querySelector("#menu");
 const nav=document.querySelector("#main-nav");
-menu?.addEventListener("click",()=>{
- const open=nav.classList.toggle("nav-open");
- menu.setAttribute("aria-expanded",String(open));
+function setMenuOpen(open) {
+ if (!menu || !nav) return;
+ nav.classList.toggle("nav-open", open);
+ menu.setAttribute("aria-expanded", String(open));
+ menu.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+}
+menu?.addEventListener("click",()=>setMenuOpen(!nav?.classList.contains("nav-open")));
+nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenuOpen(false)));
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape" && nav?.classList.contains("nav-open")) {
+  setMenuOpen(false);
+  menu?.focus();
+ }
 });
-nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("nav-open");menu?.setAttribute("aria-expanded","false")}));
+document.addEventListener("click",event=>{
+ if(!nav?.classList.contains("nav-open")) return;
+ if(event.target instanceof Node && !nav.contains(event.target) && !menu?.contains(event.target)) setMenuOpen(false);
+});
 
 
 // FIELD EXPLORER — geolocation is requested only after explicit user action.
