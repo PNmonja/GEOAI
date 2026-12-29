@@ -3,8 +3,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from fastapi.testclient import TestClient
 import pytest
+from fastapi.testclient import TestClient
 
 # Ensure gateway/ is importable whether pytest runs from the repository root
 # or from inside the gateway directory.
