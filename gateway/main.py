@@ -36,7 +36,7 @@ OLLAMA_FOSSIL_MODEL = os.getenv("OLLAMA_FOSSIL_MODEL", "gemma3:4b").strip()
 ENVIRONMENT = os.getenv("ENVIRONMENT", "local").lower()
 IS_PRODUCTION = ENVIRONMENT == "production"
 APP_VERSION = "0.4.0"
-AI_LABELS = {"geo": "NOK IA", "botanic": "MAR AI", "fossil": "ULISES AI"}
+AI_LABELS = {"geo": "NOK IA", "botanic": "TURK IA", "fossil": "ALEMÁN IA"}
 AI_MODELS = {"geo": OLLAMA_GEO_MODEL, "botanic": OLLAMA_BOTANIC_MODEL, "fossil": OLLAMA_FOSSIL_MODEL}
 IMAGE_TYPES = {
     "image/jpeg": (".jpg", b"\xff\xd8\xff"),
@@ -674,7 +674,7 @@ async def health():
 async def identify_photo(request: Request):
     ai_type = request.headers.get("x-oqthera-ai", "").strip().lower()
     if ai_type not in AI_LABELS:
-        raise HTTPException(status_code=422, detail="Select NOK IA, MAR AI, or ULISES AI.")
+        raise HTTPException(status_code=422, detail="Select NOK IA, TURK IA, or ALEMÁN IA.")
     mime_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
     if mime_type not in IMAGE_TYPES:
         raise HTTPException(status_code=415, detail="Use a JPEG, PNG, or WebP image.")
