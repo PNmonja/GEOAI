@@ -164,7 +164,7 @@ function renderOfflineHistory() {
       const button = document.createElement("button");
       button.type = "button";
       const aiType = entry.key.slice(CACHE_PREFIX.length).split(":", 1)[0];
-      const aiName = ({geo: "NOK IA", botanic: "MAR AI", fossil: "ULISES AI"})[aiType] || "OQTHERA IA";
+      const aiName = ({geo: "NOK IA", botanic: "TURK IA", fossil: "ALEMÁN IA"})[aiType] || "OQTHERA IA";
       button.textContent = `${entry.result.aiName || aiName} · ${entry.result.result?.name || "Identificación"}`;
       const date = document.createElement("small");
       date.textContent = new Date(entry.savedAt).toLocaleString();
@@ -238,7 +238,7 @@ function renderResult(payload) {
   const title = document.createElement("h2");
   title.textContent = result.name || "Sin identificación concreta";
   const model = document.createElement("p");
-  model.textContent = `${payload.aiName || ({geo: "NOK IA", botanic: "MAR AI", fossil: "ULISES AI"})[selectedAI]} · ${payload.model || "modelo local"} · Procesamiento local`;
+  model.textContent = `${payload.aiName || ({geo: "NOK IA", botanic: "TURK IA", fossil: "ALEMÁN IA"})[selectedAI]} · ${payload.model || "modelo local"} · Procesamiento local`;
   const scientificName = document.createElement("p");
   scientificName.textContent = result.scientificName ? "Nombre científico o técnico: " + result.scientificName : "";
   const confidence = document.createElement("span");
@@ -265,7 +265,7 @@ document.querySelectorAll(".ai-option[data-ai]").forEach(button => {
     document.querySelectorAll(".ai-option[data-ai]").forEach(option => {
       option.setAttribute("aria-pressed", String(option === button));
     });
-    status.textContent = `Modelo seleccionado: ${({geo: "NOK IA", botanic: "MAR AI", fossil: "ULISES AI"})[selectedAI]}.`;
+    status.textContent = `Modelo seleccionado: ${({geo: "NOK IA", botanic: "TURK IA", fossil: "ALEMÁN IA"})[selectedAI]}.`;
   });
 });
 clearButton.addEventListener("click", () => {
@@ -321,7 +321,7 @@ identifyButton.addEventListener("click", async () => {
       }
     }
     if (!base) throw new Error("El servidor local no está configurado para esta página.");
-    status.textContent = `Enviando a ${aiType === "geo" ? "NOK IA" : "MAR AI"} en el servidor local…`;
+    status.textContent = `Enviando a ${({geo: "NOK IA", botanic: "TURK IA", fossil: "ALEMÁN IA"})[aiType]} en el servidor local…`;
     const response = await fetch(base + "/api/v1/identify/photo", {
       method: "POST",
       headers: {"Content-Type": file.type, "X-OQTHERA-AI": aiType},
