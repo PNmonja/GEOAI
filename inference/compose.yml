@@ -1,0 +1,25 @@
+services:
+  oqthera-inference:
+    build:
+      context: ..
+      dockerfile: inference/Dockerfile
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      OQTHERA_MINERALS_MODEL: /app/inference/models/minerals.onnx
+      OQTHERA_PLANTS_MODEL: /app/inference/models/plants.onnx
+      OQTHERA_MAX_UPLOAD_BYTES: "8388608"
+      OQTHERA_MAX_PIXELS: "20000000"
+      OQTHERA_MAX_CONCURRENT: "2"
+      OQTHERA_QUEUE_WAIT_SECONDS: "0.15"
+      OMP_NUM_THREADS: "2"
+    volumes:
+      - ./models:/app/inference/models:ro
+    mem_limit: 2g
+    cpus: 2.0
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
