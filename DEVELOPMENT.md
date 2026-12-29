@@ -4,7 +4,7 @@
 - Sitio web estático publicado con GitHub Pages.
 - Catálogo propio servido como JSON versionado en `data/minerals.json` (`/data/minerals.json`); no consulta Mindat ni otra API externa en tiempo de ejecución.
 - Catálogo educativo inicial y guía de propiedades basada en reglas.
-- La guía no es un modelo de IA visual y no analiza imágenes.
+- La identificación visual se procesa localmente en el servidor OQTHERA con Ollama y un modelo de visión descargado antes del uso offline. NOK IA y MAR AI son perfiles de análisis; el modelo base no está entrenado por OQTHERA.
 - Protocolo de dataset y manifiesto CSV preparados.
 - No hay todavía imágenes registradas, modelo entrenado ni métricas.
 - La conexión/API de Mindat queda expresamente fuera de este trabajo hasta decidir condiciones y permisos.
@@ -38,6 +38,9 @@ Los scripts ayudan a detectar errores de organización, pero no certifican la id
 - `ml/train.py`: pipeline experimental de transfer learning con MobileNetV2; requiere imágenes locales revisadas y particionadas.
 - `requirements-ml.txt`: dependencias para el entrenamiento.
 - `ml/README.md`: instrucciones y límites del experimento.
+- `identificacion-visual.html`, `identificacion-visual.js`: experiencia de identificación por foto.
+- `gateway-config.js`: usa el mismo origen del servidor local; no debe contener secretos.
+- `gateway/main.py`: sirve la web, valida y guarda temporalmente imágenes, gestiona la cola SQLite y ejecuta tareas con Ollama.
 
 La API de Commons expone metadatos de cada archivo, pero la licencia debe comprobarse en su página original; los archivos pueden tener condiciones distintas. El buscador no descarga ni incorpora imágenes automáticamente al entrenamiento.
 
@@ -48,3 +51,11 @@ La API de Commons expone metadatos de cada archivo, pero la licencia debe compro
 - `review_status=pending` significa que la ficha todavía no ha superado una auditoría documental. No debe mostrarse como dato verificado.
 - GitHub Pages sirve archivos estáticos: esto es una API de lectura estática, no un servidor dinámico. Para búsquedas avanzadas, autenticación, escritura o límites por usuario hará falta un backend propio.
 - No se necesita clave de Mindat y no se realizan peticiones a Mindat desde la aplicación. Las fuentes externas podrán consultarse manualmente para documentar y verificar cada ficha, respetando licencias y atribución.
+
+## Identificación por foto
+- La página selecciona NOK IA (rocas/minerales) o MAR AI (plantas) y pide solo una fotografía.
+- El navegador previsualiza la foto. El servidor local la guarda solo mientras está en cola, la procesa con Ollama y elimina el archivo al terminar; el resultado queda en SQLite hasta 30 días.
+- El navegador puede guardar hasta 50 resultados (sin imágenes) durante 30 días para consultarlos offline en ese dispositivo.
+- La cola admite hasta 256 tareas por defecto y devuelve un error controlado al llenarse. Uvicorn puede mantener más de 100 conexiones ligeras; el número de análisis por minuto depende del hardware y de la configuración de Ollama.
+- El modelo predeterminado es Gemma 3 4B (visión), descargado una vez con Ollama. Tras instalarlo, el análisis no necesita Internet, pero sí conexión al servidor local.
+- La respuesta es una sugerencia visual, no una identificación científica validada. El clasificador experimental local de minerales sigue desactivado sin datos revisados.

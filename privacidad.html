@@ -96,14 +96,15 @@
 
     <section class="privacy-section">
       <h2>5. Fotografías y análisis visual</h2>
-      <p>En la herramienta de identificación, las fotografías seleccionadas se muestran mediante una previsualización local. El código revisado utiliza direcciones temporales del navegador para mostrar los archivos y ejecuta la predicción visual en el propio navegador con un modelo descargado desde el directorio del proyecto.</p>
+      <p>La identificación por foto muestra primero una previsualización local. Al iniciar el análisis, la fotografía se envía al servidor propio OQTHERA, que la procesa con Ollama y un modelo de visión instalado localmente. El gateway envía la imagen únicamente a Ollama en el propio servidor, no a proveedores remotos de IA. NOK IA y MAR AI son perfiles de análisis; por defecto pueden compartir el modelo local Gemma 3 4B y no son modelos especializados entrenados con el conjunto de OQTHERA.</p>
       <ul>
-        <li>El código revisado no contiene una función que suba esas fotografías a un servidor.</li>
-        <li>Las imágenes seleccionadas se mantienen en el contexto de la página mientras se utilizan; no se ha identificado una cuenta ni un archivo remoto asociado al usuario.</li>
-        <li>Antes de publicar una versión con procesamiento remoto o entrenamiento, deberá informarse de los destinatarios, finalidad, base jurídica y conservación.</li>
+        <li>La imagen se conserva temporalmente mientras la tarea está en cola o en proceso. El servidor intenta eliminarla al terminar y vuelve a limpiar archivos temporales huérfanos al iniciar y periódicamente. Si el servidor se reinicia durante una tarea, esta se reintenta con la copia temporal; un fallo del disco o de permisos puede impedir la eliminación inmediata.</li>
+        <li>El servidor conserva el resultado y el estado de la tarea durante un máximo de 30 días; no conserva la fotografía terminada.</li>
+        <li>El navegador puede guardar hasta 50 resultados (sin la fotografía) por un máximo de 30 días para consultarlos offline. Se pueden borrar desde el botón de la herramienta o desde los datos del sitio.</li>
+        <li>La solicitud puede generar registros técnicos del servidor, como dirección IP, ruta, estado y duración; no se registran intencionadamente el contenido de la imagen ni el resultado.</li>
         <li>Se recomienda no seleccionar fotografías que incluyan rostros, matrículas, documentos, domicilios u otros datos personales innecesarios.</li>
       </ul>
-      <p>Esta descripción se refiere al código de la versión revisada y deberá comprobarse de nuevo si cambia el modelo o el método de análisis.</p>
+      <p>La inferencia no necesita Internet una vez instalados los modelos, pero el dispositivo debe poder conectar con el servidor OQTHERA local. La consulta de un resultado previamente guardado en el mismo dispositivo sí funciona sin conexión al servidor.</p>
     </section>
 
     <section class="privacy-section">
@@ -111,7 +112,8 @@
       <p>La versión revisada puede realizar conexiones con proveedores externos para cargar recursos o consultar imágenes. Esos proveedores pueden recibir la dirección IP y datos técnicos de la conexión, además de la información necesaria para atender la solicitud.</p>
       <ul>
         <li><a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts ↗</a>: tipografías utilizadas en la página principal.</li>
-        <li><a href="https://www.jsdelivr.com/" target="_blank" rel="noopener noreferrer">jsDelivr ↗</a>: bibliotecas JavaScript TensorFlow.js y Teachable Machine utilizadas por la herramienta visual.</li>
+        <li><a href="https://www.jsdelivr.com/" target="_blank" rel="noopener noreferrer">jsDelivr ↗</a>: biblioteca JavaScript TensorFlow.js de la herramienta experimental de mineralogía.</li>
+        <li>Servidor local OQTHERA y Ollama: análisis de imágenes con modelos descargados previamente y ejecutados en el propio servidor, sin transmisión a un proveedor de IA remoto.</li>
         <li><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons ↗</a>: consultas de búsqueda de archivos y carga de imágenes o miniaturas cuando se utilizan las funciones visuales.</li>
         <li><a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a>: alojamiento estático del sitio.</li>
       </ul>
@@ -134,12 +136,13 @@
     <section class="privacy-section">
       <h2>9. Conservación</h2>
       <ul>
-        <li>Las fotografías seleccionadas para la previsualización se utilizan en la sesión de la página; no se ha identificado una subida al servidor.</li>
+        <li>Las imágenes en cola se almacenan temporalmente en el servidor local y se eliminan al finalizar; el servidor guarda el estado y resultado hasta 30 días.</li>
+        <li>El navegador conserva hasta 50 resultados recientes sin la foto durante un máximo de 30 días; se pueden borrar manualmente.</li>
         <li>Las referencias de imágenes guardadas en el almacenamiento local permanecen en el navegador hasta que se sustituyan o se borren los datos del sitio.</li>
         <li>La caché sin conexión permanece en el dispositivo hasta que se actualice o elimine desde el navegador o mediante una nueva versión de la aplicación.</li>
         <li>Los registros técnicos del alojamiento, si existen, se rigen por las condiciones y plazos del proveedor; están pendientes de verificación.</li>
       </ul>
-      <p>No se fija un plazo de conservación de datos personales en servidores de OQTHERA porque, en el código revisado, no se ha identificado un sistema propio de cuentas o almacenamiento remoto de datos personales.</p>
+      <p>Las copias de seguridad del servidor pueden contener los resultados almacenados, pero no incluyen fotografías terminadas. Protege el directorio de datos y las copias con permisos adecuados.</p>
     </section>
 
     <section class="privacy-section">
@@ -184,7 +187,7 @@
         <li>Revisar las condiciones de GitHub Pages, Google Fonts, jsDelivr y Wikimedia Commons.</li>
         <li>Comprobar cookies, almacenamiento y solicitudes de red en todos los apartados de la web.</li>
         <li>Confirmar que el comportamiento de fotografías y ubicación coincide con esta descripción.</li>
-        <li>Actualizar el aviso antes de activar cuentas, formularios, analítica, publicidad o procesamiento remoto.</li>
+        <li>Confirmar el responsable, la red local y las medidas de protección del servidor y sus copias de seguridad antes de compartir el acceso.</li>
       </ul>
       <p>Este documento no constituye una certificación de cumplimiento normativo ni sustituye una revisión jurídica y técnica.</p>
     </section>

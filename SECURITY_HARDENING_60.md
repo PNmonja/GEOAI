@@ -6,12 +6,12 @@ Este documento es un plan técnico y un registro de estado. No es una certificac
 
 | Nº | Control | Estado |
 |---:|---|---|
-| 01 | Mantener el proxy en modo de solo lectura | Implementado |
+| 01 | Limitar las consultas de Mindat a operaciones de solo lectura | Implementado |
 | 02 | Exponer únicamente rutas upstream fijas | Implementado |
 | 03 | No aceptar URLs upstream arbitrarias | Implementado |
-| 04 | Mantener el token de Mindat exclusivamente en variables privadas | Implementado en el diseño; revisar Railway |
+| 04 | Mantener el token opcional de Mindat exclusivamente en variables privadas | Implementado en el diseño |
 | 05 | CORS con orígenes HTTPS exactos, sin comodín | Implementado |
-| 06 | Métodos HTTP limitados a GET | Implementado |
+| 06 | Métodos HTTP limitados a GET para Mindat; POST de imagen validado para cola local | Implementado |
 | 07 | Cabeceras HTTP de seguridad | Implementado |
 | 08 | Desactivar Swagger, ReDoc y OpenAPI en producción | Implementado según entorno |
 | 09 | Desactivar modo debug | Implementado |
@@ -34,12 +34,12 @@ Este documento es un plan técnico y un registro de estado. No es una certificac
 | 26 | Limitar cabeceras CORS permitidas | Implementado |
 | 27 | Respuesta de salud separada de las rutas de datos | Implementado |
 | 28 | Versionado del servicio | Implementado |
-| 29 | Protección distribuida de tasa mediante Redis o servicio equivalente | Pendiente |
+| 29 | Cola persistente SQLite y límite de trabajos del servidor autoalojado | Implementado; no distribuido |
 | 30 | Pruebas automatizadas de seguridad y regresión en CI | Pendiente |
 
 ## Bloque B — Defensa frente a malware y amenazas (controles 31–60)
 
-Estas medidas se aplican a los archivos, dependencias, código y procesos que realmente formen parte del servicio. El proxy actual no admite subidas de archivos ni ejecuta programas enviados por visitantes; por ello, no se debe afirmar que existe un antivirus de archivos activo hasta integrar y probar uno.
+Estas medidas se aplican a los archivos, dependencias, código y procesos que realmente formen parte del servicio. Las imágenes se escriben temporalmente a un directorio local privado y se validan por firma y tamaño; el servidor intenta eliminarlas al terminar y limpia archivos huérfanos al iniciar y periódicamente. No se ejecutan como programas. No se debe afirmar que existe un antivirus de archivos activo hasta integrar y probar uno.
 
 | Nº | Control | Estado |
 |---:|---|---|
@@ -64,24 +64,24 @@ Estas medidas se aplican a los archivos, dependencias, código y procesos que re
 | 49 | Registro de eventos de seguridad sin datos sensibles | Parcial |
 | 50 | Alertas por picos de errores y tráfico anómalo | Pendiente |
 | 51 | Detección de patrones automatizados de abuso | Pendiente |
-| 52 | Reglas de cortafuegos perimetral mediante controles de Railway/proveedor | Pendiente |
-| 53 | Restricción de salida de red a destinos necesarios | Pendiente; validar compatibilidad con Mindat |
-| 54 | Escaneo antivirus real para archivos, solo si se habilitan cargas | No aplicable actualmente |
-| 55 | Cuarentena aislada de archivos sospechosos, solo si se habilitan cargas | No aplicable actualmente |
-| 56 | Límites de tipo, tamaño y frecuencia de archivos, si se habilitan cargas | No aplicable actualmente |
+| 52 | Cortafuegos para limitar el acceso al puerto del servidor a la red local | Pendiente |
+| 53 | Restricción de salida de red; Ollama debe permanecer en loopback | Parcial |
+| 54 | Escaneo antivirus real para imágenes subidas | Pendiente |
+| 55 | Cuarentena aislada de archivos sospechosos | Pendiente |
+| 56 | Límites de tipo, tamaño, cola y frecuencia de imágenes | Implementado |
 | 57 | Detección de indicadores conocidos de troyanos y gusanos en artefactos | Pendiente |
 | 58 | Procedimiento de rotación de secretos y respuesta ante filtraciones | Pendiente |
-| 59 | Copias de seguridad de configuración y procedimiento de recuperación | Pendiente |
+| 59 | Copias de seguridad de resultados y procedimiento de recuperación | Implementado parcialmente; copia y restauración probadas, configuración y fotos pendientes |
 | 60 | Revisión externa y prueba de penetración autorizada antes de publicación amplia | Pendiente |
 
 ## Orden de implantación
 
-1. Corregir y probar el proxy localmente.
+1. Proteger el servidor autoalojado y probar la API localmente.
 2. Añadir pruebas automatizadas y análisis estático.
 3. Activar análisis de dependencias y secretos en GitHub.
 4. Configurar límites compartidos y alertas para producción.
-5. Revisar variables privadas y controles disponibles en Railway.
-6. Desplegar primero en un entorno de prueba y verificar salud, CORS, límites, errores y conexión Mindat.
+5. Revisar permisos de archivos, firewall, Ollama local y copias de seguridad.
+6. Probar carga en el hardware de destino y verificar salud, CORS, límites, errores y recuperación.
 7. Solo entonces promover a producción.
 
 ## Criterios de aceptación

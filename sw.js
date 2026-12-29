@@ -1,12 +1,11 @@
-/* OQTHERA — offline-first service worker.
-   La aplicación se instala con conexión; después sirve el núcleo local sin red.
-   Los servicios externos (Pl@ntNet, Commons, fuentes web) no se simulan offline. */
-const CACHE_NAME = "oqthera-offline-v14";
+/* OQTHERA — offline-first shell and local-result support. */
+const CACHE_NAME = "oqthera-offline-v17";
 const APP_SHELL = [
   "/GEOAI/", "/GEOAI/index.html",
   "/GEOAI/privacidad.html", "/GEOAI/seguridad.html", "/GEOAI/SECURITY.html",
   "/GEOAI/styles.css", "/GEOAI/disciplinas.css", "/GEOAI/botanica.css",
   "/GEOAI/app.js", "/GEOAI/local-science-records.js", "/GEOAI/commons-gallery.js", "/GEOAI/mineral-images.js",
+  "/GEOAI/gateway-config.js", "/GEOAI/identificacion-visual.js",
   "/GEOAI/botanica-interactiva.js", "/GEOAI/paleontologia-interactiva.js",
   "/GEOAI/manifest.webmanifest",
   "/GEOAI/assets/oqthera-mark.svg", "/GEOAI/assets/oqthera-app-icon.svg",
@@ -17,7 +16,7 @@ const APP_SHELL = [
   "/GEOAI/botanica-clasificacion.html", "/GEOAI/botanica-ecosistemas.html",
   "/GEOAI/botanica-fichas.html", "/GEOAI/botanica-identificacion.html",
   "/GEOAI/paleontologia.html", "/GEOAI/paleontologia-archivo.html",
-  "/GEOAI/mineralogia.html", "/GEOAI/rutas.html"
+  "/GEOAI/mineralogia.html", "/GEOAI/rutas.html", "/GEOAI/identificacion-visual.html"
 ];
 
 self.addEventListener("install", event => {
@@ -51,6 +50,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return;
 
   // Navigations: network first for updates, cached page (or home) when offline.
   if (request.mode === "navigate") {
@@ -68,6 +68,21 @@ self.addEventListener("fetch", event => {
             status: 503,
             headers: { "Content-Type": "text/plain; charset=utf-8" }
           });
+      }
+    })());
+    return;
+  }
+
+  // Keep the public gateway URL fresh when it is changed after deployment.
+  if (url.pathname === "/GEOAI/gateway-config.js") {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok) await cache.put(request, response.clone());
+        return response;
+      } catch (_) {
+        return (await cache.match(request)) || Response.error();
       }
     })());
     return;

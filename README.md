@@ -1,18 +1,8 @@
-# GEOAI — Laboratorio v1
+# OQTHERA — Exploración científica
 
-Aplicación estática para GitHub Pages. Incluye catálogo de muestras demostrativas, búsqueda, filtros y una guía interactiva orientativa para propiedades minerales.
+Sitio OQTHERA con un servidor autoalojado. El servidor sirve la web, procesa las fotos con Ollama local y conserva resultados temporalmente; no requiere una plataforma de alojamiento externa ni una API de IA en la nube.
 
-## Publicación
-1. Descomprime el ZIP.
-2. Sube `index.html`, `styles.css` y `app.js` a la raíz del repositorio `GEOAI`.
-3. En GitHub abre **Settings → Pages**.
-4. Selecciona **Deploy from a branch**, rama `main`, carpeta `/ (root)` y guarda.
-5. Cuando el despliegue termine, la aplicación estará disponible en la URL de GitHub Pages.
+## Identificación por foto
+Consulta `gateway/README.md` para instalar Ollama y ejecutar el servidor local. Descarga los modelos una vez antes de usarlo offline.
 
-Si el repositorio ya contiene una web, haz una copia de seguridad antes de sustituir archivos.
-
-## Google Sites
-Configura el botón «EXPLORAR LABORATORIO» para abrir la URL pública de GitHub Pages.
-
-## Alcance
-Esta versión no tiene todavía IA conectada, backend, PostgreSQL/PostGIS ni un servicio GIS. La guía es educativa y orientativa; no ofrece identificaciones definitivas. Las muestras son ejemplos de demostración.
+NOK IA y MAR AI son perfiles que, por defecto, usan el modelo general Gemma 3 4B; no son modelos especializados de OQTHERA. El resultado es una sugerencia visual no validada y no debe usarse para decidir si una planta es comestible, tóxica o medicinal.
